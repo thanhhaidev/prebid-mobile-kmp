@@ -1,0 +1,300 @@
+---
+title: AdMob & AppLovin MAX
+description: Prebid demand inside AdMob and AppLovin MAX mediation with Prebid Mobile KMP's adapters.
+---
+
+# AdMob & AppLovin MAX
+
+In mediation, AdMob or MAX runs the waterfall and Prebid is one of its networks:
+
+1. The Prebid mediation ad unit runs the auction and keeps the winning bid under a response id.
+2. Its *utils* object puts that response id on the AdMob request or the MAX ad.
+3. When a Prebid line item in the waterfall matches the bid's keywords, the mediation SDK calls the Prebid adapter,
+   which renders the bid.
+
+| Module | Android | iOS |
+| --- | --- | --- |
+| AdMob | `prebid-mobile-kmp-admob-adapters` | `PrebidMobileAdMobAdapters` |
+| AppLovin MAX | `prebid-mobile-kmp-max-adapters` | `PrebidMobileMAXAdapters` |
+
+The adapter class names, set in the AdMob and MAX dashboards, are those of Prebid's native adapters:
+
+- **AdMob, Android:** `org.prebid.mobile.admob.PrebidBannerAdapter`, `PrebidInterstitialAdapter`,
+  `PrebidRewardedAdapter`, `PrebidNativeAdapter`.
+- **AdMob, iOS:** `PrebidAdMobBannerAdapter`, `PrebidAdMobInterstitialAdapter`, `PrebidAdMobRewardedAdapter`,
+  `PrebidAdMobNativeAdapter`.
+- **MAX:** `com.applovin.mediation.adapters.PrebidMaxMediationAdapter` on Android, `PrebidMAXMediationAdapter` on iOS.
+
+## AdMob banner
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import android.os.Bundle
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdView
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.admob.AdMobMediationBannerUtils
+import org.prebid.mobile.admob.PrebidBannerAdapter
+import org.prebid.mobile.api.mediation.MediationBannerAdUnit
+
+val adView = AdView(activity).apply {
+    adUnitId = "ca-app-pub-5922967660082475/9483570409"
+    setAdSize(com.google.android.gms.ads.AdSize.BANNER)
+}
+container.addView(adView)
+
+val extras = Bundle()
+val request = AdRequest.Builder().addNetworkExtrasBundle(PrebidBannerAdapter::class.java, extras).build()
+val adUnit = MediationBannerAdUnit(activity, "prebid-demo-banner-320-50", AdSize(320, 50),
+    AdMobMediationBannerUtils(extras, adView))
+adUnit.fetchDemand { adView.loadAd(request) }
+
+// When the screen goes away:
+adUnit.destroy()
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import android.os.Bundle;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
+import org.prebid.mobile.AdSize;
+import org.prebid.mobile.admob.AdMobMediationBannerUtils;
+import org.prebid.mobile.admob.PrebidBannerAdapter;
+import org.prebid.mobile.api.mediation.MediationBannerAdUnit;
+
+AdView adView = new AdView(activity);
+adView.setAdUnitId("ca-app-pub-5922967660082475/9483570409");
+adView.setAdSize(com.google.android.gms.ads.AdSize.BANNER);
+container.addView(adView);
+
+Bundle extras = new Bundle();
+AdRequest request = new AdRequest.Builder().addNetworkExtrasBundle(PrebidBannerAdapter.class, extras).build();
+MediationBannerAdUnit adUnit = new MediationBannerAdUnit(activity, "prebid-demo-banner-320-50",
+    new AdSize(320, 50), new AdMobMediationBannerUtils(extras, adView));
+adUnit.fetchDemand(result -> adView.loadAd(request));
+
+// When the screen goes away:
+adUnit.destroy();
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import UIKit
+import GoogleMobileAds
+import PrebidMobile
+import PrebidMobileAdMobAdapters
+
+final class AdMobBannerViewController: UIViewController {
+    private let gadBanner = GoogleMobileAds.BannerView(adSize: AdSizeBanner)
+    private var mediationDelegate: AdMobMediationBannerUtils!
+    private var adUnit: MediationBannerAdUnit!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        gadBanner.adUnitID = "ca-app-pub-5922967660082475/9483570409"
+        gadBanner.rootViewController = self
+        view.addSubview(gadBanner)
+
+        let request = Request()
+        mediationDelegate = AdMobMediationBannerUtils(gadRequest: request, bannerView: gadBanner)
+        adUnit = MediationBannerAdUnit(configID: "prebid-demo-banner-320-50",
+                                       size: CGSize(width: 320, height: 50),
+                                       mediationDelegate: mediationDelegate)
+        adUnit.fetchDemand { [weak self] _ in
+            self?.gadBanner.load(request)
+        }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import GoogleMobileAds;
+@import PrebidMobile;
+@import PrebidMobileAdMobAdapters;
+
+@interface AdMobBannerViewController : UIViewController
+@property (nonatomic, strong) GADBannerView *gadBanner;
+@property (nonatomic, strong) AdMobMediationBannerUtils *mediationDelegate;
+@property (nonatomic, strong) MediationBannerAdUnit *adUnit;
+@end
+
+@implementation AdMobBannerViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.gadBanner = [[GADBannerView alloc] initWithAdSize:GADAdSizeBanner];
+    self.gadBanner.adUnitID = @"ca-app-pub-5922967660082475/9483570409";
+    self.gadBanner.rootViewController = self;
+    [self.view addSubview:self.gadBanner];
+
+    GADRequest *request = [GADRequest request];
+    self.mediationDelegate = [[AdMobMediationBannerUtils alloc] initWithGadRequest:request bannerView:self.gadBanner];
+    self.adUnit = [[MediationBannerAdUnit alloc] initWithConfigID:@"prebid-demo-banner-320-50"
+                                                             size:CGSizeMake(320, 50)
+                                                mediationDelegate:self.mediationDelegate];
+    __weak typeof(self) weakSelf = self;
+    [self.adUnit fetchDemandWithCompletion:^(enum ResultCode resultCode) {
+        [weakSelf.gadBanner loadRequest:request];
+    }];
+}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+- Interstitial and rewarded follow the same steps with `MediationInterstitialAdUnit` or `MediationRewardedAdUnit`
+  and `AdMobMediationInterstitialUtils` or `AdMobMediationRewardedUtils`. Pass the extras with
+  `PrebidInterstitialAdapter` or `PrebidRewardedAdapter` on Android.
+
+## AppLovin MAX banner
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import com.applovin.mediation.adapters.prebid.utils.MaxMediationBannerUtils
+import com.applovin.mediation.ads.MaxAdView
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.api.mediation.MediationBannerAdUnit
+
+val maxAdView = MaxAdView("5419948894cdf762", activity)
+container.addView(maxAdView)
+
+val adUnit = MediationBannerAdUnit(activity, "prebid-demo-banner-320-50", AdSize(320, 50),
+    MaxMediationBannerUtils(maxAdView))
+adUnit.fetchDemand { maxAdView.loadAd() }
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import com.applovin.mediation.adapters.prebid.utils.MaxMediationBannerUtils;
+import com.applovin.mediation.ads.MaxAdView;
+import org.prebid.mobile.AdSize;
+import org.prebid.mobile.api.mediation.MediationBannerAdUnit;
+
+MaxAdView maxAdView = new MaxAdView("5419948894cdf762", activity);
+container.addView(maxAdView);
+
+MediationBannerAdUnit adUnit = new MediationBannerAdUnit(activity, "prebid-demo-banner-320-50",
+    new AdSize(320, 50), new MaxMediationBannerUtils(maxAdView));
+adUnit.fetchDemand(result -> maxAdView.loadAd());
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import AppLovinSDK
+import PrebidMobileMAXAdapters
+
+let maxAdView = MAAdView(adUnitIdentifier: "5419948894cdf762")
+parent.addSubview(maxAdView)
+
+let mediationDelegate = MAXMediationBannerUtils(adView: maxAdView)
+let adUnit = MediationBannerAdUnit(configID: "prebid-demo-banner-320-50",
+                                   size: CGSize(width: 320, height: 50),
+                                   mediationDelegate: mediationDelegate)
+adUnit.fetchDemand { _ in maxAdView.loadAd() }
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import AppLovinSDK;
+@import PrebidMobileMAXAdapters;
+
+MAAdView *maxAdView = [[MAAdView alloc] initWithAdUnitIdentifier:@"5419948894cdf762"];
+[parent addSubview:maxAdView];
+
+MAXMediationBannerUtils *mediationDelegate = [[MAXMediationBannerUtils alloc] initWithAdView:maxAdView];
+MediationBannerAdUnit *adUnit = [[MediationBannerAdUnit alloc] initWithConfigID:@"prebid-demo-banner-320-50"
+                                                                           size:CGSizeMake(320, 50)
+                                                              mediationDelegate:mediationDelegate];
+[adUnit fetchDemandWithCompletion:^(enum ResultCode resultCode) {
+    [maxAdView loadAd];
+}];
+```
+
+</TabItem>
+</Tabs>
+
+`MAXMediationInterstitialUtils(interstitialAd:)` and `MAXMediationRewardedUtils(rewardedAd:)` (Android
+`MaxMediationInterstitialUtils`, `MaxMediationRewardedUtils`) cover the full-screen formats.
+
+## Native ads
+
+`MediationNativeAdUnit` runs the auction for a native ad and leaves the bid's cache id for the adapter, which builds
+the AdMob or MAX native ad from the cached bid. Prebid fires the impression and click trackers once the mediation SDK
+registers the ad's views.
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import android.os.Bundle
+import com.applovin.mediation.nativeAds.MaxNativeAdLoader
+import com.google.android.gms.ads.AdLoader
+import com.google.android.gms.ads.AdRequest
+import org.prebid.mobile.NativeTitleAsset
+import org.prebid.mobile.admob.PrebidNativeAdapter
+import org.prebid.mobile.api.mediation.MediationNativeAdUnit
+
+// AdMob
+val adLoader = AdLoader.Builder(activity, "ca-app-pub-5922967660082475/8634069303")
+    .forNativeAd { nativeAd -> /* show it in your NativeAdView */ }
+    .build()
+val extras = Bundle()
+val adUnit = MediationNativeAdUnit("prebid-demo-banner-native-styles", extras)
+adUnit.addAsset(NativeTitleAsset(90))
+adUnit.fetchDemand {
+    adLoader.loadAd(AdRequest.Builder().addNetworkExtrasBundle(PrebidNativeAdapter::class.java, extras).build())
+}
+
+// MAX
+val maxNativeAdLoader = MaxNativeAdLoader("e4375fdcc7c5e56c", activity)
+val maxAdUnit = MediationNativeAdUnit("prebid-demo-banner-native-styles", maxNativeAdLoader)
+maxAdUnit.fetchDemand { maxNativeAdLoader.loadAd() }
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import GoogleMobileAds
+import PrebidMobileAdMobAdapters
+
+let request = Request()
+let adLoader = AdLoader(adUnitID: "ca-app-pub-5922967660082475/8634069303",
+                        rootViewController: viewController, adTypes: [.native], options: nil)
+let mediationDelegate = AdMobMediationNativeUtils(gadRequest: request) // MAX: MAXMediationNativeUtils(nativeAdLoader:)
+let adUnit = MediationNativeAdUnit(configId: "prebid-demo-banner-native-styles",
+                                   mediationDelegate: mediationDelegate)
+adUnit.addNativeAssets([NativeAssetTitle(length: 90, required: true)])
+adUnit.fetchDemand { _ in adLoader.load(request) }
+```
+
+</TabItem>
+</Tabs>
+
+## Notes
+
+- The utils keep only the response id in the AdMob request (custom event extras) or the MAX ad (local extra parameters), on both platforms.
+- AdMob and MAX find adapters by class name. Through the Swift package the classes are always linked; an iOS app that compiles the adapters into its own static library needs `-ObjC`.
+- A mediation banner doesn't refresh while it's off screen. When 20 bids are waiting for their adapter, the oldest is dropped.
+- Ad server failures are reported as `ResultCode.THIRD_PARTY`.
+- The MAX examples of the demo apps return "No Fill": Prebid's MAX ad units are tied to Prebid's own demo app (see [Demo apps](/docs/demo-apps)).

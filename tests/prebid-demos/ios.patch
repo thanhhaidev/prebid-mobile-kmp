@@ -1,0 +1,329 @@
+diff --git a/PrebidDemoSPM.xcodeproj/project.pbxproj b/PrebidDemoSPM.xcodeproj/project.pbxproj
+index c575701..5efbff4 100644
+--- a/PrebidDemoSPM.xcodeproj/project.pbxproj
++++ b/PrebidDemoSPM.xcodeproj/project.pbxproj
+@@ -497,7 +497,7 @@
+ 			);
+ 			mainGroup = E14FC2C016FF65BA09309018;
+ 			packageReferences = (
+-				48311EF5A008E6DCBB777294 /* XCRemoteSwiftPackageReference "prebid-mobile-ios-adapters" */,
++				48311EF5A008E6DCBB777294 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */,
+ 				F0F4634C635B4A7AA4815326 /* XCRemoteSwiftPackageReference "swift-package-manager-google-interactive-media-ads-ios" */,
+ 			);
+ 			productRefGroup = 8498A05133858998A046DFC5 /* Products */;
+@@ -827,15 +827,14 @@
+ 		};
+ /* End XCConfigurationList section */
+ 
+-/* Begin XCRemoteSwiftPackageReference section */
+-		48311EF5A008E6DCBB777294 /* XCRemoteSwiftPackageReference "prebid-mobile-ios-adapters" */ = {
+-			isa = XCRemoteSwiftPackageReference;
+-			repositoryURL = "https://github.com/prebid/prebid-mobile-ios-adapters.git";
+-			requirement = {
+-				branch = main;
+-				kind = branch;
+-			};
++/* Begin XCLocalSwiftPackageReference section */
++		48311EF5A008E6DCBB777294 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */ = {
++			isa = XCLocalSwiftPackageReference;
++			relativePath = ../../../..;
+ 		};
++/* End XCLocalSwiftPackageReference section */
++
++/* Begin XCRemoteSwiftPackageReference section */
+ 		F0F4634C635B4A7AA4815326 /* XCRemoteSwiftPackageReference "swift-package-manager-google-interactive-media-ads-ios" */ = {
+ 			isa = XCRemoteSwiftPackageReference;
+ 			repositoryURL = "https://github.com/googleads/swift-package-manager-google-interactive-media-ads-ios.git";
+@@ -849,7 +848,7 @@
+ /* Begin XCSwiftPackageProductDependency section */
+ 		2C2ABBF781269710368C5C34 /* PrebidMobileMAXAdapters */ = {
+ 			isa = XCSwiftPackageProductDependency;
+-			package = 48311EF5A008E6DCBB777294 /* XCRemoteSwiftPackageReference "prebid-mobile-ios-adapters" */;
++			package = 48311EF5A008E6DCBB777294 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = PrebidMobileMAXAdapters;
+ 		};
+ 		434FED61D72653E9F86CF89B /* AppLovinSDK */ = {
+@@ -858,7 +857,7 @@
+ 		};
+ 		5DA2C4F2E52EEEB368DB906E /* PrebidMobileGAMEventHandlers */ = {
+ 			isa = XCSwiftPackageProductDependency;
+-			package = 48311EF5A008E6DCBB777294 /* XCRemoteSwiftPackageReference "prebid-mobile-ios-adapters" */;
++			package = 48311EF5A008E6DCBB777294 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = PrebidMobileGAMEventHandlers;
+ 		};
+ 		A3D116CF0D726E8A04D6CC98 /* GoogleInteractiveMediaAds */ = {
+@@ -868,11 +867,12 @@
+ 		};
+ 		BE2590063A0B55E0BC577BD3 /* PrebidMobileAdMobAdapters */ = {
+ 			isa = XCSwiftPackageProductDependency;
+-			package = 48311EF5A008E6DCBB777294 /* XCRemoteSwiftPackageReference "prebid-mobile-ios-adapters" */;
++			package = 48311EF5A008E6DCBB777294 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = PrebidMobileAdMobAdapters;
+ 		};
+ 		DCFD0EF312488621AB64E125 /* PrebidMobile */ = {
+ 			isa = XCSwiftPackageProductDependency;
++			package = 48311EF5A008E6DCBB777294 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = PrebidMobile;
+ 		};
+ 		E627943B648FC2E6C9270E29 /* GoogleMobileAds */ = {
+diff --git a/PrebidDemoSwift/Examples/AdMob/AdMobDisplayRewardedViewController.swift b/PrebidDemoSwift/Examples/AdMob/AdMobDisplayRewardedViewController.swift
+index 18975f5..953f6b4 100644
+--- a/PrebidDemoSwift/Examples/AdMob/AdMobDisplayRewardedViewController.swift
++++ b/PrebidDemoSwift/Examples/AdMob/AdMobDisplayRewardedViewController.swift
+@@ -61,7 +61,7 @@ class AdMobDisplayRewardedViewController:
+                 guard let self = self else { return }
+                 
+                 if let error = error {
+-                    Log.error(error.localizedDescription)
++                    PrebidDemoLogger.shared.error("\(error.localizedDescription)")
+                     return
+                 }
+                 
+diff --git a/PrebidDemoSwift/Examples/AdMob/AdMobVideoRewardedViewController.swift b/PrebidDemoSwift/Examples/AdMob/AdMobVideoRewardedViewController.swift
+index f1832a6..fd21d09 100644
+--- a/PrebidDemoSwift/Examples/AdMob/AdMobVideoRewardedViewController.swift
++++ b/PrebidDemoSwift/Examples/AdMob/AdMobVideoRewardedViewController.swift
+@@ -61,7 +61,7 @@ class AdMobVideoRewardedViewController:
+                 guard let self = self else { return }
+                 
+                 if let error = error {
+-                    Log.error(error.localizedDescription)
++                    PrebidDemoLogger.shared.error("\(error.localizedDescription)")
+                     return
+                 }
+                 
+diff --git a/PrebidDemoSwift/Examples/In-App/InAppNativeViewController.swift b/PrebidDemoSwift/Examples/In-App/InAppNativeViewController.swift
+index 5500906..3cea9a0 100644
+--- a/PrebidDemoSwift/Examples/In-App/InAppNativeViewController.swift
++++ b/PrebidDemoSwift/Examples/In-App/InAppNativeViewController.swift
+@@ -110,3 +110,19 @@ class InAppNativeViewController: NativeBaseViewController {
+         }
+     }
+ }
++
++/// The app's own image download. The native SDK's `ImageHelper` was an internal helper; Prebid Mobile KMP has none.
++enum ImageHelper {
++    static func downloadImageAsync(_ urlString: String, completion: @escaping (Result<UIImage, Error>) -> Void) {
++        guard let url = URL(string: urlString) else {
++            return completion(.failure(URLError(.badURL)))
++        }
++        URLSession.shared.dataTask(with: url) { data, _, error in
++            if let data, let image = UIImage(data: data) {
++                completion(.success(image))
++            } else {
++                completion(.failure(error ?? URLError(.cannotDecodeContentData)))
++            }
++        }.resume()
++    }
++}
+diff --git a/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleAdView.swift b/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleAdView.swift
+index 9e5ef79..d773dc8 100644
+--- a/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleAdView.swift
++++ b/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleAdView.swift
+@@ -17,9 +17,9 @@ import UIKit
+ import WebKit
+ import PrebidMobile
+ 
+-/// An example showcasing the implementation of the `PrebidMobileDisplayViewProtocol`.
++/// The view `SampleRenderer` gives the SDK for a banner.
+ /// A sample view that is used for rendering ads.
+-class SampleAdView: UIView, PrebidMobileDisplayViewProtocol {
++class SampleAdView: UIView {
+     
+     enum SampleError: LocalizedError {
+         case noAdm
+@@ -32,10 +32,9 @@ class SampleAdView: UIView, PrebidMobileDisplayViewProtocol {
+         }
+     }
+     
+-    weak var interactionDelegate: DisplayViewInteractionDelegate?
+-    weak var loadingDelegate: DisplayViewLoadingDelegate?
++    var listener: BannerViewListener?
+     
+-    var bid: Bid?
++    var bid: PluginBid?
+     
+     private let webView: WKWebView = {
+         let webView = WKWebView()
+@@ -71,9 +70,9 @@ class SampleAdView: UIView, PrebidMobileDisplayViewProtocol {
+         DispatchQueue.main.async {
+             if let adm = self.bid?.adm {
+                 self.webView.loadHTMLString(adm, baseURL: nil)
+-                self.loadingDelegate?.displayViewDidLoadAd(self)
++                self.listener?.onAdLoaded()
+             } else {
+-                self.loadingDelegate?.displayView(self, didFailWithError: SampleError.noAdm)
++                self.listener?.onAdFailed(error: PrebidAdError(resultCode: .invalidAdObject, message: SampleError.noAdm.localizedDescription))
+             }
+         }
+     }
+diff --git a/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleInterstitialController.swift b/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleInterstitialController.swift
+index f591900..52a88ab 100644
+--- a/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleInterstitialController.swift
++++ b/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleInterstitialController.swift
+@@ -17,11 +17,11 @@ import UIKit
+ import WebKit
+ import PrebidMobile
+ 
+-/// An example showcasing the implementation of the `PrebidMobileInterstitialControllerProtocol`.
++/// The full-screen ad `SampleRenderer` gives the SDK.
+ /// A sample controller that is used for rendering ads.
+ class SampleInterstitialController:
+     NSObject,
+-    PrebidMobileInterstitialControllerProtocol {
++    PluginInterstitialController {
+     
+     enum SampleError: LocalizedError {
+         case noAdm
+@@ -37,10 +37,9 @@ class SampleInterstitialController:
+         }
+     }
+     
+-    weak var loadingDelegate: InterstitialControllerLoadingDelegate?
+-    weak var interactionDelegate: InterstitialControllerInteractionDelegate?
++    var listener: PluginInterstitialListener?
+     
+-    var bid: Bid?
++    var bid: PluginBid?
+     
+     private let webView: WKWebView = {
+         let webView = WKWebView(frame: CGRect(origin: .zero, size: CGSize(width: 300, height: 250)))
+@@ -80,29 +79,33 @@ class SampleInterstitialController:
+     func loadAd() {
+         DispatchQueue.main.async {
+             guard let adm = self.bid?.adm else {
+-                self.loadingDelegate?.interstitialController(self, didFailWithError: SampleError.noAdm)
++                self.fail(SampleError.noAdm)
+                 return
+             }
+             
+             self.webView.loadHTMLString(adm, baseURL: nil)
+-            self.loadingDelegate?.interstitialControllerDidLoadAd(self)
++            self.listener?.onAdLoaded()
+         }
+     }
+     
+-    func show() {
++    func show(presenter: Any?) {
+         DispatchQueue.main.async {
+-            guard let presentingController = UIApplication.shared.topViewController else {
+-                self.loadingDelegate?.interstitialController(
+-                    self,
+-                    didFailWithError: SampleError.noAvailableController
+-                )
++            guard let presentingController = presenter as? UIViewController ?? UIApplication.shared.topViewController else {
++                self.fail(SampleError.noAvailableController)
+                 return
+             }
+             
+-            presentingController.present(
+-                self.interstitialViewController,
+-                animated: true
+-            )
++            presentingController.present(self.interstitialViewController, animated: true) {
++                self.listener?.onAdDisplayed()
++            }
+         }
+     }
++    
++    func destroy() {
++        interstitialViewController.dismiss(animated: false)
++    }
++    
++    private func fail(_ error: SampleError) {
++        listener?.onAdFailed(error: PrebidAdError(resultCode: .invalidAdObject, message: error.localizedDescription))
++    }
+ }
+diff --git a/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleRenderer.swift b/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleRenderer.swift
+index 9c1d5a4..d51eb90 100644
+--- a/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleRenderer.swift
++++ b/PrebidDemoSwift/Examples/In-App/SampleRenderers/SampleRenderer.swift
+@@ -21,21 +21,18 @@ public class SampleRenderer: NSObject, PrebidMobilePluginRenderer {
+     
+     public let name = "SampleRenderer"
+     public let version = "1.0.0"
+-    public var data: [String: Any]?
++    public var dataJson: String?
++    public let sendsWinNotice = false
+     
+-    /// This method creates an instance of `SampleAdView`, which is a custom view used to display the ad. 
+-    public func createBannerView(
+-        with frame: CGRect,
+-        bid: Bid,
+-        adConfiguration: AdUnitConfig,
+-        loadingDelegate: DisplayViewLoadingDelegate,
+-        interactionDelegate: DisplayViewInteractionDelegate
+-    ) -> (UIView & PrebidMobileDisplayViewProtocol)? {
+-        let adView = SampleAdView(frame: frame)
++    public func isSupportRenderingFor(adUnit: PluginAdUnit) -> Bool { true }
++    
++    /// This method creates an instance of `SampleAdView`, which is a custom view used to display the ad.
++    public func createBannerView(container: UIView, bid: PluginBid, listener: BannerViewListener) -> UIView? {
++        let adView = SampleAdView(frame: container.bounds)
+         
+-        adView.interactionDelegate = interactionDelegate
+-        adView.loadingDelegate = loadingDelegate
++        adView.listener = listener
+         adView.bid = bid
++        adView.loadAd()
+         
+         return adView
+     }
+@@ -43,16 +40,15 @@ public class SampleRenderer: NSObject, PrebidMobilePluginRenderer {
+     /// This method creates an instance of `SampleInterstitialController`,
+     /// a custom controller used to display interstitial ads.
+     public func createInterstitialController(
+-        bid: Bid,
+-        adConfiguration: AdUnitConfig,
+-        loadingDelegate: InterstitialControllerLoadingDelegate,
+-        interactionDelegate: InterstitialControllerInteractionDelegate
+-    ) -> PrebidMobileInterstitialControllerProtocol? {
++        context: PlatformContext?,
++        bid: PluginBid,
++        listener: PluginInterstitialListener
++    ) -> PluginInterstitialController? {
+         let interstitialController = SampleInterstitialController()
+         
+-        interstitialController.loadingDelegate = loadingDelegate
+-        interstitialController.interactionDelegate = interactionDelegate
++        interstitialController.listener = listener
+         interstitialController.bid = bid
++        interstitialController.loadAd()
+         
+         return interstitialController
+     }
+diff --git a/PrebidDemoTests/Helpers/LoggerHelper.swift b/PrebidDemoTests/Helpers/LoggerHelper.swift
+index e797963..3584175 100644
+--- a/PrebidDemoTests/Helpers/LoggerHelper.swift
++++ b/PrebidDemoTests/Helpers/LoggerHelper.swift
+@@ -40,13 +40,13 @@ class LoggerHelper {
+     }
+     
+     @objc class func prepareLogFile() {
+-        Log.clearLogFile()
+-        Log.logToFile = true
++        PrebidLogFile.shared.clearLogFile()
++        Prebid.shared.debugLogFileEnabled = true
+     }
+     
+     @objc class func releaseLogFile() {
+-        Log.logToFile = false
+-        Log.clearLogFile()
++        Prebid.shared.debugLogFileEnabled = false
++        PrebidLogFile.shared.clearLogFile()
+         
+     }
+ }
+diff --git a/PrebidDemoTests/PrebidGMASDKTests.swift b/PrebidDemoTests/PrebidGMASDKTests.swift
+index 381afb2..1355269 100644
+--- a/PrebidDemoTests/PrebidGMASDKTests.swift
++++ b/PrebidDemoTests/PrebidGMASDKTests.swift
+@@ -33,7 +33,7 @@ final class PrebidGMASDKTests: XCTestCase {
+         let currentGMASDKVersion = GoogleMobileAds.string(for: MobileAds.shared.versionNumber)
+         PrebidSDKInitializer.checkGMAVersion(gadVersion: currentGMASDKVersion)
+         
+-        let log = Log.getLogFileAsString() ?? ""
++        let log = PrebidLogFile.shared.getLogFileAsString() ?? ""
+         
+         XCTAssertTrue(
+             log.isEmpty,

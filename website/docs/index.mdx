@@ -1,0 +1,315 @@
+---
+slug: /
+title: Getting started
+sidebar_label: Introduction
+description: Prebid Mobile KMP is the Prebid Mobile SDK rebuilt with Kotlin Multiplatform. Initialize it and show a first ad on Android and iOS.
+---
+
+# Getting started
+
+Prebid Mobile KMP is the [Prebid Mobile SDK](https://docs.prebid.org/prebid-mobile/prebid-mobile-getting-started.html) rebuilt as **one Kotlin Multiplatform codebase** for Android and iOS. The auction, OpenRTB request, bid handling, rendering logic, MRAID, VAST, viewability and the ad server adapters' decisions are written once, in Kotlin, and tested once on both platforms. Each platform only adds what it must do natively: HTTP, views, storage and the video player.
+
+Prebid maintains [prebid-mobile-android](https://github.com/prebid/prebid-mobile-android) and [prebid-mobile-ios](https://github.com/prebid/prebid-mobile-ios) as two separate implementations of the same SDK. [Why Kotlin Multiplatform](/docs/why-kmp) explains what that costs and what this project changes.
+
+<DemoVideo />
+
+:::note[Independent project]
+Prebid Mobile KMP is not affiliated with, sponsored by or endorsed by Prebid.org, Inc. It is derived from Prebid's
+Apache 2.0 SDKs and compatible with them; "Prebid" is a trademark of Prebid.org, Inc. Report problems with this SDK
+on [its GitHub repository](https://github.com/thanhhaidev/prebid-mobile-kmp/issues), not to Prebid. The
+[NOTICE](https://github.com/thanhhaidev/prebid-mobile-kmp/blob/main/NOTICE) file has the attributions.
+:::
+
+:::info[Status]
+Version 1.0.0 matches Prebid Mobile 3.5.0 on both platforms: the Original API, the rendering API (HTML, MRAID 3.0, VAST video, rewarded), Open Measurement, SKAdNetwork, plugin renderers, and the GAM, AdMob and AppLovin MAX adapters. It isn't published yet; [Installation](/docs/installation) builds it from source. See the [roadmap](/docs/roadmap).
+:::
+
+## First ad
+
+New to Prebid? [How Prebid works](/docs/concepts) explains config ids, targeting keywords and line items in five
+minutes.
+
+The examples on this site come in Kotlin, Java, Swift and Objective-C. Pick your language once: every page follows.
+
+<Steps>
+<Step title="Add the SDK">
+
+Android: `io.github.thanhhaidev:prebid-mobile-kmp`. iOS: the `PrebidMobile` product of the Swift package. [Installation](/docs/installation) has the details for each setup.
+
+</Step>
+<Step title="Initialize it once, when the app starts">
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import android.app.Application
+import android.util.Log
+import org.prebid.mobile.PrebidMobile
+
+class App : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        PrebidMobile.prebidServerAccountId = "0689a263-318d-448b-a3d4-b02e8a709d9d"
+        PrebidMobile.prebidServerHost = "https://prebid-server-test-j.prebid.org/openrtb2/auction"
+        PrebidMobile.initializeSdk(this) { status -> Log.d("Prebid", "init: $status") }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import android.app.Application;
+import android.util.Log;
+import org.prebid.mobile.PrebidMobile;
+
+public class App extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        PrebidMobile.setPrebidServerAccountId("0689a263-318d-448b-a3d4-b02e8a709d9d");
+        PrebidMobile.setPrebidServerHost("https://prebid-server-test-j.prebid.org/openrtb2/auction");
+        PrebidMobile.initializeSdk(this, status -> Log.d("Prebid", "init: " + status));
+    }
+}
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import UIKit
+import PrebidMobile
+
+@main
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        Prebid.shared.prebidServerAccountId = "0689a263-318d-448b-a3d4-b02e8a709d9d"
+        try? Prebid.initializeSDK(serverURL: "https://prebid-server-test-j.prebid.org/openrtb2/auction") { status, error in
+            print("Prebid init: \(status)")
+        }
+        return true
+    }
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import PrebidMobile;
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    Prebid.shared.prebidServerAccountId = @"0689a263-318d-448b-a3d4-b02e8a709d9d";
+    NSError *error = nil;
+    [Prebid initializeSDKWithServerURL:@"https://prebid-server-test-j.prebid.org/openrtb2/auction"
+                                 error:&error
+                                      :^(enum PrebidInitializationStatus status, NSError *initError) {
+        NSLog(@"Prebid init: %ld", (long)status);
+    }];
+    return YES;
+}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+The server and account above are Prebid's public test setup: the `prebid-demo-…` config ids on this site get test bids from it. Use your own Prebid Server and account in your app.
+
+</Step>
+<Step title="Show a banner">
+
+The SDK runs the auction, renders the winning ad and refreshes it. Destroy the banner when its screen goes away.
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import android.app.Activity
+import android.os.Bundle
+import android.util.Log
+import android.widget.FrameLayout
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.BannerViewListener
+import org.prebid.mobile.PrebidAdError
+import org.prebid.mobile.api.rendering.BannerView
+
+class ArticleActivity : Activity() {
+    private lateinit var banner: BannerView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val container = FrameLayout(this)
+        setContentView(container)
+
+        banner = BannerView(this, "prebid-demo-banner-320-50", AdSize(320, 50))
+        banner.listener = object : BannerViewListener {
+            override fun onAdLoaded() {}
+            override fun onAdDisplayed() {}
+            override fun onAdFailed(error: PrebidAdError) { Log.w("Prebid", error.message) }
+            override fun onAdClicked() {}
+            override fun onAdClosed() {}
+        }
+        container.addView(banner)
+        banner.loadAd()
+    }
+
+    override fun onDestroy() {
+        banner.destroy()
+        super.onDestroy()
+    }
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import android.app.Activity;
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.FrameLayout;
+import org.prebid.mobile.AdSize;
+import org.prebid.mobile.BannerViewListener;
+import org.prebid.mobile.PrebidAdError;
+import org.prebid.mobile.api.rendering.BannerView;
+
+public class ArticleActivity extends Activity {
+    private BannerView banner;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        FrameLayout container = new FrameLayout(this);
+        setContentView(container);
+
+        banner = new BannerView(this, "prebid-demo-banner-320-50", new AdSize(320, 50));
+        banner.setListener(new BannerViewListener() {
+            @Override public void onAdLoaded() {}
+            @Override public void onAdDisplayed() {}
+            @Override public void onAdFailed(PrebidAdError error) { Log.w("Prebid", error.getMessage()); }
+            @Override public void onAdClicked() {}
+            @Override public void onAdClosed() {}
+        });
+        container.addView(banner);
+        banner.loadAd();
+    }
+
+    @Override
+    protected void onDestroy() {
+        banner.destroy();
+        super.onDestroy();
+    }
+}
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import UIKit
+import PrebidMobile
+
+final class ArticleViewController: UIViewController, BannerViewDelegate {
+    private var banner: BannerView!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        banner = BannerView(frame: CGRect(x: 0, y: 0, width: 320, height: 50),
+                            configID: "prebid-demo-banner-320-50",
+                            adSize: CGSize(width: 320, height: 50))
+        banner.delegate = self
+        view.addSubview(banner)
+        banner.loadAd()
+    }
+
+    // The controller that presents the ad's click-through.
+    func bannerViewPresentationController() -> UIViewController? { self }
+
+    func bannerView(_ bannerView: BannerView, didFailToReceiveAdWith error: Error) {
+        print("Prebid: \(error.localizedDescription)")
+    }
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import PrebidMobile;
+
+@interface ArticleViewController : UIViewController <BannerViewDelegate>
+@property (nonatomic, strong) BannerView *banner;
+@end
+
+@implementation ArticleViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.banner = [[BannerView alloc] initWithFrame:CGRectMake(0, 0, 320, 50)
+                                           configID:@"prebid-demo-banner-320-50"
+                                             adSize:CGSizeMake(320, 50)];
+    self.banner.delegate = self;
+    [self.view addSubview:self.banner];
+    [self.banner loadAd];
+}
+
+- (UIViewController *)bannerViewPresentationController {
+    return self;
+}
+
+- (void)bannerView:(BannerView *)bannerView didFailToReceiveAdWith:(NSError *)error {
+    NSLog(@"Prebid: %@", error.localizedDescription);
+}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+On iOS the banner is released with its view: there is nothing to destroy.
+
+</Step>
+</Steps>
+
+## Integration models
+
+| Model | Who renders | Page |
+| --- | --- | --- |
+| **Original API** | Your ad server, from Prebid's targeting keywords | [Original API](/docs/original-api) |
+| **Prebid rendering** | The SDK: HTML, MRAID, VAST video, native | [Banner](/docs/banner), [Interstitial & rewarded](/docs/fullscreen), [Native](/docs/native) |
+| **GAM rendering** | Google Ad Manager decides, Prebid renders when it wins | [Google Ad Manager](/docs/gam) |
+| **Mediation** | AdMob or AppLovin MAX, with Prebid as a network | [AdMob & MAX](/docs/mediation) |
+
+[Choosing an integration](/docs/integrations) compares them.
+
+## Explore
+
+<Cards>
+  <Card to="/docs/why-kmp" icon="◎" title="Why KMP" tags={['one codebase']}>
+    Why one Kotlin codebase instead of two native SDKs.
+  </Card>
+  <Card to="/docs/demo-apps" icon="▶" title="Demo apps" tags={['Android', 'iOS']}>
+    Prebid's demo examples, running on this SDK.
+  </Card>
+  <Card to="/docs/original-api" icon="⇢" title="Original API" tags={['GAM', 'keywords']}>
+    Header bidding for any primary ad server.
+  </Card>
+  <Card to="/docs/banner" icon="▭" title="Banner" tags={['MRAID', 'video']}>
+    Display and outstream video banners rendered by Prebid.
+  </Card>
+  <Card to="/docs/architecture" icon="⌗" title="Architecture" tags={['commonMain']}>
+    What is shared, what each platform adds.
+  </Card>
+  <Card to="/docs/vision" icon="✦" title="Vision" tags={['bidding', 'remote config']}>
+    Where one codebase takes the SDK next.
+  </Card>
+</Cards>

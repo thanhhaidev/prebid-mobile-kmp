@@ -1,0 +1,208 @@
+# Builds and tests everything on each push to main and each pull request; release.yml runs it before releasing.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+      # The shared tests on the JVM, the SDK and adapter AARs, the demo app. Linux can't build the iOS targets;
+      # Gradle skips them with a warning, and the iOS job builds them.
+      - name: Test and build
+        run: >
+          ./gradlew --continue
+          :prebid-mobile-kmp:testDebugUnitTest
+          :prebid-mobile-kmp:assembleRelease
+          :prebid-mobile-kmp-gam-event-handlers:assembleRelease
+          :prebid-mobile-kmp-admob-adapters:assembleRelease
+          :prebid-mobile-kmp-max-adapters:assembleRelease
+          :prebid-mobile-kmp-compose:testDebugUnitTest
+          :prebid-mobile-kmp-compose:assembleRelease
+          :samples:android-demo:assembleDebug
+          :samples:compose-demo:assembleDebug
+      # Every Kotlin and Java example of the website and the README, compiled by samples/doc-snippets.
+      - name: Documentation examples, Kotlin and Java
+        run: python3 scripts/check_doc_snippets.py --lang kotlin,java
+      # Prebid's own PrebidDemoKotlin at the matched native release, migrated by tests/prebid-demos/android.patch.
+      - name: Prebid's demo app, migrated
+        run: scripts/prebid_demos.sh android
+      - name: Prebid's GMA Next-Gen demo app, migrated
+        run: scripts/prebid_demos.sh nextgen
+      # PrebidInternalTestApp, Prebid's test app with a case for every API, ad server and creative kind.
+      - name: Prebid's internal test app, migrated
+        run: scripts/prebid_demos.sh internal
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-test-reports
+          path: core/build/reports/tests/
+
+  android-ui:
+    name: Android UI tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # The Compose module's tests on an emulator: its UI tests (*UiTest) need a device on Android. On iOS they run
+      # in the simulator with the other shared tests.
+      - name: Compose UI tests on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: ./gradlew :prebid-mobile-kmp-compose:connectedDebugAndroidTest
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-ui-test-reports
+          path: compose/build/reports/androidTests/
+
+  ios:
+    name: iOS
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Cache Kotlin/Native
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+      - name: Cache Google Mobile Ads and AppLovin
+        uses: actions/cache@v6
+        with:
+          path: |
+            third_party/ios-sdks/gma
+            third_party/ios-sdks/applovin
+          key: ios-sdks-${{ hashFiles('scripts/fetch_ios_sdks.sh') }}
+      - name: Fetch Google Mobile Ads and AppLovin
+        run: scripts/fetch_ios_sdks.sh
+      - name: Pick a simulator
+        # The first available iPhone of the newest iOS runtime on the runner.
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          devices = json.load(sys.stdin)["devices"]
+          version = lambda runtime: [int(x) for x in re.findall(r"\d+", runtime.split("iOS")[-1])]
+          for runtime in sorted((r for r in devices if ".iOS-" in r), key=version, reverse=True):
+              phones = [d for d in devices[runtime] if d["name"].startswith("iPhone")]
+              if phones:
+                  print(phones[0]["udid"]); break
+          ')
+          test -n "$UDID" || { echo "no iPhone simulator" >&2; exit 1; }
+          echo "SIMULATOR=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+      - name: Shared tests on the simulator
+        run: >
+          ./gradlew --continue -PiosSimulator="$SIMULATOR"
+          :prebid-mobile-kmp:iosSimulatorArm64Test
+          :prebid-mobile-kmp-compose:iosSimulatorArm64Test
+      - name: XCFramework
+        run: ./gradlew :prebid-mobile-kmp:assemblePrebidMobileKMPReleaseXCFramework
+      - name: Swift API typecheck
+        run: scripts/swift_typecheck.sh
+      - name: Native iOS names on the simulator
+        run: scripts/test_swift_compat.sh
+      - name: Swift package, Debug as apps build it
+        run: xcodebuild -scheme PrebidMobileKMP-Package -destination 'generic/platform=iOS Simulator' -derivedDataPath build/spm-dd build
+      # An @objc member of the Swift modules with a selector the Kotlin class has would replace Kotlin's at run time.
+      - name: Objective-C selectors of the Swift modules
+        run: |
+          python3 scripts/check_objc_collisions.py \
+            core/build/XCFrameworks/release/PrebidMobileKMP.xcframework/ios-arm64/PrebidMobileKMP.framework/Headers/PrebidMobileKMP.h \
+            build/spm-dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/*-Swift.h
+      # Every Swift and Objective-C example of the website and the README, against the package built above.
+      - name: Documentation examples, Swift and Objective-C
+        run: python3 scripts/check_doc_snippets.py --lang swift,objc
+      - name: Demo apps and the Swift adapters
+        run: |
+          scripts/run_ios_demo_app.sh
+          scripts/run_ios_demo.sh
+          scripts/run_compose_demo_ios.sh
+      # Prebid's own PrebidDemo (Swift package project) at the matched native release, migrated by
+      # tests/prebid-demos/ios.patch, against this checkout's package.
+      - name: Prebid's demo app, migrated
+        run: scripts/prebid_demos.sh ios
+      # Its Objective-C app, migrated by tests/prebid-demos/objc.patch; Google IMA comes from the step before.
+      - name: Prebid's Objective-C demo app, migrated
+        run: scripts/prebid_demos.sh objc
+      # InternalTestApp with its unit and UI test targets (built, not run), by tests/prebid-demos/ios-internal.patch.
+      - name: Prebid's internal test app, migrated
+        run: scripts/prebid_demos.sh ios-internal
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-test-reports
+          path: |
+            core/build/reports/tests/
+            compose/build/reports/tests/
+
+  checks:
+    name: Scripts, plugin and website
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: MRAID bridge
+        run: node scripts/test_mraid_js.js
+      - name: Native release checker
+        run: python3 scripts/test_check_native_releases.py
+      - name: Native Android sources, for the plugin's list of native packages
+        run: git clone --quiet --depth 1 --branch "$(sed -n 's/^PREBID_MOBILE_VERSION=//p' gradle.properties)" https://github.com/prebid/prebid-mobile-android.git _ref/android
+      - name: Migration plugin data is up to date
+        run: |
+          python3 scripts/build_migration_plugin_data.py
+          git diff --exit-code -- plugins/ || { echo "Run scripts/build_migration_plugin_data.py and commit the result" >&2; exit 1; }
+      - name: Migration plugin
+        run: python3 scripts/test_migration_plugin.py
+      - name: Website
+        working-directory: website
+        run: |
+          npm ci
+          npm run build

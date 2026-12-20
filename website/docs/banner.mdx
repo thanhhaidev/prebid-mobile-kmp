@@ -1,0 +1,280 @@
+---
+title: Banner
+description: Banners rendered by Prebid Mobile KMP with BannerView, HTML with MRAID 3.0 and outstream VAST video, with auto refresh.
+---
+
+# Banner
+
+`BannerView` runs a Prebid auction, renders the winning creative and refreshes it. The creative is HTML in a web view
+(with MRAID 3.0) or VAST video in the platform's player. The SDK sends the win and impression notices itself.
+
+## Add a banner
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.BannerViewListener
+import org.prebid.mobile.PrebidAdError
+import org.prebid.mobile.api.rendering.BannerView
+
+val banner = BannerView(context, "prebid-demo-banner-320-50", AdSize(320, 50))
+banner.listener = object : BannerViewListener {
+    override fun onAdLoaded() {}
+    override fun onAdDisplayed() {}
+    override fun onAdFailed(error: PrebidAdError) {}
+    override fun onAdClicked() {}
+    override fun onAdClosed() {}
+}
+banner.refreshIntervalSeconds = 60 // 30–120 s; 0 turns refresh off
+container.addView(banner)
+banner.loadAd()
+
+// When the screen goes away (onDestroy):
+banner.destroy()
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.AdSize;
+import org.prebid.mobile.BannerViewListener;
+import org.prebid.mobile.PrebidAdError;
+import org.prebid.mobile.api.rendering.BannerView;
+
+BannerView banner = new BannerView(context, "prebid-demo-banner-320-50", new AdSize(320, 50));
+banner.setListener(new BannerViewListener() {
+    @Override public void onAdLoaded() {}
+    @Override public void onAdDisplayed() {}
+    @Override public void onAdFailed(PrebidAdError error) {}
+    @Override public void onAdClicked() {}
+    @Override public void onAdClosed() {}
+});
+banner.setRefreshIntervalSeconds(60); // 30–120 s; 0 turns refresh off
+container.addView(banner);
+banner.loadAd();
+
+// When the screen goes away (onDestroy):
+banner.destroy();
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import UIKit
+import PrebidMobile
+
+final class ArticleViewController: UIViewController, BannerViewDelegate {
+    private var banner: BannerView!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        banner = BannerView(frame: CGRect(x: 0, y: 0, width: 320, height: 50),
+                            configID: "prebid-demo-banner-320-50",
+                            adSize: CGSize(width: 320, height: 50))
+        banner.delegate = self
+        banner.refreshInterval = 60 // 30–120 s; 0 turns refresh off
+        view.addSubview(banner)
+        banner.loadAd()
+    }
+
+    func bannerViewPresentationController() -> UIViewController? { self }
+    func bannerView(_ bannerView: BannerView, didReceiveAdWithAdSize adSize: CGSize) {}
+    func bannerView(_ bannerView: BannerView, didFailToReceiveAdWith error: Error) {}
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import PrebidMobile;
+
+@interface ArticleViewController : UIViewController <BannerViewDelegate>
+@property (nonatomic, strong) BannerView *banner;
+@end
+
+@implementation ArticleViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.banner = [[BannerView alloc] initWithFrame:CGRectMake(0, 0, 320, 50)
+                                           configID:@"prebid-demo-banner-320-50"
+                                             adSize:CGSizeMake(320, 50)];
+    self.banner.delegate = self;
+    self.banner.refreshInterval = 60; // 30–120 s; 0 turns refresh off
+    [self.view addSubview:self.banner];
+    [self.banner loadAd];
+}
+
+- (UIViewController *)bannerViewPresentationController {
+    return self;
+}
+
+- (void)bannerView:(BannerView *)bannerView didFailToReceiveAdWith:(NSError *)error {}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+On Android, a banner can also be declared in a layout, with the native SDK's attributes. Find it by its id, then set
+its listener and call `loadAd()`:
+
+```xml
+<org.prebid.mobile.api.rendering.BannerView
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/banner"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:configId="prebid-demo-banner-320-50"
+    app:adWidth="320"
+    app:adHeight="50"
+    app:refreshIntervalSec="60" />
+```
+
+- **Refresh** happens only while the banner is on screen and not expanded, every 30 to 120 seconds. `stopRefresh()`
+  stops it and keeps the ad.
+- **Lifecycle:** on Android, call `destroy()` when the screen goes away. On iOS the banner is released with its view.
+
+## Events
+
+| What happened | Kotlin / Java `listener` | Swift / Objective-C `delegate` |
+| --- | --- | --- |
+| The creative is ready | `onAdLoaded` | `bannerView(_:didReceiveAdWithAdSize:)` |
+| The creative is on screen | `onAdDisplayed` | `bannerViewDidDisplay(_:)` |
+| No bid, a timeout or a rendering error | `onAdFailed(error)`; `error.resultCode` says which | `bannerView(_:didFailToReceiveAdWith:)` |
+| The user tapped the ad | `onAdClicked` | `bannerViewWillPresentModal(_:)`, or `bannerViewWillLeaveApplication(_:)` for a link outside the app |
+| The user closed the in-app browser or an expanded ad | `onAdClosed` | `bannerViewDidDismissModal(_:)` |
+
+A tap opens a web page in the in-app browser: the SDK's web view screen on Android, `SFSafariViewController` on iOS.
+Any other link opens outside the app.
+
+## Outstream video
+
+Ask for video instead of display. The video plays muted while half of the banner is on screen, and pauses when it
+isn't.
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.AdUnitFormat
+import org.prebid.mobile.api.rendering.BannerView
+
+val outstream = BannerView(context, "prebid-demo-video-outstream", AdSize(300, 250))
+outstream.adUnitFormats = setOf(AdUnitFormat.VIDEO)
+outstream.loadAd()
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import java.util.EnumSet;
+import org.prebid.mobile.AdSize;
+import org.prebid.mobile.api.data.AdUnitFormat;
+import org.prebid.mobile.api.rendering.BannerView;
+
+BannerView outstream = new BannerView(context, "prebid-demo-video-outstream", new AdSize(300, 250));
+outstream.setAdUnitFormats(EnumSet.of(AdUnitFormat.VIDEO));
+outstream.loadAd();
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+let outstream = BannerView(frame: CGRect(x: 0, y: 0, width: 300, height: 250),
+                           configID: "prebid-demo-video-outstream",
+                           adSize: CGSize(width: 300, height: 250))
+outstream.adFormats = [.video]
+outstream.loadAd()
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+BannerView *outstream = [[BannerView alloc] initWithFrame:CGRectMake(0, 0, 300, 250)
+                                                 configID:@"prebid-demo-video-outstream"
+                                                   adSize:CGSizeMake(300, 250)];
+outstream.adFormats = [NSSet setWithObject:AdFormat.video];
+[outstream loadAd];
+```
+
+</TabItem>
+</Tabs>
+
+"On screen" also needs the app to be active (iOS) and its window focused (Android): a video pauses in the background
+or under the notification shade, and a banner doesn't refresh there. VAST 2 to 4, with up to five wrapper levels,
+companion end cards and every tracking event, is handled in shared code.
+
+## From shared Kotlin
+
+A Kotlin Multiplatform app can create the banner in `commonMain`. `RenderingAds` creates the ad units, and `adView` is
+the view to put on screen: the banner itself on Android, a `UIView` on iOS.
+
+```kotlin title="commonMain"
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.BannerViewListener
+import org.prebid.mobile.PlatformContext
+import org.prebid.mobile.PlatformView
+import org.prebid.mobile.PrebidAdError
+import org.prebid.mobile.api.rendering.RenderingAds
+
+// context: an Android activity; null on iOS.
+fun loadBanner(context: PlatformContext?): PlatformView {
+    val banner = RenderingAds.banner(context, "prebid-demo-banner-320-50", AdSize(320, 50))
+    banner.refreshIntervalSeconds = 60
+    banner.listener = object : BannerViewListener {
+        override fun onAdLoaded() {}
+        override fun onAdDisplayed() {}
+        override fun onAdFailed(error: PrebidAdError) {}
+        override fun onAdClicked() {}
+        override fun onAdClosed() {}
+    }
+    banner.loadAd()
+    return banner.adView // android.view.View / UIView
+}
+```
+
+- In shared code, `BannerView`, `InterstitialRenderingAdUnit` and `RewardedAdUnit` have the members both platforms
+  have: listeners, sound and button settings, video parameters, ORTB config, `loadAd`, `show` and `destroy`.
+- Platform-only members, such as Android's Java setters or iOS's `supportSKOverlay`, are in `androidMain` and `iosMain`.
+- On Android, `InterstitialRenderingAdUnit` is the native SDK's `InterstitialAdUnit` under the shared name.
+- In Compose Multiplatform, use [`PrebidBanner`](./compose), which does all of this for you.
+
+## MRAID
+
+HTML creatives get `mraid.js` (MRAID 3.0), as with the native SDKs.
+
+| Feature | What the SDK does |
+| --- | --- |
+| `open`, `close`, `unload` | As MRAID 3.0 says |
+| `expand()` | Expands the ad full screen. `onAdClicked` when it expands, `onAdClosed` when it collapses |
+| `expand(url)` (two-part) | Loads the URL in a second, full-screen web view with `mraid.js`, in the `expanded` state. Closing it goes back to the ad |
+| `resize` | With MRAID's placement rules and a 50 dp close area. As the native SDKs, `setResizeProperties` needs every value, `allowOffscreen` included, and refuses a size past `getMaxSize()` (iOS always, Android when `allowOffscreen` is false). Each resize fires `stateChange`. On iOS, as the native SDK, the first resize is `onAdClicked` and going back is `onAdClosed`; Android reports neither |
+| `playVideo(url)` | Plays the video full screen over the ad, with a close button: Android's `VideoView`, iOS's `AVPlayerViewController`. A click when it opens, on iOS also a close when it closes; the ad's state doesn't change |
+| `createCalendarEvent` | Opens the calendar app (Android) or the system's New Event screen (iOS 17 and later), where the user saves the event |
+| `storePicture` | Asks "Save image?", then saves to the Pictures folder (Android) or the photo library (iOS, when the app's Info.plist has `NSPhotoLibraryAddUsageDescription`) |
+| `setOrientationProperties` | Turns and holds the screen of an expanded ad or an interstitial; the app gets its orientation back when the ad closes |
+| `supports(…)` | True only where the feature works on this device and app |
+| Events | Viewability, size and position, and MRAID 3's `exposureChange` and `audioVolumeChange` |
+| `getLocation`, `getCurrentAppOrientation`, `window.MRAID_ENV` | As MRAID 3.0 says; the location only when `PrebidMobile.shareGeoLocation` is on |
+| `useCustomClose` | Kept in the expand properties only, as MRAID 3 deprecates it: the SDK's close button always shows |
+
+Things to know:
+
+- **Android, orientation:** declare `android:configChanges="orientation|screenSize"` on the activity that shows the
+  banner. Without it the SDK doesn't turn the screen for an expanded ad, because recreating the activity would lose
+  the ad.
+- **iOS, orientation:** the screen only turns to orientations the app supports.
+- **Refusals:** when the user declines `storePicture`, or a download fails, the creative gets an MRAID `error` event.
+
+The demo apps have MRAID expand, resize and resize-with-errors examples.

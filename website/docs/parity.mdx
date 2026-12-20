@@ -1,0 +1,52 @@
+---
+title: Feature parity
+description: Prebid Mobile KMP 1.0.0 compared with the native Prebid Mobile 3.5.0 SDKs, feature by feature.
+---
+
+
+# Feature parity
+
+Prebid Mobile KMP 1.0.0 against Prebid Mobile **3.5.0**. The public classes of the Android SDK's `org.prebid.mobile` and `org.prebid.mobile.api` packages, the members of `PrebidMobile`, `TargetingParams`, `BannerView` and the full-screen ad units, the members of iOS's `Prebid` and `Targeting`, and the modules of both repositories were looked up in the KMP sources. Feature by feature, the gaps are below. Name by name, measured from compiled code, 94% of the Android and 93% of the iOS public members exist under the same name: see [Benchmark vs native SDKs](./benchmark) and [Migrating from the native SDKs](./migration).
+
+## Covered
+
+| Area | Native 3.5.0 | KMP 1.0.0 |
+| --- | --- | --- |
+| Configuration | `PrebidMobile` / `Prebid`: host, account, timeouts, status check, stored responses, headers, debug, `includeWinners`, `includeBidderKeys`, `filterOutUncachedBids`, EIDs placement | Same names |
+| Original API | Banner, interstitial, video, rewarded, native, in-stream, multiformat `PrebidAdUnit`, `fetchDemand`, auto refresh | Same |
+| Rendering API | `BannerView`, `InterstitialRenderingAdUnit`, `RewardedAdUnit`, MRAID 3.0, VAST with end cards, reward rules | Same |
+| Native | `NativeAdUnit`, assets, event trackers, `PrebidNativeAd`, GAM custom native | Same |
+| Ad servers | GAM event handlers (Android also on the GMA Next-Gen SDK); AdMob and MAX banner, interstitial, rewarded and native | Same class names |
+| Objective-C (iOS) | The SDK's classes, `NS_ENUM`s and selectors | Same names: 71 of 72 classes, 617 of 725 selectors ([Objective-C](./migration#objective-c)) |
+| Plugins | `PrebidMobilePluginRegister`, `PrebidMobilePluginRenderer`, `PluginEventListener` | Same register and listener; a renderer is written against KMP's plugin types (`PluginBid`, `PluginInterstitialController`), not the native SDK's internals ([Migration](./migration)) |
+| Measurement | Open Measurement, SKAdNetwork, SKOverlay (iOS) | Same |
+| Targeting & privacy | `TargetingParams` / `Targeting`, external IDs, ORTB config, TCF 2, GPP, US Privacy, COPPA | Same |
+| Server ad settings | `prebidmobilesdk` passthrough: `adconfiguration`, `sdkconfiguration` | Same, both platforms |
+| Creative timeouts | `creativeFactoryTimeout`, `creativeFactoryTimeoutPreRenderContent` | Same names, both platforms |
+| Full-screen buttons | `closeButtonArea`, `closeButtonPosition`, `skipButtonArea`, `skipButtonPosition`, `maxVideoDuration` | Same names, both platforms |
+| Logging | Android `setCustomLogger` | `PrebidMobile.customLogger`, both platforms |
+| Cache for reporting | `useCacheForReportingWithRenderingApi` | Same name, both platforms |
+| App keywords | iOS `Targeting.addAppKeyword` | `TargetingParams.addAppKeyword`, both platforms |
+
+## Same feature, other name
+
+| Native 3.5.0 | KMP |
+| --- | --- |
+| Android `BannerView.setAutoRefreshDelay`, iOS `refreshInterval` | `refreshIntervalSeconds` (both); Android also keeps `autoRefreshDelaySeconds` |
+| iOS `Targeting.itunesID` | `TargetingParams.bundleName` (`app.bundle`); `itunesID` in the `PrebidMobile` Swift module |
+| iOS `Targeting.addAppExtData` | `TargetingParams.addExtData` (`app.ext.data`) |
+| iOS `Targeting.locationPrecision` | `TargetingParams.locationDecimalPrecision` |
+| Android `PrebidMobile.registerPluginRenderer` (deprecated) | `PrebidMobilePluginRegister.registerPlugin` |
+| Android `setPbsConfig` | Internal: set from Prebid Server's response (iOS `timeoutUpdated` / `timeoutMillisDynamic` read it) |
+
+## Not in 1.0.0
+
+| Native 3.5.0 | Status |
+| --- | --- |
+| iOS `readsCachedLocationOnStart` | The SDK reads the last known location at each request, when `shareGeoLocation` (iOS `locationUpdatesEnabled`) is on |
+| Classes the native SDKs make public for their own use: `Util` (beyond `generateInstreamUriForGam`), iOS `ImageHelper`, `VisibilityMonitor`, `PrebidRenderer`, `PluginRendererFactory`, the ORTB model classes | Not ported ([Migration](./migration#not-ported-on-both-platforms)) |
+| A plugin renderer written against the native SDK's internal classes (`Bid`, `AdUnitConfig`, the display view protocols) | Rewritten to KMP's plugin types, the same on both platforms ([Migration](./migration#ios-names-that-change)) |
+| iOS `Host`'s non-tracking URL (`initializeSDK(serverURL:nonTrackingURLString:…)`) | Not ported |
+| iOS `Position.center`, `.custom`, `.undefined` for the close and skip buttons | Not ported: the native setters keep only top left and top right too |
+
+Behavior where the native SDKs disagree, and which one KMP follows, is on [Platform differences](./platform-differences).

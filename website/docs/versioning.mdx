@@ -1,0 +1,41 @@
+---
+title: Versioning
+description: How Prebid Mobile KMP numbers its releases, and how they map to the native Prebid Mobile SDKs.
+---
+
+# Versioning
+
+Prebid Mobile KMP has **its own version**, starting at **1.0.0**, and names the native Prebid Mobile release it matches: its **Prebid Mobile version**. 1.0.0 is built on Prebid Mobile **3.5.0** ([Android](https://github.com/prebid/prebid-mobile-android/tree/3.5.0) and [iOS](https://github.com/prebid/prebid-mobile-ios/tree/3.5.0)).
+
+| | Where | 1.0.0 |
+| --- | --- | --- |
+| KMP version | `PrebidMobile.sdkVersion`, `VERSION_NAME` in `gradle.properties`, Maven `io.github.thanhhaidev:prebid-mobile-kmp` | `1.0.0` |
+| Prebid Mobile version | `PrebidMobile.prebidMobileVersion`, `PREBID_MOBILE_VERSION` in `gradle.properties` | `3.5.0` |
+
+## Why two numbers
+
+The KMP SDK changes on its own schedule: a fix in shared code ships once, for both platforms, without waiting for a native release. Its version follows [semantic versioning](https://semver.org) for *its* API. The Prebid Mobile version says which native behavior it reproduces, so you can read the native SDKs' release notes and the [feature parity](./parity) page against it.
+
+| Change | Bump |
+| --- | --- |
+| Breaking change to the KMP public API, or a new Prebid Mobile major (4.x) | major: 2.0.0 |
+| New feature, or catching up with a Prebid Mobile minor or patch | minor: 1.1.0 |
+| Bug fix, same Prebid Mobile version | patch: 1.0.1 |
+
+## What Prebid Server sees
+
+Bid requests carry the **Prebid Mobile version**: `imp.displaymanagerver`, `app.ext.prebid.version` and the `PrebidRenderer` entry of `ext.prebid.sdk.renderers`. Prebid Server and analytics read these as a Prebid Mobile version, and the KMP SDK speaks exactly that version's protocol. `displaymanager` and `app.ext.prebid.source` stay `prebid-mobile`. To tell this SDK apart, requests also carry `app.ext.prebid.kmp.version`, the KMP version (`{"kmp": {"version": "1.0.0"}}`), which the native SDKs don't send. Mediation adapters report the KMP version to AdMob and MAX.
+
+```kotlin
+PrebidMobile.sdkVersion        // "1.0.0"
+PrebidMobile.prebidMobileVersion // "3.5.0"
+```
+
+## Following the native releases
+
+A daily workflow (`.github/workflows/native-releases.yml`) opens an issue, labelled `native-release`, for each
+release of prebid-mobile-android or prebid-mobile-ios newer than `PREBID_MOBILE_VERSION`: its release notes, the diff
+from the matched release grouped by area (public API, rendering, adapters, tests), and the checklist for aligning KMP.
+`PREBID_MOBILE_VERSION` moves to the new release once both platforms are aligned, in a minor or major KMP release.
+
+Every release is listed in [`CHANGELOG.md`](https://github.com/thanhhaidev/prebid-mobile-kmp/blob/main/CHANGELOG.md).

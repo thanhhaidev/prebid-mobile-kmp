@@ -1,0 +1,217 @@
+---
+title: Benchmark vs native SDKs
+description: Prebid Mobile KMP 1.0.0 measured against the native Prebid Mobile 3.5.0 SDKs on Android and iOS — speed, size, API coverage, features and code.
+---
+
+import {CompareChart, CoverageChart, FeatureMatrix, StatGrid} from '@site/src/components/Benchmark';
+import {latency, size, apiCoverage, code, tests, features} from '@site/src/data/benchmark';
+
+# Benchmark vs native SDKs
+
+Prebid Mobile KMP 1.0.0 against the native Prebid Mobile **3.5.0** SDKs (`prebid-mobile-android`,
+`prebid-mobile-ios`), built from source on the same machine and measured the same way, on 22 December 2026. Every
+number on this page was measured, not estimated: the code and the raw results are in
+[`/benchmarks`](https://github.com/thanhhaidev/prebid-mobile-kmp/tree/main/benchmarks).
+
+<StatGrid
+  items={[
+    {label: 'Launch to first bid · Android', kmp: '167 ms', native: 'native 356 ms', verdict: 'KMP 2.1× faster', who: 'kmp'},
+    {label: 'fetchDemand median · iOS', kmp: '2.16 ms', native: 'native 3.28 ms', verdict: 'KMP 1.5× faster', who: 'kmp'},
+    {label: 'APK growth · Android', kmp: '211 KB', native: 'native 427 KB', verdict: 'KMP 2.0× smaller', who: 'kmp'},
+    {label: 'Binary download · iOS', kmp: '1.41 MB', native: 'native 0.90 MB', verdict: 'native 1.6× smaller', who: 'native'},
+    {label: 'Code to maintain', kmp: '16.9K lines', native: 'native 66.0K lines', verdict: 'KMP 3.9× less', who: 'kmp'},
+    {label: 'Native API under the same name', kmp: '94% · 93%', native: 'of native members, Android · iOS', verdict: 'some code changes', who: 'native'},
+  ]}
+/>
+
+**In short:**
+
+- **Better:** as fast or faster in the steady state, much smaller on Android, one codebase instead of two.
+- **Worse:** about 530 KB more download on iOS, about 0.2 ms more CPU per call on Android, and on Android a slower first `fetchDemand`
+  in the first launch after the app is installed, when it is called right after initialization (184 ms against 81 ms).
+- **Not fully drop-in:** most call sites keep their native names, some change
+  ([Migrating from the native SDKs](./migration)).
+- **One partial feature:** iOS location is read at each request rather than kept updated.
+
+## Speed
+
+Each app calls `BannerAdUnit.fetchDemand` 300 times in a row, after 30 warm-up calls, against a local stand-in for
+Prebid Server that returns the same three-bidder response to both SDKs.
+
+- The time runs from the call to the callback: building the OpenRTB request, the HTTP round trip on the loopback,
+  parsing the response and building the targeting keywords.
+- Every call returned a bid. The numbers are the median of ten cold launches of each SDK, taken in turn.
+- **Steady state** starts two seconds after initialization, when the app's own launch work is over. **Start-up** is
+  measured in separate launches that call `fetchDemand` right after initialization.
+- Right after initialization the slowest calls (p99) are much slower for both SDKs: 17.2 ms (KMP) and 14.2 ms (native)
+  on Android, 36.9 ms and 46.4 ms on iOS. Those calls are mostly among the first 100 of the 300: they compete with the
+  work of launching the app.
+
+### Android
+
+<CompareChart title="fetchDemand, steady state" unit="ms" rows={latency.android.rows} note={`${latency.android.device}. Release builds. CPU per call is process CPU time over the 300 calls.`} />
+
+<CompareChart title="Start-up" unit="ms" rows={latency.android.startup} note="KMP does less in initializeSdk and more on the first request; from launch to the first bid, with the request made right after initialization, it is 189 ms ahead." />
+
+Both SDKs read the web view's user agent, which loads the WebView provider, and the advertising id once per process.
+Native does it before it reports that initialization is complete. KMP doesn't make the app wait: it does the same in the
+background, and saves the user agent for the next launch, until WebView or the system is updated. So only in the first
+launch after an install does a request made right away wait for WebView: 184 ms, against 81 ms with native.
+
+Native always brings Google's advertising id library; with KMP it is [optional](./installation#android). The KMP app
+measured here has it, for speed and for size, and both apps send the id. One difference remains: native also starts the
+OM SDK during initialization, KMP with the first ad it renders.
+
+### iOS
+
+<CompareChart title="fetchDemand, steady state" unit="ms" rows={latency.ios.rows} note={`${latency.ios.device}. Both SDKs built with -O.`} />
+
+<CompareChart title="Start-up" unit="ms" rows={latency.ios.startup} />
+
+<details>
+<summary>Table view</summary>
+
+| Metric (ms, median) | Android KMP | Android native | iOS KMP | iOS native |
+| --- | --: | --: | --: | --: |
+| fetchDemand p50 | 3.01 | 4.25 | 2.16 | 3.28 |
+| fetchDemand p90 | 3.47 | 4.73 | 2.66 | 3.63 |
+| fetchDemand p99 | 4.66 | 6.06 | 3.20 | 4.20 |
+| CPU per call | 1.82 | 1.60 | 2.06 | 3.18 |
+| initializeSdk | 69.0 | 302.4 | 93.9 | 93.8 |
+| First fetchDemand, right after | 91.9 | 78.8 | 7.5 | 18.3 |
+| First fetchDemand, 2 s later | 20.1 | 22.8 | 18.9 | 42.2 |
+| Launch to first bid | 166.8 | 356.1 | 101.4 | 112.4 |
+| Same, first launch after install | 249.1 | 390.8 | – | – |
+
+</details>
+
+The auction itself takes tens to hundreds of milliseconds on a real network, so a millisecond either way per call is not something users notice. What the numbers show is that sharing the code did not make the SDK slower.
+
+## Size
+
+### Android
+
+<CompareChart title="What the SDK adds to an app" unit="KB" rows={size.android} note="APK growth: the same one-screen app that calls fetchDemand, built with R8 and resource shrinking, minus the same app without the SDK (20 KB); without the advertising id library KMP adds 162 KB. DEX after R8: the SDK and all its runtime dependencies, with Prebid's own keep rules plus the public API kept." />
+
+The native SDK pulls in **58** runtime libraries (21 MB of classes before R8: Media3 ExoPlayer, Play Services, Guava, AndroidX); KMP pulls in **7** (4 MB: Kotlin, coroutines, serialization, OM SDK). KMP plays video with the platform player, so it doesn't need ExoPlayer.
+
+### iOS
+
+<CompareChart title="SDK binary, arm64, release" unit="KB" rows={size.ios} note="Native: the PrebidMobile Swift module as a dynamic library. KMP: the static framework linked into a dynamic library with dead stripping. Both stripped. The OM SDK framework (302 KB) is the same for both and left out." />
+
+On iOS the Swift runtime ships with the system, while KMP carries the Kotlin/Native runtime, coroutines and serialization inside the framework. That is where the extra ~530 KB (compressed) comes from.
+
+<details>
+<summary>Table view</summary>
+
+| KB | KMP | Native |
+| --- | --: | --: |
+| Android APK growth (R8 + shrinkResources) | 211 | 427 |
+| Android DEX after R8, SDK + dependencies | 963 | 1,559 |
+| Android AAR (KMP: OM SDK included) | 1,139 | 912 |
+| Android runtime libraries | 7 (3,975 KB) | 58 (21,256 KB) |
+| iOS arm64 binary, stripped | 5,105 | 2,682 |
+| iOS binary, gzip | 1,446 | 918 |
+
+</details>
+
+## Features
+
+Feature by feature against the native 3.5.0 SDKs. The full list with names is on [Feature parity](./parity).
+
+<FeatureMatrix areas={features} />
+
+## API compatibility
+
+How much of the native public API exists in KMP **under the same name**, read from compiled code:
+
+- **What is compared:** on Android, both AARs; on iOS, the native SDK's Swift interface against what the KMP
+  framework and its `PrebidMobile` Swift module export. The core SDK is compared here; the adapters are below.
+- **What counts:** only the API Prebid documents. The packages and files its own API reference leaves out, and
+  classes documented as internal, are left out on both sides. Protocols count, with their requirements.
+- **Names, not types:** `setTimeoutMillis` and `timeoutMillis` count as the same name, and so do `DATA_TYPE` and
+  `DataType`. A name with the wrong type counts as covered, so building Prebid's own demo apps against KMP is the
+  check for those ([Migrating](./migration)).
+
+<CoverageChart
+  rows={[
+    {label: 'Android types', covered: apiCoverage.android.types[0], total: apiCoverage.android.types[1]},
+    {label: 'Android members', covered: apiCoverage.android.members[0], total: apiCoverage.android.members[1]},
+    {label: 'iOS types', covered: apiCoverage.ios.types[0], total: apiCoverage.ios.types[1]},
+    {label: 'iOS members', covered: apiCoverage.ios.members[0], total: apiCoverage.ios.members[1]},
+    {label: 'Objective-C classes', covered: apiCoverage.iosObjC.types[0], total: apiCoverage.iosObjC.types[1]},
+    {label: 'Objective-C selectors', covered: apiCoverage.iosObjC.members[0], total: apiCoverage.iosObjC.members[1]},
+  ]}
+/>
+
+The native names are a layer over the shared API, not a second SDK:
+
+- **Android:** extra members of the same Kotlin classes: static members for Java, `setX` setters, `@JvmOverloads`
+  constructors.
+- **iOS:** a Swift module, `PrebidMobile`, of type aliases (`Prebid`, `Targeting`, `NativeRequest`), extensions
+  (`delegate`, `Bool?` consent flags, `ResultCode.prebidDemandFetchSuccess`) and a `BannerView` that is a `UIView`.
+  With `import PrebidMobileKMP` alone, iOS code sees the Kotlin names: {apiCoverage.iosKotlinNames.members[0]} of
+  {apiCoverage.iosKotlinNames.members[1]} iOS members.
+- **Objective-C** is measured more strictly, by exact class name and selector (`initWithConfigId:size:`,
+  `fetchDemandWithAdObject:completion:`), getters and setters apart. The class missing is `PluginRendererFactory`.
+  Most missing selectors are the native SDK's plumbing (the `BannerView` display delegate methods, `AdUnitConfig`)
+  or members [Migrating](./migration) lists. Prebid's own Objective-C demo app compiles against KMP with the changes
+  Migrating lists.
+- **The GAM, AdMob and MAX adapters,** in Objective-C: {apiCoverage.iosObjCAdapters.types[0]} of
+  {apiCoverage.iosObjCAdapters.types[1]} classes and {apiCoverage.iosObjCAdapters.members[0]} of
+  {apiCoverage.iosObjCAdapters.members[1]} selectors. The class names and the initializers apps call match. The rest
+  are the callbacks Google Mobile Ads, AppLovin and the SDK make into the adapters (`bannerViewDidReceiveAd:`),
+  which apps don't call.
+
+A miss is one of three things: a feature KMP doesn't have (see above), an internal the native SDK happens to make
+public (`LogUtil`, `Util`, the ORTB model classes), or a name that is left out rather than faked.
+[Migrating from the native SDKs](./migration) lists what changes. The per-class report in
+[`benchmarks/results`](https://github.com/thanhhaidev/prebid-mobile-kmp/tree/main/benchmarks/results) lists every
+missing name.
+
+## Code and tests
+
+<CompareChart title="Lines to maintain (Android + iOS)" unit="lines" rows={code} note="Non-blank, non-comment lines. Native: prebid-mobile-android (core, GAM, AdMob, MAX) plus prebid-mobile-ios (core, event handlers). KMP: prebid-mobile-kmp (common, Android, iOS), the `PrebidMobile` Swift module and the adapters." />
+
+- **Native:** **{tests.android.toLocaleString('en-US')}** Android tests and
+  **{tests.ios.toLocaleString('en-US')}** iOS tests, each suite for one platform.
+- **KMP:** **{tests.kmp}** tests in `commonTest`, each run on the JVM and on the iOS simulator ({tests.kmpRuns} runs).
+  The suites are smaller, but one test covers both platforms.
+
+### Checked against the native SDKs
+
+Both native SDKs, at 3.5.0, were run on an Android emulator and an iOS simulator, and KMP was compared with what
+they did:
+
+- **Bid requests:** 13 scenarios: banner, interstitial, video, rewarded, native, multiformat, targeting and
+  first-party data, user IDs, Prebid Server settings, and the Rendering API's banner, interstitial and rewarded. KMP
+  builds the same request, field by field, on both platforms. Only what the device and the app decide is left out
+  (`device`, `app.bundle`, the random ids).
+- **Results and tracking:** 24 Prebid Server responses: wins, no bids, an empty answer, a server error, native and
+  video wins, Prebid Cache, video interstitials played, tapped and with an end card, and MRAID creatives that open,
+  expand, resize, unload and play video. KMP reports the same results and listener events, and sends the same
+  requests afterwards: win and impression events, `nurl`, `burl`, Prebid Cache calls, click trackers, VAST tracking
+  and end card tracking. On iOS it also makes the same calls to the Open Measurement SDK.
+- **Where the native SDKs disagree,** KMP does one thing on both platforms. Responses without bids are `NO_BIDS`, as
+  on iOS. A server error is `PREBID_SERVER_ERROR`, as on Android. A native ad's win notice goes out when the app
+  reads the ad, as on iOS. Every case is on [Platform differences](./platform-differences).
+- **Not compared:** Android's OM calls, which can't be recorded (a verification script sees the same session events
+  on both platforms), the views each SDK declares as friendly obstructions, MRAID's `setOrientationProperties`,
+  `storePicture` and `createCalendarEvent`, and SKAdNetwork. Unit tests cover those.
+
+[Build & test](./contributing#checks-against-the-native-sdks) explains how these tests run and how to record them
+again for a new Prebid Mobile version.
+
+## Should you switch?
+
+**A good fit today** if you use the original API or the rendering API (banner, interstitial, rewarded, video) with GAM, AdMob or AppLovin MAX, and you want one integration and one set of fixes for both apps. On Android you also get a smaller app and a shorter time from launch to the first bid (only the first launch after an install has a slower first `fetchDemand`).
+
+**Wait, or keep native for now,** if every kilobyte of your iOS download counts; or if you can't change any call site during the migration.
+
+## How it was measured
+
+- **Machine:** Apple M1, 16 GB. Android 16 emulator (arm64, `Prebid_Test_API36`) and iOS 26.4 simulator (iPhone 17 Pro). Emulators and simulators are not phones: compare the two columns, not the absolute numbers.
+- **Builds:** native SDKs from source at 3.5.0 (`assembleRelease`; `swiftc -O -wmo`), KMP 1.0.0 release builds. Latency apps: release, R8 off. Size apps: release, R8 and `shrinkResources` on.
+- **Server:** `benchmarks/mock_pbs.py` on `127.0.0.1`, the same response for both SDKs, so network speed is left out on purpose.
+
+To run it again, follow [`benchmarks/README.md`](https://github.com/thanhhaidev/prebid-mobile-kmp/tree/main/benchmarks).

@@ -1,0 +1,75 @@
+---
+title: Measurement & plugins
+sidebar_label: Measurement & plugins
+description: Open Measurement, SKAdNetwork and SKOverlay, and plugin renderers in Prebid Mobile KMP.
+---
+
+# Measurement & plugins
+
+## Open Measurement
+
+Rendered ads are measured with the IAB OM SDK 1.4.1, partner `Prebid` by default (set `TargetingParams.omidPartnerName` and `omidPartnerVersion` to change it).
+
+- HTML creatives get an HTML session; videos get a native session with the VAST `<AdVerifications>` scripts and the media events (quartiles, pause, resume, volume, skip, click).
+- The SDK's own buttons (close, sound, skip) are registered as friendly obstructions.
+- Rendering requests announce OM with `banner.api` 7 and `source.ext.omidpn` / `omidpv`.
+
+| Platform | Setup |
+| --- | --- |
+| Android | Nothing: the OM SDK classes are inside the AAR |
+| iOS | Nothing through the Swift package: Xcode embeds `OMSDK_Prebidorg.framework`. Linking the XCFramework by hand, embed it (*Embed & Sign*), because the Kotlin framework is static |
+
+## SKAdNetwork <Only platform="ios" />
+
+The SDK sends `imp.ext.skadn` with the `SKAdNetworkItems` of your Info.plist, the versions the OS supports and `TargetingParams.sourceapp`. When a bid carries `ext.skadn`, it is used as in the native SDK:
+
+- **View-through (fidelity 0):** an SKAdImpression starts while the ad is on screen and ends when it leaves.
+- **Click-through (fidelity 1):** a tap opens StoreKit's product page instead of the click URL. If StoreKit can't load the page, it is closed instead of covering the ad.
+- **SKOverlay:** with `supportSKOverlay = true` on an interstitial or rewarded ad, an overlay for the advertised app appears after the bid's delay.
+
+### With the Original API
+
+When GAM renders the Prebid creative, the bid's SKAdNetwork data is reached through the creative: a winning bid with click-through data is cached on the device and its `hb_cache_id_local` key goes to GAM with the others. After GAM has shown the ad, ask the ad unit to find the bid in it, as with the native SDK:
+
+```swift
+import GoogleMobileAds
+
+let bannerAdUnit = BannerAdUnit(configId: "prebid-demo-banner-320-50", size: CGSize(width: 320, height: 50))
+let gamBannerView = AdManagerBannerView(adSize: AdSizeBanner)
+let interstitialAdUnit = InterstitialAdUnit(configId: "prebid-demo-display-interstitial-320-480")
+
+// Banner: a tap on the creative opens the App Store product page (the tap still reaches the creative).
+bannerAdUnit.activatePrebidSKAdNetworkStoreKitAdsFlow(adView: gamBannerView)
+
+// Interstitial, before presenting the GAM interstitial.
+interstitialAdUnit.activatePrebidSKAdNetworkStoreKitAdsFlow()
+
+// SKOverlay: ask for it in the request, then show and dismiss it around the GAM interstitial.
+interstitialAdUnit.supportSKOverlay = true
+interstitialAdUnit.activateSKOverlayIfAvailable()   // before presenting
+interstitialAdUnit.dismissSKOverlayIfAvailable()    // in adDidDismissFullScreenContent
+```
+
+`PrebidAdUnit` has the same calls (`activatePrebidBannerSKAdNetworkStoreKitAdsFlow(adView:)`, `activatePrebidInterstitialSKAdNetworkStoreKitAdsFlow()`), with `PrebidRequest.supportSKOverlayForInterstitial` for the overlay. A creative from the GAM line item that has no `hb_cache_id_local` is matched by the bid's `hb_uuid`. The view-through impression starts when the impression tracker sees the creative on screen.
+
+## Plugin renderers
+
+A plugin renderer draws the bids made for it: Prebid Server learns about it from `ext.prebid.sdk.renderers` in the request, and the bid names it in `ext.prebid.meta.rendererName` / `rendererVersion`.
+
+```kotlin
+object MyRenderer : PrebidMobilePluginRenderer {
+    override val name = "MyRenderer"
+    override val version = "1.0"
+    override val dataJson: String? = null        // sent to Prebid Server with the name and version
+    override val sendsWinNotice = false          // true: the plugin calls nurl itself
+    override fun isSupportRenderingFor(adUnit: PluginAdUnit) = !adUnit.isInterstitial
+    override fun createBannerView(container: PlatformView, bid: PluginBid, listener: BannerViewListener): PlatformView? =
+        TextView(container.context).apply { text = bid.adm; listener.onAdLoaded() }
+    override fun createInterstitialController(context: PlatformContext?, bid: PluginBid, listener: PluginInterstitialListener) = null
+}
+PrebidMobilePluginRegister.registerPlugin(MyRenderer)
+```
+
+In Swift the renderer is a class conforming to `PrebidMobilePluginRenderer`, registered with `PrebidMobilePluginRegister.shared.registerPlugin(renderer:)`; `PlatformView` is `UIView`. When a plugin returns no view or controller, the SDK renders the bid itself. A plugin gets a `PluginBid` (markup, price, size and the whole bid JSON).
+
+The demo apps' *In-App Display Banner Plugin Renderer* example registers a `SampleRenderer` that draws the creative under a label.

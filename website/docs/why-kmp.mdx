@@ -1,0 +1,63 @@
+---
+title: Why Kotlin Multiplatform
+sidebar_label: Why KMP
+description: Prebid Mobile ships two separate SDKs for one specification. Why this project rebuilds it as one Kotlin Multiplatform codebase, what that buys and what it costs.
+---
+
+# Why Kotlin Multiplatform
+
+Prebid Mobile is one product written twice. [prebid-mobile-android](https://github.com/prebid/prebid-mobile-android) and [prebid-mobile-ios](https://github.com/prebid/prebid-mobile-ios) implement the same specifications (OpenRTB 2.6, Prebid Server's extensions, MRAID, VAST, Open Measurement, the GAM, AdMob and MAX integrations) in two languages, two repositories and two release trains. Their sources add up to about 5 MB of Java and Kotlin and 5.6 MB of Swift and Objective-C.
+
+This project rebuilds the SDK so that everything the two platforms have in common is written, reviewed and tested **once**.
+
+## The cost of two SDKs
+
+Every change is made twice: a new Prebid Server field, an OpenRTB signal, a VAST edge case, a fix to the impression rule. Two implementations of one rule drift apart, and the drift is visible to publishers. Porting the two SDKs side by side turned up differences such as:
+
+| Topic | Android SDK | iOS SDK |
+| --- | --- | --- |
+| Bid response with no bids | `SUCCESS` | `NO_BIDS` |
+| Banner refresh bounds | 30–120 s | 15–120 s, 60 s by default |
+| Open Measurement partner name | `Prebid` | `Prebidorg` |
+| Mediation delegate | `setResponseToLocalExtras(…)` | `setUpAdObject(with:)`, `cleanUpAdObject()`, `getAdView()` |
+
+Anything built on top inherits this. The [prebid-mobile-flutter](https://github.com/thanhhaidev/prebid-mobile-flutter) plugin wraps both native SDKs, and a large part of its work is closing such gaps: its [platform differences](https://thanhhaidev.github.io/prebid-mobile-flutter/docs/platform-differences) page lists dozens of them, each one handled in Dart, Kotlin *and* Swift.
+
+## One codebase
+
+With Kotlin Multiplatform, the SDK's logic lives in `commonMain` and compiles to an Android library (AAR) and an iOS framework (XCFramework). The platform folders only implement a small set of interfaces: HTTP, device information, storage, views and the video player.
+
+<ShareBar
+  rows={[
+    {label: 'SDK core (prebid-mobile-kmp)', shared: 8619, android: 2058, ios: 2240},
+    {label: 'Tests', shared: 10573, android: 33, ios: 65},
+  ]}
+/>
+
+Lines of Kotlin code in `prebid-mobile-kmp` 1.0.0, without blank lines and comments. Two thirds of the SDK and nearly all of its tests are shared. The ad server adapters are thin too: their decisions (GAM's app-event race, the mediation bid store) are in the core, so the GAM, AdMob and MAX modules only call the third-party SDK.
+
+What that changes in practice:
+
+- **One behavior by construction.** A rule such as "fire the impression when half the ad has been on screen for one second" exists once, so it can't differ between platforms.
+- **One fix.** A viewability bug found on the Android emulator (the action bar covered a banner and the impression still fired) was fixed by subtracting covering views in shared code (`Exposure.kt`); each platform only lists the views drawn above the ad, so iOS got the same rule without a second implementation.
+- **One test suite, run twice.** The same tests, about 250, run on the JVM and on the iOS simulator, so a change that breaks one platform fails CI before review.
+- **One place for new features.** A new OpenRTB field, a bidding mechanism or an analytics event is written once in `commonMain` (see [Vision](/docs/vision)).
+- **Wrappers get simpler.** A Flutter or React Native plugin built on this SDK bridges one API with one behavior, instead of two.
+
+## Why not another cross-platform approach
+
+| Option | Why not, for an ad SDK |
+| --- | --- |
+| C++ or Rust core | Needs bindings on both sides (JNI, C headers), its own HTTP, JSON and threading, and a build that Android and iOS teams don't use day to day. |
+| Flutter or React Native | They are UI frameworks with their own runtime. An ad SDK must drop into any native app without imposing one. |
+| Two SDKs, shared spec tests | Catches drift late, and every feature is still written twice. |
+| **Kotlin Multiplatform** | Produces a plain AAR and XCFramework, uses the platform's own networking, web views and players, and Kotlin is already the Android SDK's language. |
+
+## What it costs
+
+The trade-offs are real, and the [roadmap](/docs/roadmap) tracks them:
+
+- **Swift ergonomics.** Kotlin types show up in Swift with their Kotlin shape: `PrebidMobile.shared`, `KotlinBoolean`, `companion`, lowercased enum cases. The `PrebidMobile` Swift module, a hand-written layer, gives iOS developers the native SDK's names over them; every new API needs its Swift name added there too.
+- **Static framework.** The Kotlin framework is static, so the IAB OM SDK (a dynamic framework) is a separate framework the app embeds: the Swift package does it, an app that links the XCFramework by hand adds it itself.
+- **Kotlin for iOS contributors.** Most changes are Kotlin; iOS developers review and write it. The platform layer and the Swift adapters stay in Swift.
+- **Not every name is ported.** The native SDKs' internal classes that are public only for their own use are left out, and a few APIs take a KMP shape; the [differences](/docs/platform-differences) page lists every intentional change.

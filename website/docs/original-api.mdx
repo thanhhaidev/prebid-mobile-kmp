@@ -1,0 +1,319 @@
+---
+title: Original API
+description: Header bidding for Google Ad Manager or any primary ad server. Prebid runs the auction and puts its targeting keywords on your ad request.
+---
+
+# Original API
+
+In the Original API your ad server stays in charge. Prebid runs the auction, then adds its targeting keywords (`hb_pb`, `hb_bidder`, `hb_cache_id`, …) to your ad request. Prebid line items in the ad server match those keywords, and the Prebid Universal Creative renders the cached bid when Prebid wins.
+
+## Banner with Google Ad Manager
+
+Fetch the bids, then load your ad request: the keywords are already in it.
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import com.google.android.gms.ads.admanager.AdManagerAdRequest
+import org.prebid.mobile.BannerAdUnit
+import org.prebid.mobile.ResultCode
+
+val adUnit = BannerAdUnit("prebid-demo-banner-320-50", 320, 50)
+adUnit.autoRefreshInterval = 60 // seconds, 30–120
+
+val builder = AdManagerAdRequest.Builder()
+adUnit.fetchDemand(builder) { resultCode ->
+    if (resultCode != ResultCode.SUCCESS) Log.d("Prebid", "no Prebid keywords: $resultCode")
+    adView.loadAd(builder.build()) // load the ad either way
+}
+
+// When the screen goes away:
+adUnit.stopAutoRefresh()
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import com.google.android.gms.ads.admanager.AdManagerAdRequest;
+import com.google.android.gms.ads.admanager.AdManagerAdView;
+import org.prebid.mobile.BannerAdUnit;
+
+void loadBanner(AdManagerAdView adView) {
+    BannerAdUnit adUnit = new BannerAdUnit("prebid-demo-banner-320-50", 320, 50);
+    adUnit.setAutoRefreshInterval(60); // seconds, 30–120
+
+    AdManagerAdRequest.Builder builder = new AdManagerAdRequest.Builder();
+    adUnit.fetchDemand(builder, resultCode -> adView.loadAd(builder.build()));
+}
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import UIKit
+import GoogleMobileAds
+import PrebidMobile
+
+final class FeedViewController: UIViewController {
+    private let adUnit = BannerAdUnit(configId: "prebid-demo-banner-320-50", size: CGSize(width: 320, height: 50))
+    private let bannerView = AdManagerBannerView(adSize: AdSizeBanner)
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        bannerView.adUnitID = "/21808260008/prebid_demo_app_original_api_banner"
+        bannerView.rootViewController = self
+        view.addSubview(bannerView)
+
+        let request = AdManagerRequest()
+        adUnit.fetchDemand(adObject: request) { [weak self] resultCode in
+            self?.bannerView.load(request) // customTargeting holds the Prebid keywords
+        }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import GoogleMobileAds;
+@import PrebidMobile;
+
+@interface FeedViewController : UIViewController
+@property (nonatomic, strong) BannerAdUnit *adUnit;
+@property (nonatomic, strong) GAMBannerView *bannerView;
+@end
+
+@implementation FeedViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.adUnit = [[BannerAdUnit alloc] initWithConfigId:@"prebid-demo-banner-320-50" size:CGSizeMake(320, 50)];
+    self.bannerView = [[GAMBannerView alloc] initWithAdSize:GADAdSizeBanner];
+    self.bannerView.adUnitID = @"/21808260008/prebid_demo_app_original_api_banner";
+    self.bannerView.rootViewController = self;
+    [self.view addSubview:self.bannerView];
+
+    GAMRequest *request = [GAMRequest request];
+    __weak typeof(self) weakSelf = self;
+    [self.adUnit fetchDemandWithAdObject:request completion:^(enum ResultCode resultCode) {
+        [weakSelf.bannerView loadRequest:request];
+    }];
+}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+- Load the ad request whatever the result: without bids it simply has no Prebid keywords.
+- `fetchDemand` fills an `AdManagerAdRequest` or its builder, a `Bundle` or a `MutableMap<String, String>` on
+  Android, and a GAM request or an `NSMutableDictionary` on iOS.
+- On iOS the SDK writes `customTargeting` through key-value coding, so it doesn't link Google Mobile Ads itself.
+
+To read the keywords and the bid yourself:
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.BannerAdUnit
+
+val adUnit = BannerAdUnit("prebid-demo-banner-320-50", 320, 50)
+lifecycleScope.launch {
+    val bidInfo = adUnit.fetchDemand() // suspends until the auction ends
+    val keywords: Map<String, String>? = bidInfo.targetingKeywords
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.BannerAdUnit;
+
+BannerAdUnit adUnit = new BannerAdUnit("prebid-demo-banner-320-50", 320, 50);
+adUnit.fetchDemand(bidInfo -> {
+    Map<String, String> keywords = bidInfo.getTargetingKeywords();
+});
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+let adUnit = BannerAdUnit(configId: "prebid-demo-banner-320-50", size: CGSize(width: 320, height: 50))
+adUnit.fetchDemand { bidInfo in
+    let keywords = bidInfo.targetingKeywords
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+BannerAdUnit *adUnit = [[BannerAdUnit alloc] initWithConfigId:@"prebid-demo-banner-320-50" size:CGSizeMake(320, 50)];
+[adUnit fetchDemandWithCompletionBidInfo:^(PBMBidInfo *bidInfo) {
+    NSDictionary<NSString *, NSString *> *keywords = bidInfo.targetingKeywords;
+}];
+```
+
+</TabItem>
+</Tabs>
+
+## Ad units
+
+| Ad unit | Request |
+| --- | --- |
+| `BannerAdUnit` | Display or video banner, one or more sizes; `autoRefreshInterval` 30–120 s |
+| `InterstitialAdUnit` | Full-screen display (`minWidthPerc` / `minHeightPerc`) or video |
+| `RewardedVideoAdUnit` | Rewarded video |
+| `InStreamVideoAdUnit` | In-stream video for your player; `Util.generateInstreamUriForGam` (iOS `IMAUtils.shared.generateInstreamUriForGAM`) builds the GAM ad tag URL for IMA from the bid's keywords |
+| `NativeAdUnit` | Native assets and event trackers (see [Native](/docs/native)) |
+| `PrebidAdUnit` + `PrebidRequest` | Multiformat: banner, video and native in one request |
+
+Display and video signals go on `bannerParameters` and `videoParameters`. The names are the same in every language;
+Swift and Objective-C write the constants `Signals.Api.MRAID_3` and so on, as natively.
+
+```kotlin
+import org.prebid.mobile.BannerAdUnit
+import org.prebid.mobile.BannerParameters
+import org.prebid.mobile.Signals
+import org.prebid.mobile.VideoParameters
+
+val adUnit = BannerAdUnit("prebid-demo-video-outstream-original-api", 300, 250)
+adUnit.bannerParameters = BannerParameters().apply { api = listOf(Signals.Api.MRAID_3, Signals.Api.OMID_1) }
+adUnit.videoParameters = VideoParameters(listOf("video/mp4")).apply {
+    protocols = listOf(Signals.Protocols.VAST_2_0, Signals.Protocols.VAST_3_0)
+    playbackMethod = listOf(Signals.PlaybackMethod.AutoPlaySoundOff)
+    placement = Signals.Placement.InBanner
+}
+```
+
+## Multiformat
+
+One `PrebidAdUnit` asks for every format the slot accepts; Prebid Server picks the winner.
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import com.google.android.gms.ads.admanager.AdManagerAdRequest
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.BannerParameters
+import org.prebid.mobile.NativeParameters
+import org.prebid.mobile.NativeTitleAsset
+import org.prebid.mobile.PrebidAdUnit
+import org.prebid.mobile.PrebidRequest
+import org.prebid.mobile.VideoParameters
+
+val request = PrebidRequest().apply {
+    bannerParameters = BannerParameters().apply { adSizes = setOf(AdSize(300, 250)) }
+    videoParameters = VideoParameters(listOf("video/mp4"))
+    nativeParameters = NativeParameters().apply { addAsset(NativeTitleAsset(90)) }
+}
+val builder = AdManagerAdRequest.Builder()
+PrebidAdUnit("prebid-demo-multiformat").fetchDemand(builder, request) { bidInfo ->
+    // bidInfo.resultCode, bidInfo.targetingKeywords, bidInfo.events…
+    adView.loadAd(builder.build())
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import com.google.android.gms.ads.admanager.AdManagerAdRequest;
+import org.prebid.mobile.AdSize;
+import org.prebid.mobile.BannerParameters;
+import org.prebid.mobile.NativeParameters;
+import org.prebid.mobile.NativeTitleAsset;
+import org.prebid.mobile.api.original.PrebidAdUnit;
+import org.prebid.mobile.api.original.PrebidRequest;
+import org.prebid.mobile.VideoParameters;
+
+BannerParameters banner = new BannerParameters();
+banner.setAdSizes(Collections.singleton(new AdSize(300, 250)));
+NativeParameters nativeParameters = new NativeParameters();
+nativeParameters.addAsset(new NativeTitleAsset(90));
+
+PrebidRequest request = new PrebidRequest();
+request.setBannerParameters(banner);
+request.setVideoParameters(new VideoParameters(Collections.singletonList("video/mp4")));
+request.setNativeParameters(nativeParameters);
+
+AdManagerAdRequest.Builder builder = new AdManagerAdRequest.Builder();
+new PrebidAdUnit("prebid-demo-multiformat").fetchDemand(builder, request, bidInfo -> {
+    // load builder.build() in your AdManagerAdView
+});
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import GoogleMobileAds
+
+let banner = BannerParameters()
+banner.adSizes = [CGSize(width: 300, height: 250)]
+let native = NativeParameters()
+native.assets = [NativeAssetTitle(length: 90, required: true)]
+
+let request = PrebidRequest(bannerParameters: banner,
+                            videoParameters: VideoParameters(mimes: ["video/mp4"]),
+                            nativeParameters: native)
+let gamRequest = AdManagerRequest()
+PrebidAdUnit(configId: "prebid-demo-multiformat").fetchDemand(adObject: gamRequest, request: request) { bidInfo in
+    // bidInfo.resultCode, bidInfo.targetingKeywords, bidInfo.events…
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import GoogleMobileAds;
+
+BannerParameters *banner = [[BannerParameters alloc] init];
+banner.adSizes = @[[NSValue valueWithCGSize:CGSizeMake(300, 250)]];
+NativeParameters *native = [[NativeParameters alloc] init];
+native.assets = @[[[NativeAssetTitle alloc] initWithLength:90 required:YES]];
+
+PrebidRequest *request = [[PrebidRequest alloc] initWithBannerParameters:banner
+                                                         videoParameters:[[VideoParameters alloc] initWithMimes:@[@"video/mp4"]]
+                                                        nativeParameters:native
+                                                          isInterstitial:NO
+                                                              isRewarded:NO];
+GAMRequest *gamRequest = [GAMRequest request];
+PrebidAdUnit *adUnit = [[PrebidAdUnit alloc] initWithConfigId:@"prebid-demo-multiformat"];
+[adUnit fetchDemandWithAdObject:gamRequest request:request completion:^(PBMBidInfo *bidInfo) {
+    // load gamRequest in your GAMBannerView
+}];
+```
+
+</TabItem>
+</Tabs>
+
+## Impression tracking
+
+The SDK can fire the winning bid's `burl` when its creative is actually shown, matched by `hb_cache_id`:
+
+```kotlin nocheck
+bannerAdUnit.activatePrebidImpressionTracker(adManagerAdView)     // waits for the creative in the ad view
+interstitialAdUnit.activateInterstitialPrebidImpressionTracker()  // watches the next screen the app shows
+```
+
+Swift and Objective-C: `activatePrebidAdViewImpressionTracker(adView:)` and
+`activatePrebidInterstitialImpressionTracker()`.
+
+## Other ad servers
+
+Any ad server can receive the keywords: implement `TargetingApplier` for its request type and register it with `TargetingAppliers.register(...)`. `fetchDemand(adObject)` then fills that object like a GAM request.
+
+## Result codes
+
+`fetchDemand` reports a `ResultCode`: `SUCCESS` (keywords added), `NO_BIDS`, `TIMEOUT`, `INVALID_*` for configuration errors, `SDK_NOT_INITIALIZED`, `NETWORK_ERROR`, `PREBID_SERVER_ERROR`, `NO_CACHED_BIDS` (with `filterOutUncachedBids`), `PREVIOUS_FETCH_NOT_COMPLETED` (iOS, as natively: a full-screen or native mediation ad unit asked to fetch while its last fetch runs), and `THIRD_PARTY` for ad server failures in the adapters. With bids but no winning `hb_pb` / `hb_bidder`, the result is `SUCCESS` with the bids' keywords; with no bid at all it is `NO_BIDS` on both platforms.

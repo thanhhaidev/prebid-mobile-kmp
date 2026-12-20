@@ -1,0 +1,3 @@
+language = Objective-C
+modules = OMSDK_Prebidorg
+package = org.prebid.mobile.internal.omsdk

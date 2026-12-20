@@ -1,0 +1,39 @@
+Prebid Mobile KMP
+Copyright 2026 thanhhaidev
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is an independent project. It is not affiliated with, sponsored by or endorsed by Prebid.org, Inc.
+"Prebid" and "Prebid.org" are trademarks of Prebid.org, Inc.; they are used here only to name the SDKs this
+product is derived from and compatible with.
+
+--------------------------------------------------------------------------------------------------------------
+Prebid Mobile SDK for Android and Prebid Mobile SDK for iOS
+--------------------------------------------------------------------------------------------------------------
+
+This product is a derivative work of:
+
+  Prebid Mobile SDK for Android   https://github.com/prebid/prebid-mobile-android
+  Prebid Mobile SDK for iOS       https://github.com/prebid/prebid-mobile-ios
+
+  Copyright 2018-2026 Prebid.org, Inc.
+  Licensed under the Apache License, Version 2.0.
+
+Prebid Mobile KMP ports their behavior, public API (class, member and constant names), bid request and response
+handling, rendering, MRAID and VAST logic, and their demo app examples to Kotlin Multiplatform. The code was
+rewritten and changed for that purpose: it is not a copy of their source files. Taken from them as they are:
+
+  - the close, skip and sound button images (PrebidImagesRepository.swift in prebid-mobile-ios), in
+    core/src/commonMain/kotlin/org/prebid/mobile/internal/rendering/ButtonIcon.kt;
+  - the bid requests and responses recorded from both SDKs for the parity tests, under benchmarks/golden;
+  - the API lists used by the migration plugin and the coverage benchmark, generated from their sources;
+  - the patches under tests/prebid-demos, which contain lines of Prebid's own demo apps (with their license
+    headers) to migrate them to Prebid Mobile KMP.
+
+--------------------------------------------------------------------------------------------------------------
+IAB Tech Lab Open Measurement SDK
+--------------------------------------------------------------------------------------------------------------
+
+third_party/omsdk holds the Open Measurement SDK 1.4.1 built for the partner namespace "Prebidorg", as the
+native Prebid SDKs ship it. The OM SDK is distributed under the IAB Tech Lab's terms for Open Measurement
+integration partners, not under this product's license. See https://iabtechlab.com/standards/open-measurement-sdk/.

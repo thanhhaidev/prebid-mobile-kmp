@@ -1,0 +1,1045 @@
+diff --git a/InternalTestApp/InternalTestApp.xcodeproj/project.pbxproj b/InternalTestApp/InternalTestApp.xcodeproj/project.pbxproj
+index 511af93..50b9687 100644
+--- a/InternalTestApp/InternalTestApp.xcodeproj/project.pbxproj
++++ b/InternalTestApp/InternalTestApp.xcodeproj/project.pbxproj
+@@ -7,6 +7,14 @@
+ 	objects = {
+ 
+ /* Begin PBXBuildFile section */
++		4B4D500000000000000000B0 /* PrebidMobile in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000000D0 /* PrebidMobile */; };
++		4B4D500000000000000001B0 /* PrebidMobileGAMEventHandlers in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000001D0 /* PrebidMobileGAMEventHandlers */; };
++		4B4D500000000000000002B0 /* PrebidMobileAdMobAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000002D0 /* PrebidMobileAdMobAdapters */; };
++		4B4D500000000000000003B0 /* PrebidMobileMAXAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000003D0 /* PrebidMobileMAXAdapters */; };
++		4B4D500000000000000010B0 /* PrebidMobile in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000010D0 /* PrebidMobile */; };
++		4B4D500000000000000011B0 /* PrebidMobileGAMEventHandlers in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000011D0 /* PrebidMobileGAMEventHandlers */; };
++		4B4D500000000000000012B0 /* PrebidMobileAdMobAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000012D0 /* PrebidMobileAdMobAdapters */; };
++		4B4D500000000000000013B0 /* PrebidMobileMAXAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = 4B4D500000000000000013D0 /* PrebidMobileMAXAdapters */; };
+ 		1B0FD5CB0A8F9E0436ED5E67 /* GoogleInteractiveMediaAds in Frameworks */ = {isa = PBXBuildFile; productRef = 86A774D4599F511B374CCE16 /* GoogleInteractiveMediaAds */; };
+ 		1CDE283BF25950719D556F64 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96C50DFCB7B91A257FE1FCF1 /* SceneDelegate.swift */; };
+ 		23A64395284FA606F2B1F3F7 /* AppLovinSDK in Frameworks */ = {isa = PBXBuildFile; productRef = C5FC8C2A03F14C95056A62E7 /* AppLovinSDK */; };
+@@ -29,8 +37,6 @@
+ 		34FC0CF624ADD5640045553E /* PrebidGAMRewardedController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34FC0CF524ADD5640045553E /* PrebidGAMRewardedController.swift */; };
+ 		4F3A0501548B422A41406C28 /* GoogleInteractiveMediaAds in Frameworks */ = {isa = PBXBuildFile; productRef = 247F56042C9EA72FFBDF455C /* GoogleInteractiveMediaAds */; };
+ 		530E722C292FACB20025B44D /* UIImageView+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530E722B292FACB20025B44D /* UIImageView+Extensions.swift */; };
+-		5324614B2FFE9D1200E3FDFD /* OMSDK_Prebidorg.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A0F10002E30000100C0DEAA /* OMSDK_Prebidorg.xcframework */; };
+-		5324614C2FFE9D1200E3FDFD /* OMSDK_Prebidorg.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5A0F10002E30000100C0DEAA /* OMSDK_Prebidorg.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+ 		53514CE12D08416B00A480C0 /* CustomRendererInterstitialController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53514CDF2D08416B00A480C0 /* CustomRendererInterstitialController.swift */; };
+ 		53514CE22D08416B00A480C0 /* SampleRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53514CD92D08416B00A480C0 /* SampleRenderer.swift */; };
+ 		53514CE32D08416B00A480C0 /* SampleModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53514CDC2D08416B00A480C0 /* SampleModalViewController.swift */; };
+@@ -132,13 +138,9 @@
+ 		53ED301429798104007D13EE /* TestCasesSectionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B3EEDE12101EDA200BAA0C4 /* TestCasesSectionsViewController.swift */; };
+ 		53ED301729798104007D13EE /* NativeEventTracker+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C4E60C27A2F6D700738370 /* NativeEventTracker+Extensions.swift */; };
+ 		53ED301829798104007D13EE /* PrebidRewardedController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34BA95FF249CC118006AE372 /* PrebidRewardedController.swift */; };
+-		53ED301A29798104007D13EE /* PrebidMobileAdMobAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92C833DC27B3CA8E00B99AC6 /* PrebidMobileAdMobAdapters.framework */; };
+-		53ED301B29798104007D13EE /* PrebidMobileGAMEventHandlers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92C833D827B3CA8000B99AC6 /* PrebidMobileGAMEventHandlers.framework */; };
+ 		53ED301C29798104007D13EE /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B5830AE20B43727002B2596 /* WatchConnectivity.framework */; };
+ 		53ED301D29798104007D13EE /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5BD84734252F23E70092AF74 /* CoreServices.framework */; };
+ 		53ED301E29798104007D13EE /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B5830AC20B4371F002B2596 /* WebKit.framework */; };
+-		53ED301F29798104007D13EE /* PrebidMobile.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5BCCF236273420690046CCFC /* PrebidMobile.framework */; };
+-		53ED302029798104007D13EE /* PrebidMobileMAXAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 924F662E27FECD9000C8DAF7 /* PrebidMobileMAXAdapters.framework */; };
+ 		53ED302129798104007D13EE /* OpenXMockServer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D086806B2398088A00E70E60 /* OpenXMockServer.framework */; };
+ 		53ED302229798104007D13EE /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B5830AA20B43717002B2596 /* SystemConfiguration.framework */; };
+ 		53ED302329798104007D13EE /* Social.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B5830A620B43703002B2596 /* Social.framework */; };
+@@ -161,10 +163,7 @@
+ 		53ED303629798104007D13EE /* UnifiedNativeAdView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3459DF0725E8D3FB004EC761 /* UnifiedNativeAdView.xib */; };
+ 		53ED303729798104007D13EE /* DummyTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5B8EB5EE22676914003CC15C /* DummyTableViewCell.xib */; };
+ 		53ED303B29798104007D13EE /* OpenXMockServer.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D086806B2398088A00E70E60 /* OpenXMockServer.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+-		53ED303C29798104007D13EE /* PrebidMobile.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5BCCF236273420690046CCFC /* PrebidMobile.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+ 		53ED305229798DBC007D13EE /* Info-Skadn.plist in Resources */ = {isa = PBXBuildFile; fileRef = 53ED305129798DBC007D13EE /* Info-Skadn.plist */; };
+-		5A0F10012E30000100C0DEAA /* OMSDK_Prebidorg.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A0F10002E30000100C0DEAA /* OMSDK_Prebidorg.xcframework */; };
+-		5A0F10032E30000100C0DEAA /* OMSDK_Prebidorg.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5A0F10002E30000100C0DEAA /* OMSDK_Prebidorg.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+ 		5B03D44624F5455F002F2B35 /* PBMGAMBannerEventHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B03D44524F5455F002F2B35 /* PBMGAMBannerEventHandlerTests.swift */; };
+ 		5B1BDB7F2100D59000B46B43 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5B1BDB7A2100D59000B46B43 /* LaunchScreen.xib */; };
+ 		5B1BDB802100D59000B46B43 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5B1BDB7C2100D59000B46B43 /* Main.storyboard */; };
+@@ -216,7 +215,6 @@
+ 		92102C7327B11DE1003F12B2 /* PrebidNativeAdFeedController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACF3557F25CD8C3000B9C8E5 /* PrebidNativeAdFeedController.swift */; };
+ 		92221CE12804AF5B005DF671 /* PrebidMAXInterstitialController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92221CE02804AF5B005DF671 /* PrebidMAXInterstitialController.swift */; };
+ 		92221CE52804BBB6005DF671 /* PrebidMAXRewardedController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92221CE42804BBB6005DF671 /* PrebidMAXRewardedController.swift */; };
+-		924F662F27FECD9000C8DAF7 /* PrebidMobileMAXAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 924F662E27FECD9000C8DAF7 /* PrebidMobileMAXAdapters.framework */; };
+ 		9262A8AC27720DE6009441A3 /* OpenXMockServer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D086806B2398088A00E70E60 /* OpenXMockServer.framework */; };
+ 		926CBF20278C8CD200E07BF2 /* PrebidAdMobInterstitialViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926CBF1F278C8CD200E07BF2 /* PrebidAdMobInterstitialViewController.swift */; };
+ 		92700C7D273C029F0006E9FA /* PrebidMRAID3UITest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92700C67273C029F0006E9FA /* PrebidMRAID3UITest.swift */; };
+@@ -248,10 +246,6 @@
+ 		92C475122796FF8400C26E27 /* PrebidAdMobNativeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C475112796FF8400C26E27 /* PrebidAdMobNativeViewController.swift */; };
+ 		92C4E60B27A2F5D900738370 /* NativeAsset+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE6E80C264D121A009324AC /* NativeAsset+Extensions.swift */; };
+ 		92C4E60D27A2F6D700738370 /* NativeEventTracker+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C4E60C27A2F6D700738370 /* NativeEventTracker+Extensions.swift */; };
+-		92C833D627B3C9EA00B99AC6 /* PrebidMobile.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5BCCF236273420690046CCFC /* PrebidMobile.framework */; };
+-		92C833D727B3C9EA00B99AC6 /* PrebidMobile.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5BCCF236273420690046CCFC /* PrebidMobile.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+-		92C833D927B3CA8000B99AC6 /* PrebidMobileGAMEventHandlers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92C833D827B3CA8000B99AC6 /* PrebidMobileGAMEventHandlers.framework */; };
+-		92C833DD27B3CA8E00B99AC6 /* PrebidMobileAdMobAdapters.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92C833DC27B3CA8E00B99AC6 /* PrebidMobileAdMobAdapters.framework */; };
+ 		92DDA440278EF42B0035F03E /* PrebidAdMobRewardedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DDA43F278EF42A0035F03E /* PrebidAdMobRewardedViewController.swift */; };
+ 		92E92502276B299F002B57F3 /* PrebidAdMobBannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E92501276B299F002B57F3 /* PrebidAdMobBannerViewController.swift */; };
+ 		92F9A5D027A15BB6007B0B17 /* NativeAdViewBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3461835425A6020500783A2C /* NativeAdViewBox.swift */; };
+@@ -332,8 +326,6 @@
+ 			dstSubfolderSpec = 10;
+ 			files = (
+ 				53ED303B29798104007D13EE /* OpenXMockServer.framework in Embed Frameworks */,
+-				53ED303C29798104007D13EE /* PrebidMobile.framework in Embed Frameworks */,
+-				5A0F10032E30000100C0DEAA /* OMSDK_Prebidorg.xcframework in Embed Frameworks */,
+ 			);
+ 			name = "Embed Frameworks";
+ 			runOnlyForDeploymentPostprocessing = 0;
+@@ -345,8 +337,6 @@
+ 			dstSubfolderSpec = 10;
+ 			files = (
+ 				929638FB27AC27FC00D30F3D /* OpenXMockServer.framework in Embed Frameworks */,
+-				92C833D727B3C9EA00B99AC6 /* PrebidMobile.framework in Embed Frameworks */,
+-				5324614C2FFE9D1200E3FDFD /* OMSDK_Prebidorg.xcframework in Embed Frameworks */,
+ 			);
+ 			name = "Embed Frameworks";
+ 			runOnlyForDeploymentPostprocessing = 0;
+@@ -532,15 +522,14 @@
+ 			isa = PBXFrameworksBuildPhase;
+ 			buildActionMask = 2147483647;
+ 			files = (
+-				53ED301A29798104007D13EE /* PrebidMobileAdMobAdapters.framework in Frameworks */,
+-				53ED301B29798104007D13EE /* PrebidMobileGAMEventHandlers.framework in Frameworks */,
++				4B4D500000000000000013B0 /* PrebidMobileMAXAdapters in Frameworks */,
++				4B4D500000000000000012B0 /* PrebidMobileAdMobAdapters in Frameworks */,
++				4B4D500000000000000011B0 /* PrebidMobileGAMEventHandlers in Frameworks */,
++				4B4D500000000000000010B0 /* PrebidMobile in Frameworks */,
+ 				53ED301C29798104007D13EE /* WatchConnectivity.framework in Frameworks */,
+ 				53ED301D29798104007D13EE /* CoreServices.framework in Frameworks */,
+ 				53ED301E29798104007D13EE /* WebKit.framework in Frameworks */,
+-				53ED301F29798104007D13EE /* PrebidMobile.framework in Frameworks */,
+-				53ED302029798104007D13EE /* PrebidMobileMAXAdapters.framework in Frameworks */,
+ 				53ED302129798104007D13EE /* OpenXMockServer.framework in Frameworks */,
+-				5A0F10012E30000100C0DEAA /* OMSDK_Prebidorg.xcframework in Frameworks */,
+ 				53ED302229798104007D13EE /* SystemConfiguration.framework in Frameworks */,
+ 				53ED302329798104007D13EE /* Social.framework in Frameworks */,
+ 				53ED302429798104007D13EE /* MessageUI.framework in Frameworks */,
+@@ -569,14 +558,13 @@
+ 			isa = PBXFrameworksBuildPhase;
+ 			buildActionMask = 2147483647;
+ 			files = (
+-				92C833DD27B3CA8E00B99AC6 /* PrebidMobileAdMobAdapters.framework in Frameworks */,
+-				5324614B2FFE9D1200E3FDFD /* OMSDK_Prebidorg.xcframework in Frameworks */,
+-				92C833D927B3CA8000B99AC6 /* PrebidMobileGAMEventHandlers.framework in Frameworks */,
++				4B4D500000000000000003B0 /* PrebidMobileMAXAdapters in Frameworks */,
++				4B4D500000000000000002B0 /* PrebidMobileAdMobAdapters in Frameworks */,
++				4B4D500000000000000001B0 /* PrebidMobileGAMEventHandlers in Frameworks */,
++				4B4D500000000000000000B0 /* PrebidMobile in Frameworks */,
+ 				5B5830AF20B43727002B2596 /* WatchConnectivity.framework in Frameworks */,
+ 				5BD84735252F23E80092AF74 /* CoreServices.framework in Frameworks */,
+ 				5B5830AD20B4371F002B2596 /* WebKit.framework in Frameworks */,
+-				92C833D627B3C9EA00B99AC6 /* PrebidMobile.framework in Frameworks */,
+-				924F662F27FECD9000C8DAF7 /* PrebidMobileMAXAdapters.framework in Frameworks */,
+ 				9262A8AC27720DE6009441A3 /* OpenXMockServer.framework in Frameworks */,
+ 				5B5830AB20B43717002B2596 /* SystemConfiguration.framework in Frameworks */,
+ 				5B5830A720B43704002B2596 /* Social.framework in Frameworks */,
+@@ -1063,6 +1051,10 @@
+ 			);
+ 			name = "InternalTestApp-Skadn";
+ 			packageProductDependencies = (
++				4B4D500000000000000013D0 /* PrebidMobileMAXAdapters */,
++				4B4D500000000000000012D0 /* PrebidMobileAdMobAdapters */,
++				4B4D500000000000000011D0 /* PrebidMobileGAMEventHandlers */,
++				4B4D500000000000000010D0 /* PrebidMobile */,
+ 				0C3D3E86C5B852CDAFA507AD /* GoogleMobileAds */,
+ 				247F56042C9EA72FFBDF455C /* GoogleInteractiveMediaAds */,
+ 				C5FC8C2A03F14C95056A62E7 /* AppLovinSDK */,
+@@ -1107,6 +1099,10 @@
+ 			);
+ 			name = InternalTestApp;
+ 			packageProductDependencies = (
++				4B4D500000000000000003D0 /* PrebidMobileMAXAdapters */,
++				4B4D500000000000000002D0 /* PrebidMobileAdMobAdapters */,
++				4B4D500000000000000001D0 /* PrebidMobileGAMEventHandlers */,
++				4B4D500000000000000000D0 /* PrebidMobile */,
+ 				6F87A02AFC9356C17759B076 /* GoogleMobileAds */,
+ 				86A774D4599F511B374CCE16 /* GoogleInteractiveMediaAds */,
+ 				83A58D0A50BB5AC1452D8FCD /* AppLovinSDK */,
+@@ -1204,9 +1200,8 @@
+ 			);
+ 			mainGroup = 93FED9BA1A376EFE009A6E9F;
+ 			packageReferences = (
+-				375A13B7B92A40045454D827 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
++				4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */,
+ 				0BCF4859EE23C0781BC87DA8 /* XCRemoteSwiftPackageReference "swift-package-manager-google-interactive-media-ads-ios" */,
+-				58D0C952C0D1E51782A1B2B4 /* XCRemoteSwiftPackageReference "AppLovin-MAX-Swift-Package" */,
+ 				6B031AA0BC9441171F4906D6 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
+ 			);
+ 			productRefGroup = 93FED9C41A376EFE009A6E9F /* Products */;
+@@ -2196,6 +2191,13 @@
+ 		};
+ /* End XCConfigurationList section */
+ 
++/* Begin XCLocalSwiftPackageReference section */
++		4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */ = {
++			isa = XCLocalSwiftPackageReference;
++			relativePath = ../../../..;
++		};
++/* End XCLocalSwiftPackageReference section */
++
+ /* Begin XCRemoteSwiftPackageReference section */
+ 		0BCF4859EE23C0781BC87DA8 /* XCRemoteSwiftPackageReference "swift-package-manager-google-interactive-media-ads-ios" */ = {
+ 			isa = XCRemoteSwiftPackageReference;
+@@ -2205,22 +2207,6 @@
+ 				version = 3.34.1;
+ 			};
+ 		};
+-		375A13B7B92A40045454D827 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+-			isa = XCRemoteSwiftPackageReference;
+-			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+-			requirement = {
+-				kind = exactVersion;
+-				version = 13.13.0;
+-			};
+-		};
+-		58D0C952C0D1E51782A1B2B4 /* XCRemoteSwiftPackageReference "AppLovin-MAX-Swift-Package" */ = {
+-			isa = XCRemoteSwiftPackageReference;
+-			repositoryURL = "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git";
+-			requirement = {
+-				kind = exactVersion;
+-				version = 13.7.1;
+-			};
+-		};
+ 		6B031AA0BC9441171F4906D6 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+ 			isa = XCRemoteSwiftPackageReference;
+ 			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git";
+@@ -2232,9 +2218,49 @@
+ /* End XCRemoteSwiftPackageReference section */
+ 
+ /* Begin XCSwiftPackageProductDependency section */
++		4B4D500000000000000000D0 /* PrebidMobile */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobile;
++		};
++		4B4D500000000000000001D0 /* PrebidMobileGAMEventHandlers */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobileGAMEventHandlers;
++		};
++		4B4D500000000000000002D0 /* PrebidMobileAdMobAdapters */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobileAdMobAdapters;
++		};
++		4B4D500000000000000003D0 /* PrebidMobileMAXAdapters */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobileMAXAdapters;
++		};
++		4B4D500000000000000010D0 /* PrebidMobile */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobile;
++		};
++		4B4D500000000000000011D0 /* PrebidMobileGAMEventHandlers */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobileGAMEventHandlers;
++		};
++		4B4D500000000000000012D0 /* PrebidMobileAdMobAdapters */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobileAdMobAdapters;
++		};
++		4B4D500000000000000013D0 /* PrebidMobileMAXAdapters */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
++			productName = PrebidMobileMAXAdapters;
++		};
+ 		0C3D3E86C5B852CDAFA507AD /* GoogleMobileAds */ = {
+ 			isa = XCSwiftPackageProductDependency;
+-			package = 375A13B7B92A40045454D827 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = GoogleMobileAds;
+ 		};
+ 		247F56042C9EA72FFBDF455C /* GoogleInteractiveMediaAds */ = {
+@@ -2244,12 +2270,12 @@
+ 		};
+ 		6F87A02AFC9356C17759B076 /* GoogleMobileAds */ = {
+ 			isa = XCSwiftPackageProductDependency;
+-			package = 375A13B7B92A40045454D827 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = GoogleMobileAds;
+ 		};
+ 		83A58D0A50BB5AC1452D8FCD /* AppLovinSDK */ = {
+ 			isa = XCSwiftPackageProductDependency;
+-			package = 58D0C952C0D1E51782A1B2B4 /* XCRemoteSwiftPackageReference "AppLovin-MAX-Swift-Package" */;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = AppLovinSDK;
+ 		};
+ 		86A774D4599F511B374CCE16 /* GoogleInteractiveMediaAds */ = {
+@@ -2259,7 +2285,7 @@
+ 		};
+ 		C5FC8C2A03F14C95056A62E7 /* AppLovinSDK */ = {
+ 			isa = XCSwiftPackageProductDependency;
+-			package = 58D0C952C0D1E51782A1B2B4 /* XCRemoteSwiftPackageReference "AppLovin-MAX-Swift-Package" */;
++			package = 4B4D500000000000000000A0 /* XCLocalSwiftPackageReference "prebid-mobile-kmp" */;
+ 			productName = AppLovinSDK;
+ 		};
+ /* End XCSwiftPackageProductDependency section */
+diff --git a/InternalTestApp/InternalTestApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata b/InternalTestApp/InternalTestApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+index 922fcd3..919434a 100644
+--- a/InternalTestApp/InternalTestApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
++++ b/InternalTestApp/InternalTestApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+@@ -2,6 +2,6 @@
+ <Workspace
+    version = "1.0">
+    <FileRef
+-      location = "self:/Users/yuriy/PROJECTS/OPENX/PREBID/PREBID_IOS/InternalTestApp/InternalTestApp.xcodeproj">
++      location = "self:">
+    </FileRef>
+ </Workspace>
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobBannerViewController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobBannerViewController.swift
+index c2f3d63..6eefe7d 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobBannerViewController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobBannerViewController.swift
+@@ -46,7 +46,6 @@ class PrebidAdMobBannerViewController:
+     
+     private var adBannerView : GoogleMobileAds.BannerView?
+     
+-    private var prebidBanner: DisplayView?
+     
+     private weak var rootController: AdapterViewController?
+     
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobInterstitialViewController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobInterstitialViewController.swift
+index 270e6d7..ecac607 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobInterstitialViewController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/AdMob/PrebidAdMobInterstitialViewController.swift
+@@ -90,6 +90,9 @@ class PrebidAdMobInterstitialViewController:
+             mediationDelegate: mediationDelegate!
+         )
+         
++        // The native iOS SDK closes the ad at the end of its video; KMP shows the close button unless told to.
++        adUnit?.isAutoCloseOnCompletionEnabled = true
++
+         // Custom video configuarion
+         if let maxDuration = maxDuration {
+             adUnit?.videoParameters.maxDuration = SingleContainerInt(integerLiteral: maxDuration)
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMBannerController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMBannerController.swift
+index b66648d..46ae066 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMBannerController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMBannerController.swift
+@@ -30,7 +30,7 @@ class PrebidGAMBannerController:
+     var prebidConfigId = ""
+ 
+     var gamAdUnitId = ""
+-    var validAdSizes = [AdSize]()
++    var validAdSizes = [GoogleMobileAds.AdSize]()
+     var adFormats: Set<PrebidMobile.AdFormat>?
+     
+     var adBannerView: PrebidMobile.BannerView?
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMInterstitialController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMInterstitialController.swift
+index ee34b12..35b0715 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMInterstitialController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/GAM/PrebidGAMInterstitialController.swift
+@@ -73,6 +73,9 @@ class PrebidGAMInterstitialController: NSObject, AdaptedController, PrebidConfig
+                                                              eventHandler: eventHandler)
+         interstitialController?.delegate = self
+         
++        // The native iOS SDK closes the ad at the end of its video; KMP shows the close button unless told to.
++        interstitialController?.isAutoCloseOnCompletionEnabled = true
++
+         // Custom video configuarion
+         if let maxDuration = maxDuration {
+             interstitialController?.videoParameters.maxDuration = SingleContainerInt(integerLiteral: maxDuration)
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/MAX/PrebidMAXInterstitialController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/MAX/PrebidMAXInterstitialController.swift
+index 0ba5afb..74173d8 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/MAX/PrebidMAXInterstitialController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/MAX/PrebidMAXInterstitialController.swift
+@@ -89,6 +89,9 @@ class PrebidMAXInterstitialController: NSObject, AdaptedController, PrebidConfig
+                                              minSizePercentage: CGSize(width: 30, height: 30),
+                                              mediationDelegate: mediationDelegate!)
+         
++        // The native iOS SDK closes the ad at the end of its video; KMP shows the close button unless told to.
++        adUnit?.isAutoCloseOnCompletionEnabled = true
++
+         // Custom video configuarion
+         if let maxDuration = maxDuration {
+             adUnit?.videoParameters.maxDuration = SingleContainerInt(integerLiteral: maxDuration)
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererBannerController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererBannerController.swift
+index c461694..e60e838 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererBannerController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererBannerController.swift
+@@ -139,16 +139,8 @@ class CustomRendererBannerController:
+         
+         // Creative Factory Timeout Check
+         
+-        if testPBSSDKConfig {
+-            let pbsSDKConfig = bannerView.lastBidResponse?.ext?.extPrebid?.passthrough?.filter({
+-                $0.type == "prebidmobilesdk"
+-            }).first?.sdkConfiguration
+-            
+-            if pbsSDKConfig?.cftBanner?.doubleValue != Prebid.shared.creativeFactoryTimeout || pbsSDKConfig?.cftPreRender?.doubleValue != Prebid.shared.creativeFactoryTimeoutPreRenderContent {
+-                resetEvents()
+-                adViewDidFailToLoadAdButton.isEnabled = true
+-            }
+-        }
++        // Prebid Mobile KMP reads the server's SDK configuration (ext.prebid.passthrough) itself and does not expose
++        // the response's ext, so testPBSSDKConfig has nothing to compare here.
+     }
+     
+     func bannerView(_ bannerView: BannerView, didFailToReceiveAdWith error: Error) {
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererInterstitialController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererInterstitialController.swift
+index 4df042f..8644714 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererInterstitialController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/CustomRendererInterstitialController.swift
+@@ -81,6 +81,9 @@ class CustomRendererInterstitialController:
+         
+         interstitialController?.delegate = self
+         
++        // The native iOS SDK closes the ad at the end of its video; KMP shows the close button unless told to.
++        interstitialController?.isAutoCloseOnCompletionEnabled = true
++
+         // Custom video configuarion
+         if let maxDuration = maxDuration {
+             interstitialController?.videoParameters.maxDuration = SingleContainerInt(integerLiteral: maxDuration)
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleAdView.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleAdView.swift
+index 74a3bc9..b6b5b51 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleAdView.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleAdView.swift
+@@ -18,7 +18,7 @@ import WebKit
+ import PrebidMobile
+ import SafariServices
+ 
+-class SampleAdView: UIView, PrebidMobileDisplayViewProtocol {
++class SampleAdView: UIView {
+     
+     enum SampleError: LocalizedError {
+         case noAdm
+@@ -31,10 +31,9 @@ class SampleAdView: UIView, PrebidMobileDisplayViewProtocol {
+         }
+     }
+     
+-    weak var interactionDelegate: DisplayViewInteractionDelegate?
+-    weak var loadingDelegate: DisplayViewLoadingDelegate?
++    var listener: BannerViewListener?
+     
+-    var bid: Bid?
++    var bid: PluginBid?
+     
+     private let webView: WKWebView = {
+         let webView = WKWebView()
+@@ -72,13 +71,23 @@ class SampleAdView: UIView, PrebidMobileDisplayViewProtocol {
+         DispatchQueue.main.async {
+             if let adm = self.bid?.adm {
+                 self.webView.loadHTMLString(adm, baseURL: nil)
+-                self.loadingDelegate?.displayViewDidLoadAd(self)
++                self.listener?.onAdLoaded()
+             } else {
+-                self.loadingDelegate?.displayView(self, didFailWithError: SampleError.noAdm)
++                self.listener?.onAdFailed(error: PrebidAdError(resultCode: .invalidAdObject,
++                                                               message: SampleError.noAdm.localizedDescription))
+             }
+         }
+     }
+     
++    // The native SDK gave the view controller to present from; the KMP plugin API leaves it to the renderer.
++    private var topViewController: UIViewController? {
++        var topController = window?.rootViewController
++        while let presentedController = topController?.presentedViewController {
++            topController = presentedController
++        }
++        return topController
++    }
++    
+     private func setupView() {
+         addSubview(webView)
+         addSubview(customRendererLabel)
+@@ -110,19 +119,15 @@ extension SampleAdView: WKNavigationDelegate {
+             return
+         }
+         
+-        guard let presentingVC = interactionDelegate?
+-            .viewControllerForModalPresentation(fromDisplayView: self) else {
++        guard let presentingVC = topViewController else {
+             decisionHandler(.allow)
+             return
+         }
+         
+         let safariVC = SFSafariViewController(url: url)
+         safariVC.delegate = self
+-        interactionDelegate?.willPresentModal(from: self)
+-        presentingVC.present(safariVC, animated: true) { [weak self] in
+-            guard let self = self else { return }
+-            self.interactionDelegate?.didDismissModal(from: self)
+-        }
++        listener?.onAdClicked()
++        presentingVC.present(safariVC, animated: true)
+         
+         decisionHandler(.cancel)
+     }
+@@ -130,7 +135,7 @@ extension SampleAdView: WKNavigationDelegate {
+ 
+ extension SampleAdView: SFSafariViewControllerDelegate {
+     
+-    func safariViewControllerWillOpenInBrowser(_ controller: SFSafariViewController) {
+-        interactionDelegate?.didLeaveApp(from: self)
++    func safariViewControllerDidFinish(_ controller: SFSafariViewController) {
++        listener?.onAdClosed()
+     }
+ }
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleInterstitialController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleInterstitialController.swift
+index d5a7758..c0dacfe 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleInterstitialController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleInterstitialController.swift
+@@ -17,7 +17,7 @@ import UIKit
+ import WebKit
+ import PrebidMobile
+ 
+-class SampleInterstitialController: NSObject, PrebidMobileInterstitialControllerProtocol {
++class SampleInterstitialController: NSObject, PluginInterstitialController {
+     
+     enum SampleError: LocalizedError {
+         case noAdm
+@@ -33,10 +33,9 @@ class SampleInterstitialController: NSObject, PrebidMobileInterstitialController
+         }
+     }
+     
+-    weak var loadingDelegate: InterstitialControllerLoadingDelegate?
+-    weak var interactionDelegate: InterstitialControllerInteractionDelegate?
++    var listener: PluginInterstitialListener?
+     
+-    var bid: Bid?
++    var bid: PluginBid?
+     
+     private var webView: WKWebView {
+         interstitialViewController.webView
+@@ -47,7 +46,7 @@ class SampleInterstitialController: NSObject, PrebidMobileInterstitialController
+         
+         viewController.onDismiss = { [weak self] in
+             guard let self else { return }
+-            self.interactionDelegate?.interstitialControllerDidCloseAd(self)
++            self.listener?.onAdClosed()
+         }
+         
+         return viewController
+@@ -74,32 +73,39 @@ class SampleInterstitialController: NSObject, PrebidMobileInterstitialController
+     func loadAd() {
+         DispatchQueue.main.async {
+             guard let adm = self.bid?.adm else {
+-                self.loadingDelegate?.interstitialController(self, didFailWithError: SampleError.noAdm)
++                self.fail(SampleError.noAdm)
+                 return
+             }
+             
+             
+             self.webView.loadHTMLString(adm, baseURL: nil)
+-            self.loadingDelegate?.interstitialControllerDidLoadAd(self)
++            self.listener?.onAdLoaded()
+         }
+     }
+     
+-    func show() {
++    func show(presenter: Any?) {
+         DispatchQueue.main.async {
+-            guard let presentingController = self.topViewController else {
+-                self.loadingDelegate?.interstitialController(
+-                    self,
+-                    didFailWithError: SampleError.noAvailableController
+-                )
++            guard let presentingController = presenter as? UIViewController ?? self.topViewController else {
++                self.fail(SampleError.noAvailableController)
+                 return
+             }
+             
+             presentingController.present(
+                 self.interstitialViewController,
+                 animated: true
+-            )
++            ) {
++                self.listener?.onAdDisplayed()
++            }
+         }
+     }
++    
++    func destroy() {
++        interstitialViewController.dismiss(animated: false)
++    }
++    
++    private func fail(_ error: SampleError) {
++        listener?.onAdFailed(error: PrebidAdError(resultCode: .invalidAdObject, message: error.localizedDescription))
++    }
+ }
+ 
+ extension SampleInterstitialController: WKNavigationDelegate {
+@@ -115,14 +121,13 @@ extension SampleInterstitialController: WKNavigationDelegate {
+             return
+         }
+         
+-        interactionDelegate?.interstitialControllerDidClickAd(self)
++        listener?.onAdClicked()
+         
+         guard UIApplication.shared.canOpenURL(url) else {
+             decisionHandler(.allow)
+             return
+         }
+         
+-        interactionDelegate?.interstitialControllerDidLeaveApp(self)
+         UIApplication.shared.open(url, options: [:], completionHandler: nil)
+         decisionHandler(.cancel)
+     }
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleRenderer.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleRenderer.swift
+index 15f4378..71361ef 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleRenderer.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/CustomRenderer/Renderers/SampleRenderer.swift
+@@ -20,35 +20,32 @@ public class SampleRenderer: NSObject, PrebidMobilePluginRenderer {
+     
+     public let name = "SampleRenderer"
+     public let version = "1.0.0"
+-    public var data: [String: Any]?
++    public var dataJson: String?
++    public let sendsWinNotice = false
+     
+-    public func createBannerView(
+-        with frame: CGRect,
+-        bid: Bid,
+-        adConfiguration: AdUnitConfig,
+-        loadingDelegate: DisplayViewLoadingDelegate,
+-        interactionDelegate: DisplayViewInteractionDelegate
+-    ) -> (UIView & PrebidMobileDisplayViewProtocol)? {
+-        let bannerView = SampleAdView(frame: frame)
++    public func isSupportRenderingFor(adUnit: PluginAdUnit) -> Bool { true }
++    
++    // The KMP plugin API: the renderer loads what it creates and reports to the listener it is given.
++    public func createBannerView(container: UIView, bid: PluginBid, listener: BannerViewListener) -> UIView? {
++        let bannerView = SampleAdView(frame: container.bounds)
+         
+-        bannerView.interactionDelegate = interactionDelegate
+-        bannerView.loadingDelegate = loadingDelegate
++        bannerView.listener = listener
+         bannerView.bid = bid
++        bannerView.loadAd()
+         
+         return bannerView
+     }
+     
+     public func createInterstitialController(
+-        bid: Bid,
+-        adConfiguration: AdUnitConfig,
+-        loadingDelegate: InterstitialControllerLoadingDelegate,
+-        interactionDelegate: InterstitialControllerInteractionDelegate
+-    ) -> PrebidMobileInterstitialControllerProtocol? {
++        context: PlatformContext?,
++        bid: PluginBid,
++        listener: PluginInterstitialListener
++    ) -> PluginInterstitialController? {
+         let interstitialController = SampleInterstitialController()
+         
+-        interstitialController.loadingDelegate = loadingDelegate
+-        interstitialController.interactionDelegate = interactionDelegate
++        interstitialController.listener = listener
+         interstitialController.bid = bid
++        interstitialController.loadAd()
+         
+         return interstitialController
+     }
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidBannerController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidBannerController.swift
+index abdc760..d6f59df 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidBannerController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidBannerController.swift
+@@ -138,16 +138,8 @@ class PrebidBannerController: NSObject, AdaptedController, PrebidConfigurableBan
+         
+         // Creative Factory Timeout Check
+         
+-        if testPBSSDKConfig {
+-            let pbsSDKConfig = bannerView.lastBidResponse?.ext?.extPrebid?.passthrough?.filter({
+-                $0.type == "prebidmobilesdk"
+-            }).first?.sdkConfiguration
+-            
+-            if pbsSDKConfig?.cftBanner?.doubleValue != Prebid.shared.creativeFactoryTimeout || pbsSDKConfig?.cftPreRender?.doubleValue != Prebid.shared.creativeFactoryTimeoutPreRenderContent {
+-                resetEvents()
+-                adViewDidFailToLoadAdButton.isEnabled = true
+-            }
+-        }
++        // Prebid Mobile KMP reads the server's SDK configuration (ext.prebid.passthrough) itself and does not expose
++        // the response's ext, so testPBSSDKConfig has nothing to compare here.
+     }
+     
+     func bannerView(_ bannerView: BannerView, didFailToReceiveAdWith error: Error) {
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidInterstitialController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidInterstitialController.swift
+index c185eef..9bd38f2 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidInterstitialController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OpenX/PrebidInterstitialController.swift
+@@ -85,6 +85,9 @@ class PrebidInterstitialController:
+         
+         interstitialController?.supportSKOverlay = supportSKOverlay
+         
++        // The native iOS SDK closes the ad at the end of its video; KMP shows the close button unless told to.
++        interstitialController?.isAutoCloseOnCompletionEnabled = true
++
+         // Custom video configuarion
+         if let maxDuration = maxDuration {
+             interstitialController?.videoParameters.maxDuration = SingleContainerInt(integerLiteral: maxDuration)
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIDisplayBannerController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIDisplayBannerController.swift
+index f4e2f3f..fd0d203 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIDisplayBannerController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIDisplayBannerController.swift
+@@ -29,7 +29,7 @@ class PrebidOriginalAPIDisplayBannerController:
+     
+     var refreshInterval: TimeInterval = 0
+     var adSize = CGSize.zero
+-    var gamSizes = [AdSize]()
++    var gamSizes = [GoogleMobileAds.AdSize]()
+     
+     // Prebid
+     var activatePrebidSKAdN = false
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatBannerController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatBannerController.swift
+index 70e1525..2d2be9d 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatBannerController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatBannerController.swift
+@@ -29,7 +29,7 @@ class PrebidOriginalAPIMultiformatBannerController:
+     
+     var refreshInterval: TimeInterval = 0
+     var adSize = CGSize.zero
+-    var gamSizes = [AdSize]()
++    var gamSizes = [GoogleMobileAds.AdSize]()
+     
+     // Prebid
+     private var adUnit: BannerAdUnit!
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatNativeStylesController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatNativeStylesController.swift
+index a594cb9..dedc239 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatNativeStylesController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIMultiformatNativeStylesController.swift
+@@ -34,7 +34,7 @@ class PrebidOriginalAPIMultiformatNativeStylesController:
+     
+     var refreshInterval: TimeInterval = 0
+     var adSize = CGSize.zero
+-    var gamSizes = [AdSize]()
++    var gamSizes = [GoogleMobileAds.AdSize]()
+     
+     private var nativeAssets: [NativeAsset] {
+         let image = NativeAssetImage(minimumWidth: 200, minimumHeight: 50, required: true)
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoBannerController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoBannerController.swift
+index 94f1750..41c5db9 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoBannerController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoBannerController.swift
+@@ -29,7 +29,7 @@ class PrebidOriginalAPIVideoBannerController:
+     
+     var refreshInterval: TimeInterval = 0
+     var adSize = CGSize.zero
+-    var gamSizes = [AdSize]()
++    var gamSizes = [GoogleMobileAds.AdSize]()
+     
+     private var adUnit: BannerAdUnit!
+     
+diff --git a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoInstreamViewController.swift b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoInstreamViewController.swift
+index d93a4f7..fb6cd0e 100644
+--- a/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoInstreamViewController.swift
++++ b/InternalTestApp/PrebidMobileDemoRendering/ViewControllers/Adapters/Prebid/OriginalAPI/PrebidOriginalAPIVideoInstreamViewController.swift
+@@ -106,7 +106,7 @@ class PrebidOriginalAPIVideoInstreamViewController:
+         let parameters = VideoParameters(mimes: ["video/mp4"])
+         parameters.playbackMethod = [Signals.PlaybackMethod.AutoPlaySoundOn]
+         parameters.protocols = [Signals.Protocols.VAST_2_0,Signals.Protocols.VAST_3_0,Signals.Protocols.VAST_4_0]
+-        parameters.api = [1,2]            // or alternative enum values [Api.VPAID_1, Api.VPAID_2]
++        parameters.api = [Signals.Api(1), Signals.Api(2)]            // or alternative enum values [Api.VPAID_1, Api.VPAID_2]
+         parameters.maxBitrate = 1500
+         parameters.minBitrate = 300
+         parameters.maxDuration = 30
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingTests/PBMGAMBannerEventHandlerTests.swift b/InternalTestApp/PrebidMobileDemoRenderingTests/PBMGAMBannerEventHandlerTests.swift
+index 7c6b9ce..e1f829c 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingTests/PBMGAMBannerEventHandlerTests.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingTests/PBMGAMBannerEventHandlerTests.swift
+@@ -62,9 +62,9 @@ class PBMGAMBannerEventHandlerTests: XCTestCase {
+         
+         XCTAssertEqual(eventHandler.adSizes.count, 3)
+         
+-        XCTAssertEqual(eventHandler.adSizes[0]  , CGSize(width: 320, height: 50))
+-        XCTAssertEqual(eventHandler.adSizes[1]  , CGSize(width: 300, height: 250))
+-        XCTAssertEqual(eventHandler.adSizes[2]  , CGSize(width: 0, height: 0))
++        XCTAssertEqual(eventHandler.adSizes[0].cgSize, CGSize(width: 320, height: 50))
++        XCTAssertEqual(eventHandler.adSizes[1].cgSize, CGSize(width: 300, height: 250))
++        XCTAssertEqual(eventHandler.adSizes[2].cgSize, CGSize(width: 0, height: 0))
+     }
+     
+     func testInvalidValue() {
+@@ -73,14 +73,14 @@ class PBMGAMBannerEventHandlerTests: XCTestCase {
+     }
+     
+     
+-    func runSizeCheck(_ GADSize: AdSize, _ size: CGSize, file: StaticString = #file, line: UInt = #line) {
++    func runSizeCheck(_ GADSize: GoogleMobileAds.AdSize, _ size: CGSize, file: StaticString = #file, line: UInt = #line) {
+         
+         let eventHandler = GAMBannerEventHandler(
+             adUnitID: "some_id",
+             validGADAdSizes: [nsValue(for: GADSize)]
+         )
+         
+-        let val = eventHandler.adSizes.first!
++        let val = eventHandler.adSizes.first!.cgSize
+         
+         XCTAssertEqual(val, size, file: file, line: line)
+     }
+@@ -88,7 +88,7 @@ class PBMGAMBannerEventHandlerTests: XCTestCase {
+     func runCheckInvalidValue(_ value: NSValue, file: StaticString = #file, line: UInt = #line) {
+         
+         let eventHandler = GAMBannerEventHandler(adUnitID: "some_id", validGADAdSizes: [value]);
+-        let val = eventHandler.adSizes.first!
++        let val = eventHandler.adSizes.first!.cgSize
+         
+         XCTAssertEqual(val, CGSize(width: 0, height: 0), file: file, line: line)
+     }
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidBannerUITest.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidBannerUITest.swift
+index bcc0241..2aeb875 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidBannerUITest.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidBannerUITest.swift
+@@ -37,7 +37,7 @@ class PrebidBannerUITest: RepeatedUITestCase {
+             Thread.sleep(forTimeInterval: 1)
+             bannerView.tap(withNumberOfTaps: 10, numberOfTouches: 1)
+             
+-            let done = app.descendants(matching: .button)["Done"]
++            let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+             waitForExists(element: done, waitSeconds: waitingTimeout)
+             done.tapFrameCenter()
+             
+@@ -62,7 +62,7 @@ class PrebidBannerUITest: RepeatedUITestCase {
+                 let link = app.staticTexts[linkText]
+                 link.tap()
+                 
+-                let done = app.descendants(matching: .button)["Done"]
++                let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+                 waitForExists(element: done, waitSeconds: waitingTimeout)
+                 done.tapFrameCenter()
+             }
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidExamplesUITest.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidExamplesUITest.swift
+index fd7c1f2..679a5e4 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidExamplesUITest.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidExamplesUITest.swift
+@@ -24,7 +24,7 @@ class PrebidExamplesUITest: AdsLoaderUITestCase {
+     }
+     
+     func testInAppBanner_Custom_Renderer() {
+-        checkBannerLoadResult(exampleName: "Banner 320x50 (CustomRenderer)")
++        checkBannerLoadResult(exampleName: "Banner 320x50 (In-App, Custom Renderer)")
+     }
+     
+     func testInAppBanner_Small_noBids() {
+@@ -45,7 +45,7 @@ class PrebidExamplesUITest: AdsLoaderUITestCase {
+     }
+     
+     func testInAppBanner_Small_SKAdN() {
+-        checkBannerLoadResult(exampleName: "Banner 320x50 (In-App) [SKAdN]")
++        checkBannerLoadResult(exampleName: "Banner 300x250 SKAdN 4.0 (In-App) [OK]")
+     }
+     
+     // MARK: - Banners (GAM)
+@@ -94,11 +94,11 @@ class PrebidExamplesUITest: AdsLoaderUITestCase {
+     }
+     
+     func testInAppInterstitial_Display_320x480_SKAdN() {
+-        checkInterstitialLoadResult(exampleName: "Display Interstitial 320x480 (In-App) [SKAdN]")
++        checkInterstitialLoadResult(exampleName: "Display Interstitial 320x480 SKAdN 4.0 (In-App) [OK]")
+     }
+     
+     func testInAppInterstitial_Display_320x480_SKOverlay_SKAdN() {
+-        checkInterstitialLoadResult(exampleName: "Display Interstitial 320x480 SKOverlay (In-App) [SKAdN]")
++        checkInterstitialLoadResult(exampleName: "Display Interstitial 320x480 SKAdN 4.0 SKOverlay (In-App) [OK]")
+     }
+     
+     // MARK: - Video Interstitials (In-App)
+@@ -112,7 +112,7 @@ class PrebidExamplesUITest: AdsLoaderUITestCase {
+     }
+     
+     func testInAppInterstitial_Video_320x480_with_EndCard_SKOverlay() {
+-        checkInterstitialLoadResult(exampleName: "Video Interstitial 320x480 with End Card SKOverlay (In-App) [SKAdN]")
++        checkInterstitialLoadResult(exampleName: "Video Interstitial 320x480 with End Card SKAdN 4.0 SKOverlay (In-App) [OK]")
+     }
+     
+     func testInAppInterstitial_Video_noBids() {
+@@ -141,11 +141,11 @@ class PrebidExamplesUITest: AdsLoaderUITestCase {
+     }
+     
+     func testInAppInterstitial_Video_320x480_SKAdN() {
+-        checkInterstitialLoadResult(exampleName: "Video Interstitial 320x480 (In-App) [SKAdN]")
++        checkInterstitialLoadResult(exampleName: "Video Interstitial 320x480 SKAdN 4.0 (In-App) [OK]")
+     }
+     
+     func testInAppInterstitial_Video_320x480_SKAdN_SKOverlay() {
+-        checkInterstitialLoadResult(exampleName: "Video Interstitial 320x480 SKOverlay (In-App) [SKAdN]")
++        checkInterstitialLoadResult(exampleName: "Video Interstitial 320x480 SKAdN 4.0 SKOverlay (In-App) [OK]")
+     }
+     
+     // MARK: - Interstitials (GAM)
+@@ -197,7 +197,7 @@ class PrebidExamplesUITest: AdsLoaderUITestCase {
+     }
+     
+     func testInAppVideo_SKAdN() {
+-        checkBannerLoadResult(exampleName: "Video Outstream (In-App) [SKAdN]", video: true)
++        checkBannerLoadResult(exampleName: "Video Outstream SKAdN 4.0 (In-App) [OK]", video: true)
+     }
+     
+     func testGAMVideo_OK_AppEvent() {
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDFullScreenUITest.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDFullScreenUITest.swift
+index e484a23..8a59e5f 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDFullScreenUITest.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDFullScreenUITest.swift
+@@ -52,9 +52,15 @@ class PrebidMRAIDFullScreenUITest: RepeatedUITestCase {
+         waitForEnabled(element: adReceivedButton, failElement: adFailedToLoadButton, waitSeconds: waitingTimeout)
+     }
+     
++    private func staticTexts(in element: XCUIElementSnapshot) -> [XCUIElementSnapshot] {
++        (element.elementType == .staticText ? [element] : []) + element.children.flatMap(staticTexts(in:))
++    }
++    
+     private func getTimerValues(app: XCUIApplication) throws -> (String, String) {
+-        let testWebView = app.webViews["PBMInternalWebViewAccessibilityIdentifier"]
+-        let allStaticTexts = testWebView.staticTexts.allElementsBoundByIndex
++        // One snapshot: the creative rewrites its on-screen timer every 10 ms, so a text read on its own is often one that
++        // has just been replaced.
++        let webView = try app.webViews["PBMInternalWebViewAccessibilityIdentifier"].snapshot()
++        let allStaticTexts = staticTexts(in: webView)
+         
+         var offScreenTimerFrame: CGRect?
+         var onScreenTimerFrame: CGRect?
+@@ -80,11 +86,13 @@ class PrebidMRAIDFullScreenUITest: RepeatedUITestCase {
+         
+         for staticText in allStaticTexts {
+             if staticText.label.range(of: "00:") != nil {
+-                if staticText.frame.origin.y == unwrappedOnScreenTimerFrame.origin.y {
++                // On the line of its label: the two texts' frames can differ by a fraction of a point.
++                let y = staticText.frame.midY
++                if unwrappedOnScreenTimerFrame.minY...unwrappedOnScreenTimerFrame.maxY ~= y {
+                     onScreenTimerVal = staticText.label
+                 }
+                 
+-                if staticText.frame.origin.y == unwrappedOffScreenTimerFrame.origin.y {
++                if unwrappedOffScreenTimerFrame.minY...unwrappedOffScreenTimerFrame.maxY ~= y {
+                     offScreenTimerVal = staticText.label
+                 }
+             }
+@@ -92,7 +100,7 @@ class PrebidMRAIDFullScreenUITest: RepeatedUITestCase {
+         
+         //Validate
+         guard let unwrappedOffScreenTimerVal = offScreenTimerVal, let unwrappedOnScreenTimerVal = onScreenTimerVal else {
+-            throw "Could not find both timers' values!"
++            throw "Could not find both timers' values in \(allStaticTexts.map { "\($0.label) \($0.frame)" })"
+         }
+         
+         return (unwrappedOnScreenTimerVal, unwrappedOffScreenTimerVal)
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDResizeUITest.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDResizeUITest.swift
+index 8141876..9761ace 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDResizeUITest.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidMRAIDResizeUITest.swift
+@@ -153,7 +153,7 @@ class PrebidMRAIDResizeUITest: RepeatedUITestCase {
+         // Wait for the close button, then press it.
+         Thread.sleep(forTimeInterval: 3)
+         
+-        let done = app.descendants(matching: .button)["Done"]
++        let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+         waitForExists(element: done, waitSeconds: waitingTimeout)
+         done.tapFrameCenter()
+         
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidRewardedVideoUITest.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidRewardedVideoUITest.swift
+index 3d07f17..9ad082a 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidRewardedVideoUITest.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidRewardedVideoUITest.swift
+@@ -33,7 +33,7 @@ class PrebidRewardedVideoUITest: RepeatedUITestCase {
+             endCardLink.tap()
+             
+             //The video should still be visible. Close it.
+-            let done = app.descendants(matching: .button)["Done"]
++            let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+             waitForExists(element: done, waitSeconds: waitingTimeout)
+             done.tapFrameCenter()
+             
+@@ -90,7 +90,7 @@ class PrebidRewardedVideoUITest: RepeatedUITestCase {
+     func closeAndVerifyPostEvents(expectClick: Bool) {
+         
+         if expectClick {
+-            let done = app.descendants(matching: .button)["Done"]
++            let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+             waitForExists(element: done, waitSeconds: waitingTimeout)
+             done.tapFrameCenter()
+         } else {
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoInterstitialUITest.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoInterstitialUITest.swift
+index f88c299..9ca7701 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoInterstitialUITest.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoInterstitialUITest.swift
+@@ -32,9 +32,9 @@ class PrebidVideoInterstitialUITest: RepeatedUITestCase {
+             
+             openVideo(title: videoInterstitialTitle)
+             
+-            // Wait for the Learn more.
+-            let LearnMoreBtn = app.buttons["Learn More"]
+-            waitForExists(element: LearnMoreBtn, waitSeconds: 5 )
++            // KMP has no Learn More button: a tap on the video is the click-through.
++            let video = app.descendants(matching: .any)["PBMVideoView"]
++            waitForExists(element: video, waitSeconds: 5 )
+             
+             // Wait for Close
+             let interstitialCloseBtn = app.buttons["PBMCloseButton"]
+@@ -49,14 +49,14 @@ class PrebidVideoInterstitialUITest: RepeatedUITestCase {
+         repeatTesting(times: 7) {
+             openVideo(title: videoInterstitialTitle)
+             
+-            // Wait for the Learn more.
+-            let LearnMoreBtn = app.buttons["Learn More"]
+-            waitForExists(element: LearnMoreBtn, waitSeconds: 5 )
++            // KMP has no Learn More button: a tap on the video is the click-through.
++            let video = app.descendants(matching: .any)["PBMVideoView"]
++            waitForExists(element: video, waitSeconds: 5 )
+             
+-            LearnMoreBtn.tap()
++            video.tap()
+             
+             // Wait for the click through browser to come up.
+-            let done = app.descendants(matching: .button)["Done"]
++            let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+             waitForExists(element: done, waitSeconds: waitingTimeout)
+             done.tapFrameCenter()
+             
+@@ -96,10 +96,15 @@ class PrebidVideoInterstitialUITest: RepeatedUITestCase {
+             endCardLink.tap()
+             
+             // Close button should be present
+-            let done = app.descendants(matching: .button)["Done"]
++            let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+             waitForExists(element: done, waitSeconds: waitingTimeout)
+             done.tapFrameCenter()
+             
++            // The browser gives way to the end card, which stays until its own close button.
++            let interstitialCloseBtn = app.buttons["PBMCloseButton"]
++            waitForHittable(element: interstitialCloseBtn, waitSeconds: waitingTimeout)
++            interstitialCloseBtn.tap()
++            
+             verifyPostEvents(expectClick: true)
+         }
+     }
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoOutstreamUITest.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoOutstreamUITest.swift
+index 3ec34a4..7143e6b 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoOutstreamUITest.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/PrebidVideoOutstreamUITest.swift
+@@ -52,7 +52,7 @@ class PrebidVideoOutstreamUITest: RepeatedUITestCase {
+             bannerView.tap()
+ 
+             // Wait for the click through browser to come up.
+-            let done = app.descendants(matching: .button)["Done"]
++            let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+             waitForExists(element: done, waitSeconds: 5)
+             done.tapFrameCenter()
+ 
+@@ -71,7 +71,7 @@ class PrebidVideoOutstreamUITest: RepeatedUITestCase {
+             waitForExists(element: endCardLink, waitSeconds: videoDuration)
+             endCardLink.tap()
+ 
+-            let done = app.descendants(matching: .button)["Done"]
++            let done = app.descendants(matching: .button).matching(safariCloseButton).firstMatch
+             waitForExists(element: done, waitSeconds: waitingTimeout)
+             done.tapFrameCenter()
+             
+diff --git a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/XCTestCaseExt.swift b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/XCTestCaseExt.swift
+index c8494ea..8301ff4 100644
+--- a/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/XCTestCaseExt.swift
++++ b/InternalTestApp/PrebidMobileDemoRenderingUITests/UITests/XCTestCaseExt.swift
+@@ -114,6 +114,9 @@ extension XCTestCase {
+     
+     fileprivate func navigateToExample(app: XCUIApplication, title: String, file: StaticString = #file, line: UInt = #line) {
+         app.searchFields.element.tap()
++        // The field keeps the last search on iOS 26: clear it, or a retried iteration types after it.
++        let clear = app.searchFields.element.buttons["Clear text"]
++        if clear.exists { clear.tap() }
+         app.searchFields.element.typeText(title)
+         
+         let listItem = app.tables.staticTexts[title]
+@@ -229,3 +232,7 @@ extension BaseUITestCase {
+         navigateToSection(app: app, title: "Examples", file: file, line: line)
+     }
+ }
++
++/// The close button of the click-through browser (`SFSafariViewController`): "Done" before iOS 26, "Close" since.
++/// The SDK's own close button is "PBMCloseButton".
++let safariCloseButton = NSPredicate(format: "label == 'Done' OR (label == 'Close' AND identifier != 'PBMCloseButton')")

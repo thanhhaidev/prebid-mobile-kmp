@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'org.prebid.bench'
+    compileSdk 36
+    defaultConfig { applicationId 'org.prebid.bench.nativesdk'; minSdk 24; targetSdk 36; versionCode 1; versionName '1' }
+    buildTypes { release { signingConfig signingConfigs.debug; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+configurations.configureEach {
+    resolutionStrategy {
+        force 'androidx.core:core:1.13.1', 'androidx.core:core-ktx:1.13.1', 'androidx.exifinterface:exifinterface:1.4.1',
+              'androidx.annotation:annotation-experimental:1.4.1',
+              'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1', 'org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.1', 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1'
+    }
+}
+dependencies { implementation project(':PrebidMobile-core') }

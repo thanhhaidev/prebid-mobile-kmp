@@ -1,0 +1,16 @@
+{
+  "name": "prebid-mobile-kmp",
+  "owner": {
+    "name": "thanhhaidev"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for Prebid Mobile KMP."
+  },
+  "plugins": [
+    {
+      "name": "prebid-kmp-migration",
+      "source": "./plugins/prebid-kmp-migration",
+      "description": "Moves Android and iOS apps from Prebid's native SDKs to Prebid Mobile KMP."
+    }
+  ]
+}

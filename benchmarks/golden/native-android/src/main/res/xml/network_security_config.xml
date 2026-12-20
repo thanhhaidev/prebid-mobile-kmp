@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext for the golden server, and the throwaway root of scripts/golden_assets.sh for its https twin, the
+     stand-in Prebid Cache. scripts/update_golden_requests.sh copies that root to res/raw/golden_ca.pem. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/golden_ca" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,264 @@
+---
+title: Native
+description: Native ads with Prebid Mobile KMP. Request assets with NativeAdUnit, read the cached bid with PrebidNativeAd and draw it in your own layout, with impression and click tracking.
+---
+
+# Native
+
+A native ad is drawn by your app from the bid's assets: title, images, texts, call to action. The SDK requests the
+assets, keeps the winning bid in a local cache, and tracks impressions and clicks once you register your view.
+
+## Request the assets
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.NativeAdUnit
+import org.prebid.mobile.NativeDataAsset
+import org.prebid.mobile.NativeEventTracker
+import org.prebid.mobile.NativeImageAsset
+import org.prebid.mobile.NativeParameters
+import org.prebid.mobile.NativeTitleAsset
+
+val adUnit = NativeAdUnit("prebid-demo-banner-native-styles")
+adUnit.nativeParameters.apply {
+    contextType = NativeParameters.ContextType.SOCIAL_CENTRIC
+    placementType = NativeParameters.PlacementType.CONTENT_FEED
+    addAsset(NativeTitleAsset(90))
+    addAsset(NativeImageAsset(20, 20).apply { imageType = NativeImageAsset.ImageType.ICON })
+    addAsset(NativeImageAsset(200, 200).apply { imageType = NativeImageAsset.ImageType.MAIN })
+    addAsset(NativeDataAsset(NativeDataAsset.DataType.SPONSORED))
+    addAsset(NativeDataAsset(NativeDataAsset.DataType.DESCRIPTION))
+    addAsset(NativeDataAsset(NativeDataAsset.DataType.CTA_TEXT))
+    addEventTracker(NativeEventTracker(NativeEventTracker.EventType.IMPRESSION,
+        listOf(NativeEventTracker.TrackingMethod.IMAGE, NativeEventTracker.TrackingMethod.JS)))
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.NativeAdUnit;
+import org.prebid.mobile.NativeDataAsset;
+import org.prebid.mobile.NativeImageAsset;
+import org.prebid.mobile.NativeParameters;
+import org.prebid.mobile.NativeTitleAsset;
+
+NativeAdUnit adUnit = new NativeAdUnit("prebid-demo-banner-native-styles");
+NativeParameters parameters = adUnit.getNativeParameters();
+parameters.setContextType(NativeParameters.ContextType.SOCIAL_CENTRIC);
+parameters.setPlacementType(NativeParameters.PlacementType.CONTENT_FEED);
+parameters.addAsset(new NativeTitleAsset(90));
+NativeImageAsset main = new NativeImageAsset(200, 200);
+main.setImageType(NativeImageAsset.ImageType.MAIN);
+parameters.addAsset(main);
+parameters.addAsset(new NativeDataAsset(NativeDataAsset.DataType.SPONSORED));
+parameters.addAsset(new NativeDataAsset(NativeDataAsset.DataType.CTA_TEXT));
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+let icon = NativeAssetImage(minimumWidth: 20, minimumHeight: 20, required: true)
+icon.type = ImageAsset.Icon
+let image = NativeAssetImage(minimumWidth: 200, minimumHeight: 200, required: true)
+image.type = ImageAsset.Main
+
+let nativeRequest = NativeRequest(
+    configId: "prebid-demo-banner-native-styles",
+    assets: [NativeAssetTitle(length: 90, required: true), icon, image,
+             NativeAssetData(type: .sponsored, required: true),
+             NativeAssetData(type: .description, required: true),
+             NativeAssetData(type: .ctatext, required: true)],
+    eventTrackers: [NativeEventTracker(event: .Impression, methods: [.Image, .js])])
+nativeRequest.context = ContextType.Social
+nativeRequest.placementType = PlacementType.FeedContent
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+NativeAssetImage *image = [[NativeAssetImage alloc] initWithMinimumWidth:200 minimumHeight:200 required:YES];
+image.type = ImageAsset.Main;
+
+NativeRequest *nativeRequest = [[NativeRequest alloc]
+    initWithConfigId:@"prebid-demo-banner-native-styles"
+              assets:@[[[NativeAssetTitle alloc] initWithLength:90 required:YES], image,
+                       [[NativeAssetData alloc] initWithType:DataAssetSponsored required:YES],
+                       [[NativeAssetData alloc] initWithType:DataAssetCtatext required:YES]]
+       eventTrackers:@[]];
+nativeRequest.context = ContextType.Social;
+nativeRequest.placementType = PlacementType.FeedContent;
+```
+
+</TabItem>
+</Tabs>
+
+Every asset is required unless you say otherwise: `NativeTitleAsset(90, required = false)` in Kotlin.
+
+## Get the ad
+
+There are two ways to reach the cached bid:
+
+- **In-App:** `fetchDemand` gives the bid's cache id: `bidInfo.nativeCacheId` (Swift and Objective-C:
+  `nativeAdCacheId`), or `hb_cache_id_local` in the keywords.
+- **Through GAM:** load a GAM custom native format with the keywords. When its `isPrebid` variable is `1`, read
+  `hb_cache_id_local` from it, or pass the GAM ad to `AdViewUtils.findNative` (iOS: `Utils.shared.findNative`).
+
+Then create the ad from the cache, fill your layout, and register it for tracking:
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import org.prebid.mobile.NativeAdUnit
+import org.prebid.mobile.PrebidNativeAd
+import org.prebid.mobile.PrebidNativeAdEventListener
+
+fun showNativeAd(adUnit: NativeAdUnit, card: ViewGroup, titleView: TextView, bodyView: TextView,
+                 imageView: ImageView, ctaButton: Button) {
+    adUnit.fetchDemand { bidInfo ->
+        val cacheId = bidInfo.nativeCacheId ?: return@fetchDemand
+        // null when the bid expired or isn't in the cache
+        val ad = PrebidNativeAd.create(cacheId) ?: return@fetchDemand
+        titleView.text = ad.title
+        bodyView.text = ad.description
+        ctaButton.text = ad.callToAction
+        // ad.iconUrl, ad.imageUrl, ad.sponsoredBy: load the images with your image loader
+        ad.registerView(card, listOf(titleView, imageView, ctaButton), object : PrebidNativeAdEventListener {
+            override fun onAdClicked() {}
+            override fun onAdImpression() {}
+            override fun onAdExpired() {}
+        })
+    }
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.prebid.mobile.NativeAdUnit;
+import org.prebid.mobile.PrebidNativeAd;
+import org.prebid.mobile.PrebidNativeAdEventListener;
+
+class NativeAdBinder {
+    void show(NativeAdUnit adUnit, ViewGroup card, TextView titleView, ImageView imageView, Button ctaButton) {
+        adUnit.fetchDemand(bidInfo -> {
+            String cacheId = bidInfo.getNativeCacheId();
+            PrebidNativeAd ad = cacheId == null ? null : PrebidNativeAd.create(cacheId);
+            if (ad == null) return;
+            titleView.setText(ad.getTitle());
+            ctaButton.setText(ad.getCallToAction());
+            ad.registerView(card, Arrays.asList(titleView, imageView, ctaButton), new PrebidNativeAdEventListener() {
+                @Override public void onAdClicked() {}
+                @Override public void onAdImpression() {}
+                @Override public void onAdExpired() {}
+            });
+        });
+    }
+}
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+final class NativeAdCell: UIView, NativeAdEventDelegate {
+    let titleLabel = UILabel()
+    let bodyLabel = UILabel()
+    let ctaButton = UIButton(type: .system)
+    private var nativeAd: NativeAd?
+
+    func load(_ nativeRequest: NativeRequest) {
+        nativeRequest.fetchDemand { [weak self] bidInfo in
+            guard let self, let cacheId = bidInfo.nativeAdCacheId,
+                  let ad = NativeAd.create(cacheId: cacheId) else { return } // nil when the bid expired
+            nativeAd = ad
+            titleLabel.text = ad.title
+            bodyLabel.text = ad.text
+            ctaButton.setTitle(ad.callToAction, for: .normal)
+            // ad.iconUrl, ad.imageUrl, ad.sponsoredBy: load the images with your image loader
+            ad.delegate = self
+            ad.registerView(view: self, clickableViews: [titleLabel, ctaButton])
+        }
+    }
+
+    func adWasClicked(ad: NativeAd) {}
+    func adDidLogImpression(ad: NativeAd) {}
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@interface NativeAdCell : UIView <NativeAdEventDelegate>
+@property (nonatomic, strong) UILabel *titleLabel;
+@property (nonatomic, strong) UIButton *ctaButton;
+@property (nonatomic, strong) NativeAd *nativeAd;
+@end
+
+@implementation NativeAdCell
+
+- (void)load:(NativeRequest *)nativeRequest {
+    __weak typeof(self) weakSelf = self;
+    [nativeRequest fetchDemandWithCompletionBidInfo:^(PBMBidInfo *bidInfo) {
+        NativeAd *ad = bidInfo.nativeAdCacheId ? [NativeAd createWithCacheId:bidInfo.nativeAdCacheId] : nil;
+        if (!ad) return;
+        weakSelf.nativeAd = ad;
+        weakSelf.titleLabel.text = ad.title;
+        [weakSelf.ctaButton setTitle:ad.callToAction forState:UIControlStateNormal];
+        ad.delegate = weakSelf;
+        [ad registerViewWithView:weakSelf clickableViews:@[weakSelf.titleLabel, weakSelf.ctaButton]];
+    }];
+}
+
+- (void)adWasClickedWithAd:(NativeAd *)ad {}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+Beyond the shortcuts (`title`, `description`, `iconUrl`…), the ad has:
+
+- every asset, in `titles`, `images` and `dataList`, with its `length`, `width`, `height` and `ext`, and the
+  response's `eventTrackers`;
+- `nativeAdMarkup`, the response as the bid sent it, field for field (`assets`, `link`, `imptrackers`, `jstracker`,
+  `assetsurl`, `dcourl`, `ext`…), as iOS `NativeAdMarkup`. Its URLs keep their price macros.
+  `NativeAdMarkup.fromJson(json)` (Swift: `NativeAdMarkup(jsonString:)`) reads one from any JSON.
+
+## Tracking
+
+The same rules, in shared code, run on both platforms:
+
+- **Win:** creating the ad with `PrebidNativeAd.create` tells the bidder Prebid won. Its `nurl` and win event go out
+  then, as on iOS, and not when `fetchDemand` ends.
+- **Impression:** once, when at least half of the registered view has been on screen for one second, after
+  subtracting the views drawn above it. It sends the impression trackers, `burl` and the impression event.
+- **Click:** a tap on a clickable view fires the click trackers and opens the click URL.
+- **`unregisterView()`** stops tracking and removes the tap handling it added.
+
+For an ad drawn without views of its own, two KMP additions do the same. [Compose](./compose#native) uses them:
+
+- `registerExposure(exposure, listener)` takes the share of the ad on screen (0 to 1) from `exposure`, read four
+  times a second on the main thread, with the same one-second rule;
+- `performClick()` does what a tap on a registered view does.
+
+:::note
+For native ads through AdMob and MAX mediation, use `MediationNativeAdUnit`; see [AdMob & AppLovin MAX](/docs/mediation#native-ads).
+:::

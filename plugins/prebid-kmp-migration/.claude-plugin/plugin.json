@@ -1,0 +1,12 @@
+{
+  "name": "prebid-kmp-migration",
+  "version": "1.0.0",
+  "description": "Moves Android and iOS apps from Prebid's native SDKs (prebid-mobile-android, prebid-mobile-ios) to Prebid Mobile KMP: scans the app, then swaps dependencies, imports and the names that change.",
+  "author": {
+    "name": "thanhhaidev"
+  },
+  "homepage": "https://thanhhaidev.github.io/prebid-mobile-kmp/docs/migration",
+  "repository": "https://github.com/thanhhaidev/prebid-mobile-kmp",
+  "license": "Apache-2.0",
+  "keywords": ["prebid", "kotlin-multiplatform", "migration", "android", "ios", "ads"]
+}

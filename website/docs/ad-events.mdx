@@ -1,0 +1,192 @@
+---
+title: Ad events
+description: One stream of ad events on Android and iOS, from the auction to the view, for the app's own analytics. Consent-gated, nothing leaves the device.
+---
+
+# Ad events
+
+`AdEvents` is a stream of what happens to every ad: the auction, the ad server's decision, the render, the
+impression and its viewability, clicks, video progress, refresh and expiry. It is written once in shared code, so the
+same ad produces the same events, with the same numbers, on Android and iOS.
+
+The native SDKs have no equivalent: this is new in Prebid Mobile KMP, from 1.0.0.
+
+- Nothing is collected until the app adds a listener, and nothing leaves the device: events go to the app's code only.
+- Events describe the ad, never the user: no device identifiers, no IP or location data.
+- They follow the user's privacy choices ([Consent](#consent)).
+
+## Listen
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.events.AdEventListener
+import org.prebid.mobile.events.AdEventType
+import org.prebid.mobile.events.AdEvents
+
+val listener = AdEventListener { event ->
+    if (event.type == AdEventType.VIEWABLE_IMPRESSION) {
+        Log.i("Ads", "${event.configId} viewable, ${event.bidder} ${event.price}")
+    }
+}
+AdEvents.addListener(listener)
+
+// Later:
+AdEvents.removeListener(listener)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.events.AdEventListener;
+import org.prebid.mobile.events.AdEvents;
+
+AdEventListener listener = event -> Log.i("Ads", event.getName() + " " + event.toMap());
+AdEvents.addListener(listener);
+
+// Later:
+AdEvents.removeListener(listener);
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+let listener = AdEvents.shared.addListener { event in
+    print(event.name, event.toMap())
+}
+
+// Later:
+AdEvents.shared.removeListener(listener: listener)
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+id<PMKMPAdEventListener> listener = [PMKMPAdEvents.shared addListener:^(PMKMPAdEvent *event) {
+    NSLog(@"%@ %@", event.name, [event toMap]);
+}];
+
+// Later:
+[PMKMPAdEvents.shared removeListenerListener:listener];
+```
+
+</TabItem>
+</Tabs>
+
+- Listeners are called on the main thread, one event at a time, in the order the events happened.
+- A listener that throws is logged, and the others still get the event.
+- Objective-C sees the stream under its Kotlin names with the `PMKMP` prefix, as the native SDKs have no such class.
+
+In Swift, the optional numbers of an event (`price`, `width`, `latencyMillis`…) are `KotlinDouble`, `KotlinInt` and
+`KotlinLong`: read them with `doubleValue`, `intValue`, `int64Value`, or use `toMap()`.
+
+In Kotlin, `AdEvents.events` is the same stream as a `SharedFlow`. Collecting it turns the stream on, like a listener:
+
+```kotlin
+import org.prebid.mobile.events.AdEventType
+import org.prebid.mobile.events.AdEvents
+
+lifecycleScope.launch {
+    AdEvents.events.filter { it.type == AdEventType.CLICK }.collect { click -> /* … */ }
+}
+```
+
+## Forward to an analytics tool
+
+`toMap()` gives an event as flat parameters, with snake_case keys and no entry for what is unknown:
+
+```kotlin title="Firebase Analytics"
+import org.prebid.mobile.events.AdEvents
+
+AdEvents.addListener { event ->
+    val params = Bundle()
+    event.toMap().forEach { (key, value) ->
+        when (value) {
+            is String -> params.putString(key, value)
+            is Long -> params.putLong(key, value)
+            is Int -> params.putLong(key, value.toLong())
+            is Double -> params.putDouble(key, value)
+        }
+    }
+    Firebase.analytics.logEvent("prebid_${event.name}", params)
+}
+```
+
+Forwarding is where the app shares data: it is the app's job to follow the user's US Privacy and GPP opt-outs there,
+as for any data it sends.
+
+## Events
+
+| Stage | `AdEventType` | When |
+| --- | --- | --- |
+| Auction | `AUCTION_REQUEST` | A bid request goes to Prebid Server |
+| | `AUCTION_RESPONSE` | Prebid Server answered with a winning bid: bidder, price, size, bid count, latency |
+| | `AUCTION_NO_BID` | It answered without one (HTTP 204, or no bid in `seatbid`) |
+| | `AUCTION_TIMEOUT` | No answer within `PrebidMobile.timeoutMillis` |
+| | `AUCTION_ERROR` | Network error, server error, or an answer that can't be read; `errorCode` says which |
+| Decision | `PREBID_WON` | GAM, or a mediation network, picked Prebid's bid; or the ad server failed and Prebid's bid fills the slot |
+| | `AD_SERVER_WON` | The primary ad server shows its own ad |
+| Render | `AD_LOADED` | The ad is ready: on screen for a banner, ready to show for a full-screen ad. `latencyMillis`: time since the load began, auction included |
+| | `AD_FAILED` | The ad unit reported a failure to the app, with `errorCode` |
+| Viewability | `IMPRESSION` | The first pixel of the creative is on screen: when the SDK fires `burl` |
+| | `VIEWABLE_IMPRESSION` | MRC viewable: half of the creative on screen for 1 continuous second (display), or during 2 seconds of play (video) |
+| | `VIEW_ENDED` | The creative went away: `durationMillis` it spent at least half on screen, `exposure` the largest share seen |
+| Engagement | `CLICK`, `CLOSE`, `REWARD` | The ad unit's click, close and reward, as its listener hears them |
+| | `VIDEO_START`, `VIDEO_FIRST_QUARTILE`, `VIDEO_MIDPOINT`, `VIDEO_THIRD_QUARTILE`, `VIDEO_COMPLETE` | Video progress, with the VAST trackers |
+| | `VIDEO_PAUSE`, `VIDEO_RESUME`, `VIDEO_MUTE`, `VIDEO_UNMUTE`, `VIDEO_SKIP` | Video controls |
+| | `VIDEO_CLOSE` | The video was closed before it completed (VAST `closeLinear`) |
+| Lifecycle | `REFRESH` | A banner, or an original ad unit with `autoRefreshInterval`, starts its next refresh |
+| | `EXPIRED` | The loaded bid's `exp` ran out |
+
+Each type has a stable `eventName` (`viewable_impression`) and a `stage`.
+
+## What an event carries
+
+| Field | |
+| --- | --- |
+| `timestampMillis` | Wall-clock time, ms since the Unix epoch |
+| `sessionId` | Random, one per run of the app |
+| `adUnitId` | Random, one per ad unit object: follows one placement across refreshes |
+| `auctionId` | Random, one per bid request: joins an auction to the render, view and clicks of its bid |
+| `configId` | The ad unit's Prebid Server stored impression id |
+| `format`, `api` | `BANNER`, `VIDEO`, `NATIVE`, `INTERSTITIAL` or `REWARDED`; `ORIGINAL`, `RENDERING` or `MEDIATION` |
+| `bidder`, `price`, `currency`, `width`, `height`, `creativeId` | The winning bid, from the auction response on |
+| `bidCount` | Bids in the response, on `AUCTION_RESPONSE` |
+| `latencyMillis` | Auction events: since the request. `AD_LOADED`, `AD_FAILED`: since the load began |
+| `durationMillis`, `exposure` | Time in view and the largest share seen, 0 to 1; `exposure` also on `IMPRESSION` and `VIEWABLE_IMPRESSION` |
+| `errorCode` | A `ResultCode`, on failures |
+
+The ids are made in memory and never stored. A field the SDK doesn't know is null, and left out of `toMap()`.
+
+## Where events come from
+
+| API | Events |
+| --- | --- |
+| Original API (`fetchDemand`) | Auction events and `REFRESH`. The ad server renders the creative, so the SDK sees its `IMPRESSION` only where it tracks it: `activatePrebidImpressionTracker` ([Original API](/docs/original-api)) |
+| Rendering API (`BannerView`, interstitial, rewarded) | All of them. With a GAM event handler, `PREBID_WON` or `AD_SERVER_WON`; a GAM ad's own clicks and closes too, as the handler reports them |
+| Mediation (AdMob, MAX) | Auction events from the mediation ad unit; when the network picks Prebid's line item, `PREBID_WON` and the render, view and engagement events of the creative, with the same `adUnitId` and `auctionId` |
+| Native ads the app renders (`PrebidNativeAd`) | Auction events only, for now |
+
+## Consent
+
+Events are checked against the user's choices when they happen, with the same rules on both platforms. The SDK reads
+the IAB keys the CMP stored, and `TargetingParams` where the app sets them:
+
+- **COPPA:** no events while `TargetingParams.subjectToCOPPA` is true.
+- **GDPR:** where it applies, events need TCF purpose 7, "Measure advertising performance", with consent
+  (`IABTCF_PurposeConsents` or `TargetingParams.purposeConsents`) or legitimate interest
+  (`IABTCF_PurposeLegitimateInterests`). With no TCF data at all, there are no events.
+- **US Privacy and GPP:** their opt-outs are about selling or sharing data. The stream shares nothing, so they don't
+  stop it; honour them where the app forwards events.
+
+`AdEvents.isAllowedByConsent` tells whether events are sent right now.
+
+## What comes next
+
+The stream is step 1 of the [vision](/docs/vision#ad-events): a collector that sends
+batched events to an endpoint the publisher picks, and SDK policies driven by them (no refresh for banners never
+viewed, adaptive timeouts). Prefetch events wait for prefetching itself.

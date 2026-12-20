@@ -1,0 +1,1116 @@
+{
+  "banner_win": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<div id='golden'>golden ad</div>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              },
+              "exp": 120
+            }
+          ]
+        },
+        {
+          "seat": "rubicon",
+          "bid": [
+            {
+              "id": "bid-rubicon",
+              "impid": "{{IMPID}}",
+              "price": 0.8,
+              "adm": "<div id='golden'>golden ad</div>",
+              "adid": "ad-rubicon",
+              "crid": "cr-rubicon",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/rubicon",
+              "burl": "{{BASE}}/track/burl/rubicon",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_rubicon": "0.80",
+                    "hb_bidder_rubicon": "rubicon",
+                    "hb_size_rubicon": "320x50",
+                    "hb_cache_id_rubicon": "cache-rubicon"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-rubicon",
+                      "cacheId": "cache-rubicon"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/rubicon",
+                    "imp": "{{BASE}}/track/imp/rubicon"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ext": {
+        "responsetimemillis": {
+          "appnexus": 12,
+          "rubicon": 20
+        },
+        "tmaxrequest": 2000
+      }
+    }
+  },
+  "bids_without_winner": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "rubicon",
+          "bid": [
+            {
+              "id": "bid-rubicon",
+              "impid": "{{IMPID}}",
+              "price": 0.8,
+              "adm": "<div id='golden'>golden ad</div>",
+              "adid": "ad-rubicon",
+              "crid": "cr-rubicon",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/rubicon",
+              "burl": "{{BASE}}/track/burl/rubicon",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_rubicon": "0.80",
+                    "hb_bidder_rubicon": "rubicon",
+                    "hb_size_rubicon": "320x50",
+                    "hb_cache_id_rubicon": "cache-rubicon"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-rubicon",
+                      "cacheId": "cache-rubicon"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/rubicon",
+                    "imp": "{{BASE}}/track/imp/rubicon"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "no_bids": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "seatbid": []
+    }
+  },
+  "no_content": {
+    "status": 204,
+    "body": ""
+  },
+  "server_error": {
+    "status": 400,
+    "body": "Invalid request format: request.imp[0] uses a stored request that does not exist"
+  },
+  "native_win": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 2.0,
+              "adm": "{\"ver\": \"1.2\", \"assets\": [{\"id\": 0, \"title\": {\"text\": \"Golden title\"}}], \"link\": {\"url\": \"https://example.com/landing\"}, \"eventtrackers\": [{\"event\": 1, \"method\": 1, \"url\": \"{{BASE}}/track/native-imp\"}]}",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 0,
+              "h": 0,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "native",
+                  "targeting": {
+                    "hb_pb_appnexus": "2.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "0x0",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "2.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "0x0",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "video_win": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 3.0,
+              "adm": "<VAST version=\"3.0\"><Ad id=\"1\"><InLine><AdSystem>golden</AdSystem><AdTitle>golden</AdTitle><Impression><![CDATA[{{BASE}}/track/vast-imp]]></Impression><Creatives><Creative><Linear><Duration>00:00:10</Duration><MediaFiles><MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"640\" height=\"480\"><![CDATA[{{BASE}}/media/video.mp4]]></MediaFile></MediaFiles></Linear></Creative></Creatives></InLine></Ad></VAST>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 640,
+              "h": 480,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "video",
+                  "targeting": {
+                    "hb_pb_appnexus": "3.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "640x480",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "3.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "640x480",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app",
+                    "hb_uuid": "cache-appnexus"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rendering_banner": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<div id='golden'>golden ad</div>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rendering_banner_no_bids": {
+    "status": 204,
+    "body": ""
+  },
+  "rendering_interstitial": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 4.0,
+              "adm": "<div id='golden'>golden ad</div>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 480,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "4.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x480",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "4.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x480",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "native_shown": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 2.0,
+              "adm": "{\"ver\": \"1.2\", \"assets\": [{\"id\": 0, \"title\": {\"text\": \"Golden title\"}}], \"link\": {\"url\": \"https://example.com/landing\"}, \"eventtrackers\": [{\"event\": 1, \"method\": 1, \"url\": \"{{BASE}}/track/native-imp\"}]}",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 0,
+              "h": 0,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "native",
+                  "targeting": {
+                    "hb_pb_appnexus": "2.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "0x0",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "2.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "0x0",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rendering_cache_win": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<div id='golden'>golden ad</div>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-win",
+                    "hb_env": "mobile-app",
+                    "hb_cache_host": "{{CACHE_HOST}}",
+                    "hb_cache_path": "/cache",
+                    "hb_uuid": "cache-win-vast"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rendering_cached_markup": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-markup",
+                    "hb_env": "mobile-app",
+                    "hb_cache_host": "{{CACHE_HOST}}",
+                    "hb_cache_path": "/cache",
+                    "hb_uuid": "cache-markup-vast"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cache": {
+      "cache-markup": {
+        "adm": "<div id='golden'>golden ad from the cache</div>"
+      }
+    }
+  },
+  "native_click": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 2.0,
+              "adm": "{\"ver\": \"1.2\", \"assets\": [{\"id\": 0, \"title\": {\"text\": \"Golden title\"}}], \"link\": {\"url\": \"golden://landing\", \"clicktrackers\": [\"{{BASE}}/track/native-click\"]}, \"eventtrackers\": [{\"event\": 1, \"method\": 1, \"url\": \"{{BASE}}/track/native-imp\"}]}",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 0,
+              "h": 0,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "native",
+                  "targeting": {
+                    "hb_pb_appnexus": "2.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "0x0",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "2.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "0x0",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rendering_video_interstitial": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 4.0,
+              "adm": "<VAST version=\"4.1\"><Ad id=\"golden-video\"><InLine><AdSystem>golden</AdSystem><AdTitle>golden video</AdTitle><Impression><![CDATA[{{BASE}}/vast/impression]]></Impression><Error><![CDATA[{{BASE}}/vast/error?code=[ERRORCODE]]]></Error><AdVerifications><Verification vendor=\"golden.test-omid\"><JavaScriptResource apiFramework=\"omid\" browserOptional=\"true\"><![CDATA[{{BASE}}/om/verify.js]]></JavaScriptResource><VerificationParameters><![CDATA[golden]]></VerificationParameters></Verification></AdVerifications><Creatives><Creative id=\"golden-creative\"><Linear><Duration>00:00:04</Duration><TrackingEvents><Tracking event=\"creativeView\"><![CDATA[{{BASE}}/vast/creativeView]]></Tracking><Tracking event=\"start\"><![CDATA[{{BASE}}/vast/start]]></Tracking><Tracking event=\"firstQuartile\"><![CDATA[{{BASE}}/vast/firstQuartile]]></Tracking><Tracking event=\"midpoint\"><![CDATA[{{BASE}}/vast/midpoint]]></Tracking><Tracking event=\"thirdQuartile\"><![CDATA[{{BASE}}/vast/thirdQuartile]]></Tracking><Tracking event=\"complete\"><![CDATA[{{BASE}}/vast/complete]]></Tracking><Tracking event=\"mute\"><![CDATA[{{BASE}}/vast/mute]]></Tracking><Tracking event=\"unmute\"><![CDATA[{{BASE}}/vast/unmute]]></Tracking><Tracking event=\"pause\"><![CDATA[{{BASE}}/vast/pause]]></Tracking><Tracking event=\"resume\"><![CDATA[{{BASE}}/vast/resume]]></Tracking><Tracking event=\"fullscreen\"><![CDATA[{{BASE}}/vast/fullscreen]]></Tracking><Tracking event=\"exitFullscreen\"><![CDATA[{{BASE}}/vast/exitFullscreen]]></Tracking><Tracking event=\"skip\"><![CDATA[{{BASE}}/vast/skip]]></Tracking><Tracking event=\"closeLinear\"><![CDATA[{{BASE}}/vast/closeLinear]]></Tracking><Tracking event=\"close\"><![CDATA[{{BASE}}/vast/close]]></Tracking></TrackingEvents><VideoClicks><ClickThrough><![CDATA[golden://landing]]></ClickThrough><ClickTracking><![CDATA[{{BASE}}/vast/click]]></ClickTracking></VideoClicks><MediaFiles><MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"320\" height=\"480\" bitrate=\"400\"><![CDATA[{{BASE}}/media/ad-video.mp4]]></MediaFile></MediaFiles></Linear></Creative></Creatives></InLine></Ad></VAST>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 480,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "video",
+                  "targeting": {
+                    "hb_pb_appnexus": "4.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x480",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "4.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x480",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app",
+                    "hb_uuid": "cache-video"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "video_click": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 4.0,
+              "adm": "<VAST version=\"4.1\"><Ad id=\"golden-video\"><InLine><AdSystem>golden</AdSystem><AdTitle>golden video</AdTitle><Impression><![CDATA[{{BASE}}/vast/impression]]></Impression><Error><![CDATA[{{BASE}}/vast/error?code=[ERRORCODE]]]></Error><AdVerifications><Verification vendor=\"golden.test-omid\"><JavaScriptResource apiFramework=\"omid\" browserOptional=\"true\"><![CDATA[{{BASE}}/om/verify.js]]></JavaScriptResource><VerificationParameters><![CDATA[golden]]></VerificationParameters></Verification></AdVerifications><Creatives><Creative id=\"golden-creative\"><Linear><Duration>00:00:04</Duration><TrackingEvents><Tracking event=\"creativeView\"><![CDATA[{{BASE}}/vast/creativeView]]></Tracking><Tracking event=\"start\"><![CDATA[{{BASE}}/vast/start]]></Tracking><Tracking event=\"firstQuartile\"><![CDATA[{{BASE}}/vast/firstQuartile]]></Tracking><Tracking event=\"midpoint\"><![CDATA[{{BASE}}/vast/midpoint]]></Tracking><Tracking event=\"thirdQuartile\"><![CDATA[{{BASE}}/vast/thirdQuartile]]></Tracking><Tracking event=\"complete\"><![CDATA[{{BASE}}/vast/complete]]></Tracking><Tracking event=\"mute\"><![CDATA[{{BASE}}/vast/mute]]></Tracking><Tracking event=\"unmute\"><![CDATA[{{BASE}}/vast/unmute]]></Tracking><Tracking event=\"pause\"><![CDATA[{{BASE}}/vast/pause]]></Tracking><Tracking event=\"resume\"><![CDATA[{{BASE}}/vast/resume]]></Tracking><Tracking event=\"fullscreen\"><![CDATA[{{BASE}}/vast/fullscreen]]></Tracking><Tracking event=\"exitFullscreen\"><![CDATA[{{BASE}}/vast/exitFullscreen]]></Tracking><Tracking event=\"skip\"><![CDATA[{{BASE}}/vast/skip]]></Tracking><Tracking event=\"closeLinear\"><![CDATA[{{BASE}}/vast/closeLinear]]></Tracking><Tracking event=\"close\"><![CDATA[{{BASE}}/vast/close]]></Tracking></TrackingEvents><VideoClicks><ClickThrough><![CDATA[https://{{CACHE_HOST}}/landing]]></ClickThrough><ClickTracking><![CDATA[{{BASE}}/vast/click]]></ClickTracking></VideoClicks><MediaFiles><MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"320\" height=\"480\" bitrate=\"400\"><![CDATA[{{BASE}}/media/ad-video.mp4]]></MediaFile></MediaFiles></Linear></Creative></Creatives></InLine></Ad></VAST>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 480,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "video",
+                  "targeting": {
+                    "hb_pb_appnexus": "4.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x480",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "4.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x480",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app",
+                    "hb_uuid": "cache-video"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "html_click": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<a id='golden-link' href='https://{{CACHE_HOST}}/landing' style='display:block;width:100%;height:100%'>golden ad</a>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mraid_open": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<script src='mraid.js'></script><div id='golden'>golden mraid ad</div><script>function golden(){mraid.open('https://{{CACHE_HOST}}/landing');}function whenReady(){ if (mraid.isViewable()) setTimeout(golden, 1000); else mraid.addEventListener('viewableChange', function v(on){ if (on) { mraid.removeEventListener('viewableChange', v); setTimeout(golden, 1000); } }); }if (mraid.getState() === 'loading') mraid.addEventListener('ready', whenReady); else whenReady();</script>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mraid_expand": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<script src='mraid.js'></script><div id='golden'>golden mraid ad</div><script>function golden(){mraid.expand(); setTimeout(function(){ mraid.close(); }, 2000);}function whenReady(){ if (mraid.isViewable()) setTimeout(golden, 1000); else mraid.addEventListener('viewableChange', function v(on){ if (on) { mraid.removeEventListener('viewableChange', v); setTimeout(golden, 1000); } }); }if (mraid.getState() === 'loading') mraid.addEventListener('ready', whenReady); else whenReady();</script>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mraid_resize": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<script src='mraid.js'></script><div id='golden'>golden mraid ad</div><script>function golden(){mraid.setResizeProperties({width: 320, height: 250, offsetX: 0, offsetY: 0, allowOffscreen: true}); mraid.resize(); setTimeout(function(){ mraid.close(); }, 2000);}function whenReady(){ if (mraid.isViewable()) setTimeout(golden, 1000); else mraid.addEventListener('viewableChange', function v(on){ if (on) { mraid.removeEventListener('viewableChange', v); setTimeout(golden, 1000); } }); }if (mraid.getState() === 'loading') mraid.addEventListener('ready', whenReady); else whenReady();</script>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mraid_unload": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<script src='mraid.js'></script><div id='golden'>golden mraid ad</div><script>function golden(){ mraid.unload(); }function whenReady(){ if (mraid.isViewable()) setTimeout(golden, 1000); else mraid.addEventListener('viewableChange', function v(on){ if (on) { mraid.removeEventListener('viewableChange', v); setTimeout(golden, 1000); } }); }if (mraid.getState() === 'loading') mraid.addEventListener('ready', whenReady); else whenReady();</script>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mraid_two_part": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<script src='mraid.js'></script><div id='golden'>golden mraid ad</div><script>function golden(){ mraid.expand('https://{{CACHE_HOST}}/twopart'); }function whenReady(){ if (mraid.isViewable()) setTimeout(golden, 1000); else mraid.addEventListener('viewableChange', function v(on){ if (on) { mraid.removeEventListener('viewableChange', v); setTimeout(golden, 1000); } }); }if (mraid.getState() === 'loading') mraid.addEventListener('ready', whenReady); else whenReady();</script>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mraid_play_video": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 1.5,
+              "adm": "<script src='mraid.js'></script><div id='golden'>golden mraid ad</div><script>function golden(){ mraid.playVideo('{{BASE}}/media/ad-video.mp4'); setTimeout(function(){ if (mraid.getState() === 'expanded') mraid.close(); }, 6000); }function whenReady(){ if (mraid.isViewable()) setTimeout(golden, 1000); else mraid.addEventListener('viewableChange', function v(on){ if (on) { mraid.removeEventListener('viewableChange', v); setTimeout(golden, 1000); } }); }if (mraid.getState() === 'loading') mraid.addEventListener('ready', whenReady); else whenReady();</script>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 50,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "banner",
+                  "targeting": {
+                    "hb_pb_appnexus": "1.50",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x50",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "1.50",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x50",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "video_end_card": {
+    "status": 200,
+    "body": {
+      "id": "resp-1",
+      "cur": "USD",
+      "seatbid": [
+        {
+          "seat": "appnexus",
+          "bid": [
+            {
+              "id": "bid-appnexus",
+              "impid": "{{IMPID}}",
+              "price": 4.0,
+              "adm": "<VAST version=\"4.1\"><Ad id=\"golden-video\"><InLine><AdSystem>golden</AdSystem><AdTitle>golden video</AdTitle><Impression><![CDATA[{{BASE}}/vast/impression]]></Impression><Error><![CDATA[{{BASE}}/vast/error?code=[ERRORCODE]]]></Error><AdVerifications><Verification vendor=\"golden.test-omid\"><JavaScriptResource apiFramework=\"omid\" browserOptional=\"true\"><![CDATA[{{BASE}}/om/verify.js]]></JavaScriptResource><VerificationParameters><![CDATA[golden]]></VerificationParameters></Verification></AdVerifications><Creatives><Creative id=\"golden-creative\"><Linear><Duration>00:00:04</Duration><TrackingEvents><Tracking event=\"creativeView\"><![CDATA[{{BASE}}/vast/creativeView]]></Tracking><Tracking event=\"start\"><![CDATA[{{BASE}}/vast/start]]></Tracking><Tracking event=\"firstQuartile\"><![CDATA[{{BASE}}/vast/firstQuartile]]></Tracking><Tracking event=\"midpoint\"><![CDATA[{{BASE}}/vast/midpoint]]></Tracking><Tracking event=\"thirdQuartile\"><![CDATA[{{BASE}}/vast/thirdQuartile]]></Tracking><Tracking event=\"complete\"><![CDATA[{{BASE}}/vast/complete]]></Tracking><Tracking event=\"mute\"><![CDATA[{{BASE}}/vast/mute]]></Tracking><Tracking event=\"unmute\"><![CDATA[{{BASE}}/vast/unmute]]></Tracking><Tracking event=\"pause\"><![CDATA[{{BASE}}/vast/pause]]></Tracking><Tracking event=\"resume\"><![CDATA[{{BASE}}/vast/resume]]></Tracking><Tracking event=\"fullscreen\"><![CDATA[{{BASE}}/vast/fullscreen]]></Tracking><Tracking event=\"exitFullscreen\"><![CDATA[{{BASE}}/vast/exitFullscreen]]></Tracking><Tracking event=\"skip\"><![CDATA[{{BASE}}/vast/skip]]></Tracking><Tracking event=\"closeLinear\"><![CDATA[{{BASE}}/vast/closeLinear]]></Tracking><Tracking event=\"close\"><![CDATA[{{BASE}}/vast/close]]></Tracking></TrackingEvents><VideoClicks><ClickThrough><![CDATA[golden://landing]]></ClickThrough><ClickTracking><![CDATA[{{BASE}}/vast/click]]></ClickTracking></VideoClicks><MediaFiles><MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"320\" height=\"480\" bitrate=\"400\"><![CDATA[{{BASE}}/media/ad-video.mp4]]></MediaFile></MediaFiles></Linear></Creative><Creative id=\"golden-companion\"><CompanionAds><Companion width=\"320\" height=\"480\"><HTMLResource><![CDATA[<style>html,body{margin:0;height:100%}</style><a id=\"golden-link\" href=\"https://{{CACHE_HOST}}/landing\" style=\"display:block;height:100%\">golden end card</a>]]></HTMLResource><CompanionClickThrough><![CDATA[https://{{CACHE_HOST}}/landing]]></CompanionClickThrough><CompanionClickTracking><![CDATA[{{BASE}}/vast/companionClick]]></CompanionClickTracking><TrackingEvents><Tracking event=\"creativeView\"><![CDATA[{{BASE}}/vast/companionView]]></Tracking></TrackingEvents></Companion></CompanionAds></Creative></Creatives></InLine></Ad></VAST>",
+              "adid": "ad-appnexus",
+              "crid": "cr-appnexus",
+              "w": 320,
+              "h": 480,
+              "nurl": "{{BASE}}/track/nurl/appnexus",
+              "burl": "{{BASE}}/track/burl/appnexus",
+              "ext": {
+                "prebid": {
+                  "type": "video",
+                  "targeting": {
+                    "hb_pb_appnexus": "4.00",
+                    "hb_bidder_appnexus": "appnexus",
+                    "hb_size_appnexus": "320x480",
+                    "hb_cache_id_appnexus": "cache-appnexus",
+                    "hb_pb": "4.00",
+                    "hb_bidder": "appnexus",
+                    "hb_size": "320x480",
+                    "hb_cache_id": "cache-appnexus",
+                    "hb_env": "mobile-app",
+                    "hb_uuid": "cache-video"
+                  },
+                  "cache": {
+                    "bids": {
+                      "url": "{{BASE}}/cache?uuid=cache-appnexus",
+                      "cacheId": "cache-appnexus"
+                    }
+                  },
+                  "events": {
+                    "win": "{{BASE}}/track/win/appnexus",
+                    "imp": "{{BASE}}/track/imp/appnexus"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

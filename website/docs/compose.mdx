@@ -1,0 +1,175 @@
+---
+title: Compose Multiplatform
+description: Prebid banners, native ads, interstitials and rewarded ads as Compose Multiplatform composables, written once in commonMain for Android and iOS.
+---
+
+# Compose Multiplatform
+
+`prebid-mobile-kmp-compose` puts the [Rendering API](./banner) and [In-App native ads](./native) into Compose
+Multiplatform. One screen in `commonMain` shows the ads on Android and iOS:
+
+- `PrebidBanner`, a banner composable;
+- `PrebidNativeAdBox`, a native ad drawn by the app's own composables;
+- `rememberPrebidInterstitial` and `rememberPrebidRewarded`, full-screen ads whose state Compose observes.
+
+```kotlin title="build.gradle.kts"
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("io.github.thanhhaidev:prebid-mobile-kmp-compose:1.0.0")
+        }
+    }
+}
+```
+
+- It brings `prebid-mobile-kmp` with it.
+- It needs Compose Multiplatform 1.11.1 or later (`runtime`, `foundation`, `ui`). On Android, it needs compileSdk 35
+  and Android Gradle plugin 8.6 or later.
+- The iOS targets are `iosArm64` and `iosSimulatorArm64`: Compose Multiplatform has no `iosX64` build.
+
+Initialize the SDK as usual, once, before the first ad ([Installation](./installation)). Shared code can do it with
+`PrebidMobile.initializeSdk(context, host, listener)`: `context` is the application context on Android, null on iOS.
+
+The examples use Material's `Text` and `Button`, and an image loader's `AsyncImage` (Coil, for one).
+
+## Banner
+
+```kotlin title="commonMain"
+import androidx.compose.runtime.Composable
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.BannerViewListener
+import org.prebid.mobile.PrebidAdError
+import org.prebid.mobile.compose.PrebidBanner
+
+@Composable
+fun ArticleFooter() {
+    PrebidBanner(
+        configId = "prebid-demo-banner-320-50",
+        adSize = AdSize(320, 50),
+        listener = object : BannerViewListener {
+            override fun onAdLoaded() {}
+            override fun onAdDisplayed() {}
+            override fun onAdFailed(error: PrebidAdError) {}
+            override fun onAdClicked() {}
+            override fun onAdClosed() {}
+        },
+    ) {
+        // Runs once, when the banner is made.
+        refreshIntervalSeconds = 60
+    }
+}
+```
+
+- **Lifecycle:** `PrebidBanner` makes a `BannerView` and loads it when it enters the composition, and destroys it when
+  it leaves.
+- **Size:** the size of `adSize`, then the size of the creative that won.
+- **The trailing lambda** configures the `BannerView` once: refresh, `adUnitFormats`, `videoParameters`, ORTB config.
+  A new `configId` or `adSize` makes a new banner.
+- **`listener`** can change from one composition to the next: events go to the latest one.
+
+For a video banner, set `adUnitFormats = setOf(AdUnitFormat.VIDEO)` in the lambda.
+
+## Native
+
+```kotlin title="commonMain"
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import org.prebid.mobile.NativeDataAsset
+import org.prebid.mobile.NativeImageAsset
+import org.prebid.mobile.NativeTitleAsset
+import org.prebid.mobile.compose.PrebidNativeAdBox
+import org.prebid.mobile.compose.rememberPrebidNativeAd
+
+@Composable
+fun FeedAd() {
+    val native = rememberPrebidNativeAd("prebid-demo-banner-native-styles") {
+        // Runs once, when the ad unit is made: a native request needs its assets.
+        addAsset(NativeTitleAsset(90, required = true))
+        addAsset(NativeImageAsset(200, 200, required = true).apply { imageType = NativeImageAsset.ImageType.MAIN })
+        addAsset(NativeDataAsset(NativeDataAsset.DataType.CTA_TEXT, required = true))
+    }
+    LaunchedEffect(native) { native.load() }
+
+    PrebidNativeAdBox(native, Modifier.fillMaxWidth()) { ad ->
+        Column {
+            Text(ad.title)
+            AsyncImage(ad.imageUrl, contentDescription = null) // the app's own image loader
+            Button(onClick = { ad.performClick() }) { Text(ad.callToAction) }
+        }
+    }
+}
+```
+
+`rememberPrebidNativeAd(configId, configure)` makes a `NativeAdUnit`, set up once by `configure`, and destroys it
+when it leaves the composition. `load()` runs the auction and reads the winning native bid from the SDK's cache, as
+`PrebidNativeAd.create(cacheId)` does. Its state:
+
+| Property | |
+| --- | --- |
+| `status` | `IDLE`, `LOADING`, `LOADED`, `FAILED` or `EXPIRED` |
+| `ad` | The `PrebidNativeAd` while `LOADED`: `title`, `description`, `callToAction`, `sponsoredBy`, `iconUrl`, `imageUrl` and the full asset lists |
+| `resultCode` | The auction's result; `NO_CACHED_BIDS` when it won without a native ad in the cache |
+| `adUnit` | The `NativeAdUnit` itself |
+
+`PrebidNativeAdBox(state, modifier, listener) { ad -> }` draws the loaded ad with the app's layout, and nothing when
+there is none. It tracks the box as `registerView` tracks a view:
+
+- **Impression:** the trackers fire once at least half of the box has been on screen for a second. The share on screen
+  comes from the layout: the box's bounds, clipped by its parents (a scrolling list, for one) and by the window.
+  Unlike a view, it doesn't see what is drawn over the box, or whether the app is in the background.
+- **Click:** a tap anywhere in the box opens the click URL and fires the click trackers. A clickable element of its
+  own, such as a button, takes its taps: call `ad.performClick()` from it.
+- **Expiry:** when the bid expires before the impression, the box empties and `status` turns `EXPIRED`. Load again
+  for another ad.
+- **Images:** Compose has no image loader of its own. Draw `iconUrl` and `imageUrl` with the app's.
+
+## Interstitial and rewarded
+
+```kotlin title="commonMain"
+import androidx.compose.runtime.Composable
+import org.prebid.mobile.compose.rememberPrebidInterstitial
+import org.prebid.mobile.compose.rememberPrebidRewarded
+
+@Composable
+fun LevelComplete() {
+    val interstitial = rememberPrebidInterstitial("prebid-demo-display-interstitial-320-480")
+    val rewarded = rememberPrebidRewarded("prebid-demo-banner-rewarded-time")
+
+    Button(onClick = { interstitial.load() }) { Text("Load") }
+    Button(onClick = { interstitial.show() }, enabled = interstitial.isLoaded) { Text("Show") }
+
+    if (rewarded.isRewarded) Text("You earned ${rewarded.reward?.count} ${rewarded.reward?.type}")
+}
+```
+
+`rememberPrebidInterstitial(configId, adUnitFormats, listener, configure)` and `rememberPrebidRewarded(configId, listener, configure)` return a `PrebidFullScreenAd`, destroyed when it leaves the composition. Its properties are Compose state, so what reads them updates on its own:
+
+| Property | |
+| --- | --- |
+| `status` | `IDLE`, `LOADING`, `LOADED`, `SHOWING`, `CLOSED` or `FAILED` |
+| `isLoaded` | `status == LOADED`: `show()` will show it |
+| `error` | Why the last load or show failed |
+| `isRewarded`, `reward` | The user earned the reward of a rewarded ad, and what the bid says it is |
+| `adUnit` | The `InterstitialRenderingAdUnit` or `RewardedAdUnit` itself |
+
+- `load()` runs a new auction and clears `error` and the reward. `show()` returns false when no ad is loaded.
+- `configure` sets up the ad unit once, with the [full-screen settings](./fullscreen#settings) (`skipDelay`,
+  `closeButtonArea`, `isMuted`, `videoParameters`…).
+- The ad shows above the app: on Android in its own activity, on iOS from the top view controller.
+
+## Demo
+
+`samples/compose-demo` is one Compose screen for both platforms: a banner, a video banner, a native ad, an interstitial, a video interstitial and a rewarded ad against Prebid's test server, with the [ad events](./ad-events) underneath.
+
+```bash
+./gradlew :samples:compose-demo:installDebug
+```
+
+```bash
+scripts/run_compose_demo_ios.sh
+```
+
+The script builds the iOS app for the simulator and prints its path, for `xcrun simctl install booted <app>`, then `xcrun simctl launch booted org.prebid.kmp.composedemo`.

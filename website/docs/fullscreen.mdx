@@ -1,0 +1,318 @@
+---
+title: Interstitial & rewarded
+description: Full-screen display and video ads, and rewarded ads, rendered by Prebid Mobile KMP.
+---
+
+# Interstitial & rewarded
+
+`InterstitialRenderingAdUnit` and `RewardedAdUnit` load a full-screen ad, then show it when you ask. On Android the ad
+is its own `Activity`; on iOS it is a view controller presented from yours. The flow, the close and skip rules and
+the reward logic are shared code.
+
+## Interstitial
+
+Load the ad early, then show it at a natural break, once it has loaded.
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.InterstitialAdUnitListener
+import org.prebid.mobile.PrebidAdError
+import org.prebid.mobile.api.rendering.InterstitialRenderingAdUnit
+
+val interstitial = InterstitialRenderingAdUnit(context, "prebid-demo-display-interstitial-320-480")
+interstitial.listener = object : InterstitialAdUnitListener {
+    override fun onAdLoaded() { /* enable your "show" UI */ }
+    override fun onAdDisplayed() {}
+    override fun onAdFailed(error: PrebidAdError) {}
+    override fun onAdClicked() {}
+    override fun onAdClosed() {}
+}
+interstitial.loadAd()
+
+// Later, at a break:
+if (interstitial.isLoaded) interstitial.show()
+
+// When the screen goes away (onDestroy):
+interstitial.destroy()
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.InterstitialAdUnitListener;
+import org.prebid.mobile.PrebidAdError;
+import org.prebid.mobile.api.rendering.InterstitialAdUnit;
+
+InterstitialAdUnit interstitial = new InterstitialAdUnit(context, "prebid-demo-display-interstitial-320-480");
+interstitial.setListener(new InterstitialAdUnitListener() {
+    @Override public void onAdLoaded() { /* enable your "show" UI */ }
+    @Override public void onAdDisplayed() {}
+    @Override public void onAdFailed(PrebidAdError error) {}
+    @Override public void onAdClicked() {}
+    @Override public void onAdClosed() {}
+});
+interstitial.loadAd();
+
+// Later, at a break:
+if (interstitial.isLoaded()) interstitial.show();
+
+// When the screen goes away (onDestroy):
+interstitial.destroy();
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import UIKit
+import PrebidMobile
+
+final class LevelViewController: UIViewController, InterstitialAdUnitDelegate {
+    private let interstitial = InterstitialRenderingAdUnit(configID: "prebid-demo-display-interstitial-320-480")
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        interstitial.delegate = self
+        interstitial.loadAd()
+    }
+
+    func interstitialDidReceiveAd(_ interstitial: InterstitialRenderingAdUnit) {
+        // Enable your "show" UI.
+    }
+
+    func levelCompleted() {
+        if interstitial.isReady { interstitial.show(from: self) }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import PrebidMobile;
+
+@interface LevelViewController : UIViewController <InterstitialAdUnitDelegate>
+@property (nonatomic, strong) InterstitialRenderingAdUnit *interstitial;
+@end
+
+@implementation LevelViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.interstitial = [[InterstitialRenderingAdUnit alloc] initWithConfigID:@"prebid-demo-display-interstitial-320-480"];
+    self.interstitial.delegate = self;
+    [self.interstitial loadAd];
+}
+
+- (void)interstitialDidReceiveAd:(InterstitialRenderingAdUnit *)interstitial {
+    // Enable your "show" UI.
+}
+
+- (void)levelCompleted {
+    if (self.interstitial.isReady) [self.interstitial showFrom:self];
+}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+- In Java, the class is `InterstitialAdUnit`, its native Android name. Kotlin has both names.
+- An interstitial asks for display and video unless you set `adUnitFormats` (Swift: `adFormats`).
+- A video ad is reported loaded only once the player can play it.
+- The creative is shown at its own size in the middle of the screen, scaled down if it doesn't fit, with the close
+  button in the safe area. On Android, Back closes the ad once it may be closed.
+- From shared Kotlin, `RenderingAds.interstitial(context, configId)` and `RenderingAds.rewarded(context, configId)`
+  create the same ad units ([Banner](./banner#from-shared-kotlin)). There `show()` takes no argument; on iOS it
+  presents from the app's top view controller.
+
+## Settings
+
+Set these before `loadAd()`. They have the same name in Kotlin, Swift and Objective-C; Java uses `getX` / `setX`.
+They exist on `InterstitialRenderingAdUnit`, `RewardedAdUnit` and the mediation ad units.
+
+| Property | Default | What it does |
+| --- | --- | --- |
+| `adUnitFormats` | Display and video | `VIDEO` for a video interstitial |
+| `skipDelay` | 10 | Seconds before a video can be skipped, when its VAST has no `skipoffset`; at most 30 |
+| `isMuted` | false | Starts the video muted |
+| `isSoundButtonVisible` | false | Shows the sound button |
+| `closeButtonArea` | Default size | The close button's side as a share of the screen's shorter side, 0.05 to 1 |
+| `closeButtonPosition` | `TOP_RIGHT` | `TOP_LEFT` or `TOP_RIGHT`; the sound button takes the other corner |
+| `skipButtonArea`, `skipButtonPosition` | Default size, `TOP_RIGHT` | The button that skips a video to its end card |
+| `maxVideoDuration` | 3600 | Seconds; a longer VAST ad fails to load |
+| `isAutoCloseOnCompletionEnabled` | Unset | The end of a video without an end card: see below |
+| `isVideoProgressIndicatorVisible` | On for rewarded ads on iOS | A ring with the seconds left, bottom left |
+
+### The buttons
+
+The buttons are Prebid's own images, the same on both platforms:
+
+- **Close:** ✕ in a dark gray circle with a white ring, 40 dp or pt at the default size.
+- **Skip (⏭):** after the skip delay, on a video with an end card. It goes to the end card.
+- **Sound:** a white speaker, crossed out while the video is muted.
+
+During a video's skip delay no button shows.
+
+### End of the video
+
+At the end of an interstitial video without an end card, the close button shows on both platforms, as on Android.
+
+| | Default (both platforms) | `true` | `false` |
+| --- | --- | --- | --- |
+| End of the video | The close button shows | The ad closes | **Watch Again** in the middle, and the close button |
+
+The native iOS SDK closes the ad by default: set `isAutoCloseOnCompletionEnabled = true` to keep that behavior.
+
+Watch Again plays the video again from the start, with its `creativeView`, `start`, quartile and `complete` trackers. The impression isn't sent again, and the close button stays on screen. Rewarded ads never close themselves: they show the close button when their reward rules say so.
+
+`isVideoProgressIndicatorVisible` shows a ring with the seconds left. On an interstitial it counts down to the end of the video; on a rewarded ad, to the reward plus `postrewardtime`, capped at the video's length. It is on by default for rewarded ads on iOS, as in the native SDK, and off everywhere else. Both properties exist on `InterstitialRenderingAdUnit` and `MediationInterstitialAdUnit`; `RewardedAdUnit` and `MediationRewardedAdUnit` have `isVideoProgressIndicatorVisible`.
+
+### Settings sent by Prebid Server
+
+Prebid Server can override these settings for one ad with a `prebidmobilesdk` passthrough in the bid's or the response's `ext.prebid.passthrough`. The bid's values win over the response's, and the ad unit keeps its own for the next ad.
+
+```json
+{"type": "prebidmobilesdk",
+ "adconfiguration": {"ismuted": true, "skipdelay": 5, "maxvideoduration": 30,
+                     "closebuttonarea": 0.1, "closebuttonposition": "topleft",
+                     "skipbuttonarea": 0.1, "skipbuttonposition": "topright",
+                     "isautocloseoncompletionenabled": false, "isvideoprogressindicatorvisible": true},
+ "sdkconfiguration": {"cftbanner": 6000, "cftprerender": 30000}}
+```
+
+`cftbanner` and `cftprerender` replace `PrebidMobile.creativeFactoryTimeout` (banners, default 6000 ms) and `creativeFactoryTimeoutPreRenderContent` (full-screen and video, default 30000 ms) from then on: a creative that takes longer to fetch and prepare fails with `TIMEOUT`.
+
+## Rewarded
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.PrebidAdError
+import org.prebid.mobile.Reward
+import org.prebid.mobile.RewardedAdUnitListener
+import org.prebid.mobile.api.rendering.RewardedAdUnit
+
+val rewarded = RewardedAdUnit(context, "prebid-demo-video-rewarded-endcard-time-close-button")
+rewarded.listener = object : RewardedAdUnitListener {
+    override fun onUserEarnedReward(reward: Reward?) { /* reward?.type, reward?.count */ }
+    override fun onAdLoaded() {}
+    override fun onAdDisplayed() {}
+    override fun onAdFailed(error: PrebidAdError) {}
+    override fun onAdClicked() {}
+    override fun onAdClosed() {}
+}
+rewarded.loadAd()
+
+// Later:
+if (rewarded.isLoaded) rewarded.show()
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.PrebidAdError;
+import org.prebid.mobile.Reward;
+import org.prebid.mobile.RewardedAdUnitListener;
+import org.prebid.mobile.api.rendering.RewardedAdUnit;
+
+RewardedAdUnit rewarded = new RewardedAdUnit(context, "prebid-demo-video-rewarded-endcard-time-close-button");
+rewarded.setListener(new RewardedAdUnitListener() {
+    @Override public void onUserEarnedReward(Reward reward) { /* reward.getType(), reward.getCount() */ }
+    @Override public void onAdLoaded() {}
+    @Override public void onAdDisplayed() {}
+    @Override public void onAdFailed(PrebidAdError error) {}
+    @Override public void onAdClicked() {}
+    @Override public void onAdClosed() {}
+});
+rewarded.loadAd();
+
+// Later:
+if (rewarded.isLoaded()) rewarded.show();
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import UIKit
+import PrebidMobile
+
+final class ShopViewController: UIViewController, RewardedAdUnitDelegate {
+    private let rewarded = RewardedAdUnit(configID: "prebid-demo-video-rewarded-endcard-time-close-button")
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        rewarded.delegate = self
+        rewarded.loadAd()
+    }
+
+    func watchVideoTapped() {
+        if rewarded.isReady { rewarded.show(from: self) }
+    }
+
+    func rewardedAdUserDidEarnReward(_ rewardedAd: RewardedAdUnit, reward: PrebidReward) {
+        print("Earned \(reward.count) \(reward.type)")
+    }
+}
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import PrebidMobile;
+
+@interface ShopViewController : UIViewController <RewardedAdUnitDelegate>
+@property (nonatomic, strong) RewardedAdUnit *rewarded;
+@end
+
+@implementation ShopViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.rewarded = [[RewardedAdUnit alloc] initWithConfigID:@"prebid-demo-video-rewarded-endcard-time-close-button"];
+    self.rewarded.delegate = self;
+    [self.rewarded loadAd];
+}
+
+- (void)watchVideoTapped {
+    if (self.rewarded.isReady) [self.rewarded showFrom:self];
+}
+
+- (void)rewardedAdUserDidEarnReward:(RewardedAdUnit *)rewardedAd reward:(PrebidReward *)reward {
+    NSLog(@"Earned %d %@", reward.count, reward.type);
+}
+
+@end
+```
+
+</TabItem>
+</Tabs>
+
+When and how the ad rewards comes from the bid, as in the native SDKs
+(`ext.prebid.passthrough[type=prebidmobilesdk].rwdd`):
+
+- By default, the reward comes at the end of the video, or after 120 seconds of an HTML creative or an end card.
+- With an end card, the reward comes on the end card, not at the end of the video. As in the native SDKs, on
+  Android the user can skip the video after the skip delay and close the end card at any time, without the reward; on
+  iOS both stay until the reward.
+- The same field sets the delay before the close button and whether the ad closes itself after the reward.
+- Timers count only while the ad is on screen.
+
+## SKOverlay <Only platform="ios" />
+
+```swift
+let interstitial = InterstitialRenderingAdUnit(configID: "prebid-demo-display-interstitial-320-480")
+interstitial.supportSKOverlay = true // sends imp.ext.skadn.skoverlay = 1
+```
+
+With a bid that carries SKAdNetwork data, an SKOverlay for the advertised app appears after the bid's delay. See
+[Measurement](/docs/measurement).

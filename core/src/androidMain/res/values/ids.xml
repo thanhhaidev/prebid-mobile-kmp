@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ids the native SDK gives its views, so UI tests written against it find the same views. -->
+<resources>
+    <item name="web_view_banner" type="id" />
+    <item name="iv_close_interstitial" type="id" />
+    <item name="iv_skip" type="id" />
+    <!-- Of the native SDK's player (Media3's PlayerView). -->
+    <item name="exo_content_frame" type="id" />
+</resources>

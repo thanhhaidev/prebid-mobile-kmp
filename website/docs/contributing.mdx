@@ -1,0 +1,156 @@
+---
+title: Build & test
+sidebar_label: Build & test
+description: Build Prebid Mobile KMP, run the shared tests on Android and the iOS simulator, and check the Swift API.
+---
+
+# Build & test
+
+Requirements: JDK 17, the Android SDK (compileSdk 36), Xcode 16+. [Architecture](./architecture#repository-layout) has
+the repository layout, and [Demo apps](./demo-apps) the demo apps and the offline mock server.
+
+## Tests
+
+```bash
+./gradlew :prebid-mobile-kmp:testDebugUnitTest :prebid-mobile-kmp:iosSimulatorArm64Test
+```
+
+The tests in `commonTest` run twice: on the JVM for Android and on the iOS simulator. They use fake platform services, so they cover the shared logic (request building, consent, bid handling, MRAID, VAST, rewarded rules, exposure, GAM arbitration, the mediation bid store) without a device.
+
+The end-to-end tests in `RealTransportTest` use the real network stacks against a local mock Prebid Server and are skipped when it isn't running:
+
+```bash
+python3 scripts/mock_pbs.py 18765
+```
+
+The Compose module's UI tests (`PrebidComposeUiTest`) compose the banner, native and full-screen composables in a real composition, without the network: on the iOS simulator they run with its other tests, and on Android they need a device or an emulator.
+
+```bash
+./gradlew :prebid-mobile-kmp-compose:testDebugUnitTest :prebid-mobile-kmp-compose:iosSimulatorArm64Test
+./gradlew :prebid-mobile-kmp-compose:connectedDebugAndroidTest   # a device or an emulator must be running
+```
+
+The banner test runs on Android only: Compose's UI tests on iOS have no UIKit interop, so a `UIKitView` can't be composed there.
+
+## Documentation examples
+
+Every code example of the website and the README compiles:
+
+```bash
+python3 scripts/check_doc_snippets.py                    # all four languages
+python3 scripts/check_doc_snippets.py --lang kotlin,java # Android only
+```
+
+- Kotlin and Java compile in the `samples/doc-snippets` module, against the SDK, the adapters and Compose.
+- Swift and Objective-C are type-checked against the Swift package's Debug build (`build/spm-dd`), which the script
+  builds when it's missing.
+- An example can use `context`, `activity` and `container` (Android; in Kotlin also `adView` and `lifecycleScope`),
+  or `viewController` and `parent` (iOS), without declaring them. One that continues the example before it on the page says so with `continues` after its
+  language; one that can't compile, such as a planned API, with `nocheck`.
+
+## Checks against the native SDKs
+
+The golden tests compare KMP with what the native SDKs did, recorded from their demo apps
+([Benchmark](./benchmark#checked-against-the-native-sdks) has what they cover):
+
+- **`GoldenRequestTest`** builds the bid request of 13 scenarios and compares it, field by field, with the request
+  each native SDK sent: Android's on the JVM, iOS's on the iOS simulator. Where the native SDKs disagree, each
+  difference is listed in the test, scoped to its scenarios and with its reason.
+- **`GoldenResponseTest`** gives KMP 24 recorded Prebid Server responses and compares what it reports (`BidInfo`,
+  listener events) and every request it makes afterwards (win and impression events, `nurl`, `burl`, Prebid Cache,
+  click trackers, VAST tracking). For the recording, a local server answered the auction, stood in for Prebid Cache
+  over https with a throwaway certificate the apps trust, served the video, and recorded every request. On iOS the
+  app also recorded the calls to the Open Measurement SDK by wrapping its classes.
+- **`scripts/test_mraid_js.js`** runs the shared `mraid.js`: MRAID 3 events, `getLocation`, `unload`.
+
+For a new Prebid Mobile version, record the requests again with `scripts/update_golden_requests.sh` and
+`scripts/update_golden_requests_ios.sh`. The API coverage on [Benchmark](./benchmark#api-compatibility) comes from
+`scripts/api_coverage.py` and, for Objective-C, `scripts/objc_coverage.sh`.
+
+## Artifacts
+
+```bash
+./gradlew :prebid-mobile-kmp:assembleRelease                              # Android AAR
+./gradlew :prebid-mobile-kmp:assemblePrebidMobileKMPReleaseXCFramework    # iOS XCFramework
+./gradlew :prebid-mobile-kmp-gam-event-handlers:assembleRelease :prebid-mobile-kmp-next-gen-event-handlers:assembleRelease :prebid-mobile-kmp-admob-adapters:assembleRelease :prebid-mobile-kmp-max-adapters:assembleRelease
+./scripts/fetch_ios_sdks.sh                                         # Google Mobile Ads and AppLovin, for the iOS adapters
+./scripts/swift_typecheck.sh                                        # compiles samples/swift-typecheck against the XCFramework
+xcodebuild -scheme PrebidMobileKMP-Package -destination 'generic/platform=iOS Simulator' build   # Swift adapters
+```
+
+`swift_typecheck.sh` keeps the Swift API usable: a public API change that breaks Swift call sites fails it.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request:
+
+| Job | Runner | What it checks |
+| --- | --- | --- |
+| Android | Ubuntu | The shared tests on the JVM, the SDK and adapter AARs, the Android demo app, Prebid's PrebidDemoKotlin, PrebidNextGenDemo and PrebidInternalTestApp migrated to KMP |
+| Android UI tests | Ubuntu, an Android 14 emulator | The Compose module's tests, its UI tests included (`connectedDebugAndroidTest`) |
+| iOS | macOS | The shared tests and the Compose UI tests on an iPhone simulator, the XCFramework, `swift_typecheck.sh`, `test_swift_compat.sh`, the Swift package in Debug, the Objective-C selector check (`check_objc_collisions.py`), the iOS demo apps (which compile the Swift adapters), Prebid's PrebidDemoSwift, PrebidDemoObjectiveC and InternalTestApp (with its test targets) migrated to KMP |
+| Scripts, plugin and website | Ubuntu | The MRAID bridge (`test_mraid_js.js`), the native release checker, that the migration plugin's data matches the docs and the API, the plugin's scanner, the website build |
+
+The iOS job downloads Google Mobile Ads and AppLovin with `scripts/fetch_ios_sdks.sh`, which checks their SHA-256.
+
+Prebid's own demo apps, at the native release the SDK matches, are migrated by the patches in `tests/prebid-demos` and
+built by `scripts/prebid_demos.sh android`, `nextgen`, `internal`, `ios`, `objc` and `ios-internal`. They compile real app
+code written for the native SDKs, so a name with the wrong type or a missing overload fails the build. The internal test
+apps hold Prebid's own case lists (187 on Android, 218 on iOS) and UI tests, which run on an emulator or simulator. When a patch no longer applies, after a
+native release, `tests/prebid-demos/README.md` says how to redo it.
+
+## Releasing
+
+`.github/workflows/release.yml`, run by hand from the Actions tab, releases the `VERSION_NAME` of `gradle.properties`:
+it runs CI, publishes the SDK, the four Android adapters and the Compose module to Maven Central (signed), zips the XCFramework and the
+OM SDK, and tags the release on a commit whose `Package.swift` points at those zips by URL and checksum
+(`scripts/set_release_package.py`). `main` keeps the manifest that builds from the checkout. The GitHub release
+carries the zips and the version's section of `CHANGELOG.md`.
+
+Before a release: bump `VERSION_NAME`, add its `## <version>` section to `CHANGELOG.md`, merge to `main`.
+
+Without the Maven Central secrets below, the release still runs: it tags the version, attaches the zips to the GitHub
+release and makes the Swift package installable, skips Maven Central, and says so in the release notes. A version is
+tagged once, so Maven Central then comes with the next version.
+
+To publish to Maven Central too, once:
+
+1. On [central.sonatype.com](https://central.sonatype.com), verify the `io.github.thanhhaidev` namespace (it is checked
+   through the GitHub account) and generate a user token.
+2. Run `scripts/setup_release_secrets.sh` in a terminal, with `gh` signed in. It creates the `release` environment and
+   asks for each secret with the input hidden: `CENTRAL_USERNAME` and `CENTRAL_PASSWORD` (the user token), then
+   `SIGNING_KEY` and `SIGNING_PASSWORD`, from a new GPG key it makes or one already in your keyring. It also offers to
+   upload the public key to `keyserver.ubuntu.com` and `keys.openpgp.org`, where Maven Central checks the signatures.
+
+The same publications can be checked locally, without publishing: `./gradlew publishAllPublicationsToStagingRepository`
+writes them to `build/staging-deploy` (signed when `SIGNING_KEY` and `SIGNING_PASSWORD` are set), and
+`./gradlew publishToMavenLocal` puts them in the local Maven repository.
+
+## The website
+
+`.github/workflows/docs.yml` builds the website and publishes it to GitHub Pages, at
+[thanhhaidev.github.io/prebid-mobile-kmp](https://thanhhaidev.github.io/prebid-mobile-kmp/), when `website/` changes on
+`main`; it can also be run from the Actions tab. The repository's Pages source is GitHub Actions. To see a change
+before it is published: `npm run build && npm run serve` in `website/`.
+
+## Native releases
+
+`.github/workflows/native-releases.yml` runs daily and opens one issue (labels `native-release` and `android` or
+`ios`) per release of prebid-mobile-android or prebid-mobile-ios newer than `PREBID_MOBILE_VERSION`, with the release
+notes, the diff grouped by area and the checklist for aligning KMP. `python3 scripts/check_native_releases.py --dry-run`
+prints what it would open.
+
+## Checking a change in the apps
+
+The [demo apps](/docs/demo-apps) print their event log to logcat (`PrebidDemo`) and stdout (`[demo]`), and open any example from the command line, so a change can be checked on both platforms without tapping through the UI:
+
+```bash
+adb shell am start -n org.prebid.kmp.demo/.ExampleActivity --ei example 18
+xcrun simctl launch --console booted org.prebid.kmp.demo -example 16
+```
+
+## Where code goes
+
+- Behavior that doesn't need the platform: `commonMain`, with a test in `commonTest`.
+- Something only the platform can do: a member of `PlatformServices` (or `ViewInspector`), implemented in both `androidMain` and `iosMain`.
+- An ad SDK call: the adapter module for that SDK. Its decisions belong in the core.

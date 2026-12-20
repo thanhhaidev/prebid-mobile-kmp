@@ -1,0 +1,2004 @@
+{
+ "summary": {
+  "types": 87,
+  "types_covered": 44,
+  "types_percent": 50.6,
+  "members": 715,
+  "members_covered": 267,
+  "members_percent": 37.3
+ },
+ "excluded": {
+  "AdConfiguration": "left out of Prebid's API reference (.jazzy.yaml)",
+  "AdUnitConfig": "left out of Prebid's API reference (.jazzy.yaml)",
+  "AdViewManagerDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "AdViewUtils": "left out of Prebid's API reference (.jazzy.yaml)",
+  "BannerEventInteractionDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "BannerEventLoadingDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "Bid": "left out of Prebid's API reference (.jazzy.yaml)",
+  "BidResponse": "left out of Prebid's API reference (.jazzy.yaml)",
+  "CacheManager": "left out of Prebid's API reference (.jazzy.yaml)",
+  "CustomModelObjects": "left out of Prebid's API reference (.jazzy.yaml)",
+  "DisplayView": "left out of Prebid's API reference (.jazzy.yaml)",
+  "DisplayViewInteractionDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "DisplayViewLoadingDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "EventManager": "left out of Prebid's API reference (.jazzy.yaml)",
+  "EventTrackerProtocol": "left out of Prebid's API reference (.jazzy.yaml)",
+  "IMAAdSlotSize": "left out of Prebid's API reference (.jazzy.yaml)",
+  "IMAUtils": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ImageHelper": "left out of Prebid's API reference (.jazzy.yaml)",
+  "InterstitialControllerInteractionDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "InterstitialControllerLoadingDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "InterstitialDisplayProperties": "left out of Prebid's API reference (.jazzy.yaml)",
+  "InterstitialEventHandlerProtocol": "left out of Prebid's API reference (.jazzy.yaml)",
+  "InterstitialEventInteractionDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "InterstitialEventLoadingDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "InterstitialLayout": "left out of Prebid's API reference (.jazzy.yaml)",
+  "Log": "left out of Prebid's API reference (.jazzy.yaml)",
+  "LogLevel": "left out of Prebid's API reference (.jazzy.yaml)",
+  "MediationNativeUtils": "left out of Prebid's API reference (.jazzy.yaml)",
+  "MediationUtils": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ModalManagerDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ModalViewController": "left out of Prebid's API reference (.jazzy.yaml)",
+  "OMSession": "left out of Prebid's API reference (.jazzy.yaml)",
+  "OMSessionWrapper": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBAdConfiguration": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBBidExtSkadn": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBBidExtSkadnSKOverlay": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBBidResponseExt": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBBidResponseExtPrebid": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBExtPrebidEvents": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBExtPrebidPassthrough": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBRewardedClose": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBRewardedCompletion": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBRewardedCompletionBanner": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBRewardedCompletionVideo": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBRewardedCompletionVideoEndcard": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBRewardedConfiguration": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBRewardedReward": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBSDKConfiguration": "left out of Prebid's API reference (.jazzy.yaml)",
+  "ORTBSkadnFidelity": "left out of Prebid's API reference (.jazzy.yaml)",
+  "OpenMeasurementFriendlyObstructionPurpose": "left out of Prebid's API reference (.jazzy.yaml)",
+  "PrebidLogger": "left out of Prebid's API reference (.jazzy.yaml)",
+  "PrebidMobileDisplayViewProtocol": "left out of Prebid's API reference (.jazzy.yaml)",
+  "PrebidMobileInterstitialControllerProtocol": "left out of Prebid's API reference (.jazzy.yaml)",
+  "PrebidServerConnection": "left out of Prebid's API reference (.jazzy.yaml)",
+  "PrebidServerConnectionProtocol": "left out of Prebid's API reference (.jazzy.yaml)",
+  "PrebidServerResponse": "left out of Prebid's API reference (.jazzy.yaml)",
+  "RewardedEventInteractionDelegate": "left out of Prebid's API reference (.jazzy.yaml)",
+  "SkadnEventTracker": "left out of Prebid's API reference (.jazzy.yaml)",
+  "UserAgentService": "left out of Prebid's API reference (.jazzy.yaml)",
+  "Utils": "left out of Prebid's API reference (.jazzy.yaml)",
+  "VastTrackingEvents": "left out of Prebid's API reference (.jazzy.yaml)"
+ },
+ "types": [
+  {
+   "type": "AdFormat",
+   "kmp": null,
+   "members": 7,
+   "covered": 0,
+   "missing": [
+    "allCases",
+    "banner",
+    "isEqual",
+    "native",
+    "rawValue",
+    "stringEquivalent",
+    "video"
+   ]
+  },
+  {
+   "type": "AdPosition",
+   "kmp": "AdPosition",
+   "members": 9,
+   "covered": 8,
+   "missing": [
+    "rawValue"
+   ]
+  },
+  {
+   "type": "AdUnit",
+   "kmp": "AdUnit",
+   "members": 10,
+   "covered": 9,
+   "missing": [
+    "setAutoRefreshMillis"
+   ]
+  },
+  {
+   "type": "Api",
+   "kmp": null,
+   "members": 7,
+   "covered": 0,
+   "missing": [
+    "MRAID_1",
+    "MRAID_2",
+    "MRAID_3",
+    "OMID_1",
+    "ORMMA",
+    "VPAID_1",
+    "VPAID_2"
+   ]
+  },
+  {
+   "type": "BannerAdUnit",
+   "kmp": "BannerAdUnit",
+   "members": 6,
+   "covered": 5,
+   "missing": [
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "BannerEventHandler",
+   "kmp": "BannerEventHandler",
+   "members": 4,
+   "covered": 2,
+   "missing": [
+    "interactionDelegate",
+    "loadingDelegate"
+   ]
+  },
+  {
+   "type": "BannerParameters",
+   "kmp": "BannerParameters",
+   "members": 5,
+   "covered": 1,
+   "missing": [
+    "adSizes",
+    "interstitialMinHeightPerc",
+    "interstitialMinWidthPerc",
+    "rawAPI"
+   ]
+  },
+  {
+   "type": "BannerView",
+   "kmp": "BannerView",
+   "members": 29,
+   "covered": 10,
+   "missing": [
+    "adFormat",
+    "adFormats",
+    "adUnitConfig",
+    "configID",
+    "delegate",
+    "didDismissModal",
+    "didDisplayAd",
+    "didLeaveApp",
+    "eventHandler",
+    "lastBidResponse",
+    "refreshInterval",
+    "setPluginEventDelegate",
+    "setStoredAuctionResponse",
+    "trackImpression",
+    "videoPlaybackDelegate",
+    "viewControllerForModalPresentation",
+    "viewControllerForPresentingModal",
+    "willLeaveApp",
+    "willPresentModal"
+   ]
+  },
+  {
+   "type": "BannerViewDelegate",
+   "kmp": null,
+   "members": 7,
+   "covered": 0,
+   "missing": [
+    "bannerView",
+    "bannerViewDidDismissModal",
+    "bannerViewDidDisplay",
+    "bannerViewDidExpire",
+    "bannerViewPresentationController",
+    "bannerViewWillLeaveApplication",
+    "bannerViewWillPresentModal"
+   ]
+  },
+  {
+   "type": "BannerViewVideoPlaybackDelegate",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "videoPlaybackDidComplete",
+    "videoPlaybackDidPause",
+    "videoPlaybackDidResume",
+    "videoPlaybackWasMuted",
+    "videoPlaybackWasUnmuted"
+   ]
+  },
+  {
+   "type": "BidInfo",
+   "kmp": "BidInfo",
+   "members": 13,
+   "covered": 10,
+   "missing": [
+    "EVENT_IMP",
+    "EVENT_WIN",
+    "nativeAdCacheId"
+   ]
+  },
+  {
+   "type": "ContextSubType",
+   "kmp": null,
+   "members": 13,
+   "covered": 0,
+   "missing": [
+    "AppStore",
+    "Article",
+    "Audio",
+    "Custom",
+    "General",
+    "Image",
+    "ReviewSite",
+    "SellingProduct",
+    "Social",
+    "UserGenerated",
+    "Video",
+    "chatIM",
+    "email"
+   ]
+  },
+  {
+   "type": "ContextType",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "Content",
+    "Custom",
+    "Product",
+    "Social"
+   ]
+  },
+  {
+   "type": "CreativeAttribute",
+   "kmp": null,
+   "members": 23,
+   "covered": 0,
+   "missing": [
+    "AdobeFlash",
+    "AlertStyle",
+    "AudioAd_Autoplay",
+    "AudioAd_UserInitiated",
+    "AudioButton",
+    "Expandable_Automatic",
+    "Expandable_Click",
+    "Expandable_Rollover",
+    "ExtremeAnimation",
+    "Flashing",
+    "Flickering",
+    "InBanner_Autoplay",
+    "InBanner_UserInitiated",
+    "Pop",
+    "Provocative",
+    "Shaky",
+    "SkipButton",
+    "Smileys",
+    "SuggestiveImagery",
+    "Surveys",
+    "TextOnly",
+    "UserInteractive",
+    "WindowsDialog"
+   ]
+  },
+  {
+   "type": "DataAsset",
+   "kmp": null,
+   "members": 14,
+   "covered": 0,
+   "missing": [
+    "Custom",
+    "address",
+    "ctatext",
+    "description2",
+    "displayurl",
+    "downloads",
+    "exchangeID",
+    "likes",
+    "phone",
+    "price",
+    "rating",
+    "rawValue",
+    "saleprice",
+    "sponsored"
+   ]
+  },
+  {
+   "type": "EidsPlacement",
+   "kmp": "EidsPlacement",
+   "members": 4,
+   "covered": 3,
+   "missing": [
+    "rawValue"
+   ]
+  },
+  {
+   "type": "EventTracking",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "Custom",
+    "Image",
+    "js"
+   ]
+  },
+  {
+   "type": "EventType",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "Custom",
+    "Impression",
+    "ViewableImpression100",
+    "ViewableImpression50",
+    "ViewableVideoImpression50"
+   ]
+  },
+  {
+   "type": "ExtendedId",
+   "kmp": "ExtendedId",
+   "members": 2,
+   "covered": 2,
+   "missing": []
+  },
+  {
+   "type": "ExtendedIdProvider",
+   "kmp": "ExtendedIdProvider",
+   "members": 4,
+   "covered": 2,
+   "missing": [
+    "onRegister",
+    "onUnregister"
+   ]
+  },
+  {
+   "type": "ExtendedIdProviderInfo",
+   "kmp": "ExtendedIdProviderInfo",
+   "members": 2,
+   "covered": 2,
+   "missing": []
+  },
+  {
+   "type": "ExternalUserId",
+   "kmp": "ExternalUserId",
+   "members": 7,
+   "covered": 5,
+   "missing": [
+    "toJSONDictionary",
+    "uids"
+   ]
+  },
+  {
+   "type": "Host",
+   "kmp": "Host",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "ImageAsset",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "Custom",
+    "Icon",
+    "Main"
+   ]
+  },
+  {
+   "type": "InstreamVideoAdUnit",
+   "kmp": "InStreamVideoAdUnit",
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "InterstitialAd",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "isReady",
+    "show",
+    "trackImpression"
+   ]
+  },
+  {
+   "type": "InterstitialAdUnit",
+   "kmp": "InterstitialAdUnit",
+   "members": 8,
+   "covered": 7,
+   "missing": [
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "InterstitialAdUnitDelegate",
+   "kmp": null,
+   "members": 8,
+   "covered": 0,
+   "missing": [
+    "interstitial",
+    "interstitialDidClickAd",
+    "interstitialDidDismissAd",
+    "interstitialDidDisplayAd",
+    "interstitialDidExpireAd",
+    "interstitialDidReceiveAd",
+    "interstitialWillLeaveApplication",
+    "interstitialWillPresentAd"
+   ]
+  },
+  {
+   "type": "InterstitialRenderingAdUnit",
+   "kmp": "InterstitialRenderingAdUnit",
+   "members": 20,
+   "covered": 15,
+   "missing": [
+    "adFormats",
+    "delegate",
+    "isReady",
+    "skipDelay",
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "MediationBannerAdUnit",
+   "kmp": "MediationBannerAdUnit",
+   "members": 18,
+   "covered": 12,
+   "missing": [
+    "adFormat",
+    "adFormats",
+    "adObjectDidFailToLoadAd",
+    "additionalSizes",
+    "refreshInterval",
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "MediationBaseInterstitialAdUnit",
+   "kmp": null,
+   "members": 13,
+   "covered": 0,
+   "missing": [
+    "adPosition",
+    "bannerParameters",
+    "closeButtonArea",
+    "closeButtonPosition",
+    "configId",
+    "fetchDemand",
+    "fetchDemandBidInfo",
+    "isMuted",
+    "isSoundButtonVisible",
+    "isVideoProgressIndicatorVisible",
+    "setGlobalORTBConfig",
+    "setImpORTBConfig",
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "MediationInterstitialAdUnit",
+   "kmp": "MediationInterstitialAdUnit",
+   "members": 7,
+   "covered": 4,
+   "missing": [
+    "adFormats",
+    "additionalSizes",
+    "skipDelay"
+   ]
+  },
+  {
+   "type": "MediationNativeAdUnit",
+   "kmp": "MediationNativeAdUnit",
+   "members": 16,
+   "covered": 6,
+   "missing": [
+    "addNativeAssets",
+    "setAssetURLSupport",
+    "setContextSubType",
+    "setContextType",
+    "setDURLSupport",
+    "setExt",
+    "setPlacementCount",
+    "setPlacementType",
+    "setPrivacy",
+    "setSequence"
+   ]
+  },
+  {
+   "type": "NativeAd",
+   "kmp": "PrebidNativeAd",
+   "members": 16,
+   "covered": 12,
+   "missing": [
+    "create",
+    "dataObjects",
+    "delegate",
+    "text"
+   ]
+  },
+  {
+   "type": "NativeAdConfiguration",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "version"
+   ]
+  },
+  {
+   "type": "NativeAdDelegate",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "nativeAdLoaded",
+    "nativeAdNotFound",
+    "nativeAdNotValid"
+   ]
+  },
+  {
+   "type": "NativeAdEventDelegate",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "adDidExpire",
+    "adDidLogImpression",
+    "adWasClicked"
+   ]
+  },
+  {
+   "type": "NativeAdMarkup",
+   "kmp": "NativeAdMarkup",
+   "members": 10,
+   "covered": 10,
+   "missing": []
+  },
+  {
+   "type": "NativeAdMarkupAsset",
+   "kmp": "NativeAdMarkupAsset",
+   "members": 7,
+   "covered": 5,
+   "missing": [
+    "id",
+    "required"
+   ]
+  },
+  {
+   "type": "NativeAsset",
+   "kmp": "NativeAsset",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "NativeAssetData",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "ext",
+    "length"
+   ]
+  },
+  {
+   "type": "NativeAssetImage",
+   "kmp": null,
+   "members": 7,
+   "covered": 0,
+   "missing": [
+    "ext",
+    "height",
+    "heightMin",
+    "mimes",
+    "type",
+    "width",
+    "widthMin"
+   ]
+  },
+  {
+   "type": "NativeAssetTitle",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "ext"
+   ]
+  },
+  {
+   "type": "NativeData",
+   "kmp": "NativeData",
+   "members": 4,
+   "covered": 3,
+   "missing": [
+    "length"
+   ]
+  },
+  {
+   "type": "NativeDataAssetType",
+   "kmp": null,
+   "members": 15,
+   "covered": 0,
+   "missing": [
+    "address",
+    "ctaText",
+    "custom",
+    "desc",
+    "desc2",
+    "displayURL",
+    "downloads",
+    "likes",
+    "phone",
+    "price",
+    "rating",
+    "rawValue",
+    "salePrice",
+    "sponsored",
+    "undefined"
+   ]
+  },
+  {
+   "type": "NativeEventTrackerResponse",
+   "kmp": "NativeEventTrackerResponse",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "NativeImage",
+   "kmp": "NativeImage",
+   "members": 5,
+   "covered": 3,
+   "missing": [
+    "height",
+    "width"
+   ]
+  },
+  {
+   "type": "NativeImageAssetType",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "custom",
+    "icon",
+    "main",
+    "rawValue"
+   ]
+  },
+  {
+   "type": "NativeLink",
+   "kmp": "NativeLink",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "NativeMarkupRequestObject",
+   "kmp": null,
+   "members": 6,
+   "covered": 0,
+   "missing": [
+    "assets",
+    "context",
+    "eventtrackers",
+    "ext",
+    "jsonDictionary",
+    "privacy"
+   ]
+  },
+  {
+   "type": "NativeParameters",
+   "kmp": "NativeParameters",
+   "members": 12,
+   "covered": 8,
+   "missing": [
+    "asseturlsupport",
+    "context",
+    "sequence",
+    "version"
+   ]
+  },
+  {
+   "type": "NativeRequest",
+   "kmp": "NativeAdUnit",
+   "members": 16,
+   "covered": 2,
+   "missing": [
+    "addNativeAssets",
+    "addNativeEventTracker",
+    "assets",
+    "asseturlsupport",
+    "context",
+    "contextSubType",
+    "durlsupport",
+    "eventtrackers",
+    "ext",
+    "placementCount",
+    "placementType",
+    "privacy",
+    "sequence",
+    "version"
+   ]
+  },
+  {
+   "type": "NativeTitle",
+   "kmp": "NativeTitle",
+   "members": 3,
+   "covered": 2,
+   "missing": [
+    "length"
+   ]
+  },
+  {
+   "type": "Placement",
+   "kmp": null,
+   "members": 8,
+   "covered": 0,
+   "missing": [
+    "Floating",
+    "InArticle",
+    "InBanner",
+    "InFeed",
+    "InStream",
+    "Interstitial",
+    "Slider",
+    "getPlacementByRawValue"
+   ]
+  },
+  {
+   "type": "PlacementType",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "AtomicContent",
+    "Custom",
+    "FeedContent",
+    "OutsideContent",
+    "RecommendationWidget"
+   ]
+  },
+  {
+   "type": "PlaybackMethod",
+   "kmp": null,
+   "members": 6,
+   "covered": 0,
+   "missing": [
+    "AutoPlaySoundOff",
+    "AutoPlaySoundOn",
+    "ClickToPlay",
+    "EnterSoundOff",
+    "EnterSoundOn",
+    "MouseOver"
+   ]
+  },
+  {
+   "type": "Plcmnt",
+   "kmp": null,
+   "members": 6,
+   "covered": 0,
+   "missing": [
+    "AccompanyingContent",
+    "Instream",
+    "Interstitial",
+    "NoContent",
+    "Standalone",
+    "getPlacementByRawValue"
+   ]
+  },
+  {
+   "type": "PluginCapability",
+   "kmp": "PluginCapability",
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "extendedIds",
+    "renderer"
+   ]
+  },
+  {
+   "type": "PluginEventDelegate",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "getPluginName"
+   ]
+  },
+  {
+   "type": "PluginRendererFactory",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "createBannerView",
+    "createInterstitialController"
+   ]
+  },
+  {
+   "type": "Position",
+   "kmp": "Position",
+   "members": 11,
+   "covered": 4,
+   "missing": [
+    "bottomCenter",
+    "center",
+    "custom",
+    "getPositionByStringLiteral",
+    "rawValue",
+    "topCenter",
+    "undefined"
+   ]
+  },
+  {
+   "type": "Prebid",
+   "kmp": "PrebidMobile",
+   "members": 39,
+   "covered": 23,
+   "missing": [
+    "callEventDelegateAsync_prebidBidRequestDidFinishWith",
+    "contains",
+    "containsPluginRenderer",
+    "creativeFactoryTimeout",
+    "creativeFactoryTimeoutPreRenderContent",
+    "debugLogFileEnabled",
+    "eventDelegate",
+    "locationUpdatesEnabled",
+    "omsdkVersion",
+    "readsCachedLocationOnStart",
+    "register",
+    "registerPluginRenderer",
+    "timeoutMillisDynamic",
+    "unregister",
+    "unregisterPluginRenderer",
+    "version"
+   ]
+  },
+  {
+   "type": "PrebidAdUnit",
+   "kmp": "PrebidAdUnit",
+   "members": 11,
+   "covered": 8,
+   "missing": [
+    "activatePrebidAdViewImpressionTracker",
+    "activatePrebidInterstitialImpressionTracker",
+    "setAutoRefreshMillis"
+   ]
+  },
+  {
+   "type": "PrebidEventDelegate",
+   "kmp": "PrebidEventDelegate",
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "prebidBidRequestDidFinish"
+   ]
+  },
+  {
+   "type": "PrebidInitializationStatus",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "failed",
+    "rawValue",
+    "serverStatusSkipped",
+    "serverStatusWarning",
+    "succeeded"
+   ]
+  },
+  {
+   "type": "PrebidMediationDelegate",
+   "kmp": "PrebidMediationDelegate",
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "cleanUpAdObject",
+    "getAdView",
+    "setUpAdObject"
+   ]
+  },
+  {
+   "type": "PrebidMobilePluginRenderer",
+   "kmp": "PrebidMobilePluginRenderer",
+   "members": 9,
+   "covered": 4,
+   "missing": [
+    "data",
+    "didInjectView",
+    "jsonDictionary",
+    "registerEventDelegate",
+    "unregisterEventDelegate"
+   ]
+  },
+  {
+   "type": "PrebidPluginInfo",
+   "kmp": "PrebidPluginInfo",
+   "members": 2,
+   "covered": 2,
+   "missing": []
+  },
+  {
+   "type": "PrebidRequest",
+   "kmp": "PrebidRequest",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "PrebidReward",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "count",
+    "ext",
+    "type"
+   ]
+  },
+  {
+   "type": "PrimaryAdRequesterProtocol",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "requestAd"
+   ]
+  },
+  {
+   "type": "Protocols",
+   "kmp": null,
+   "members": 10,
+   "covered": 0,
+   "missing": [
+    "DAAST_1_0",
+    "DAAST_1_0_WRAPPER",
+    "VAST_1_0",
+    "VAST_1_0_Wrapper",
+    "VAST_2_0",
+    "VAST_2_0_Wrapper",
+    "VAST_3_0",
+    "VAST_3_0_Wrapper",
+    "VAST_4_0",
+    "VAST_4_0_Wrapper"
+   ]
+  },
+  {
+   "type": "RawExtendedId",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "source",
+    "toJSONDictionary"
+   ]
+  },
+  {
+   "type": "ResultCode",
+   "kmp": "ResultCode",
+   "members": 20,
+   "covered": 1,
+   "missing": [
+    "prebidDemandFetchSuccess",
+    "prebidDemandNoBids",
+    "prebidDemandNoCachedBids",
+    "prebidDemandTimedOut",
+    "prebidInternalSDKError",
+    "prebidInvalidAccountId",
+    "prebidInvalidConfigId",
+    "prebidInvalidRequest",
+    "prebidInvalidResponseStructure",
+    "prebidInvalidSize",
+    "prebidNetworkError",
+    "prebidNoVastTagInMediaData",
+    "prebidSDKMisuse",
+    "prebidSDKMisusePreviousFetchNotCompletedYet",
+    "prebidServerNotSpecified",
+    "prebidServerURLInvalid",
+    "prebidUnknownError",
+    "prebidWrongArguments",
+    "rawValue"
+   ]
+  },
+  {
+   "type": "RewardedAdUnit",
+   "kmp": "RewardedAdUnit",
+   "members": 16,
+   "covered": 12,
+   "missing": [
+    "adFormats",
+    "delegate",
+    "isReady",
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "RewardedAdUnitDelegate",
+   "kmp": null,
+   "members": 9,
+   "covered": 0,
+   "missing": [
+    "rewardedAd",
+    "rewardedAdDidClickAd",
+    "rewardedAdDidDismissAd",
+    "rewardedAdDidDisplayAd",
+    "rewardedAdDidExpire",
+    "rewardedAdDidReceiveAd",
+    "rewardedAdUserDidEarnReward",
+    "rewardedAdWillLeaveApplication",
+    "rewardedAdWillPresentAd"
+   ]
+  },
+  {
+   "type": "RewardedConfig",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "reward"
+   ]
+  },
+  {
+   "type": "RewardedEventHandlerProtocol",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "interactionDelegate",
+    "loadingDelegate"
+   ]
+  },
+  {
+   "type": "RewardedVideoAdUnit",
+   "kmp": "RewardedVideoAdUnit",
+   "members": 4,
+   "covered": 3,
+   "missing": [
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "SingleContainerInt",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "isEqual",
+    "value"
+   ]
+  },
+  {
+   "type": "StartDelay",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "GenericMidRoll",
+    "GenericPostRoll",
+    "PreRoll"
+   ]
+  },
+  {
+   "type": "Targeting",
+   "kmp": "TargetingParams",
+   "members": 54,
+   "covered": 37,
+   "missing": [
+    "addAppExtData",
+    "addParam",
+    "clearAppExtData",
+    "contentUrl",
+    "coordinate",
+    "coppa",
+    "getAppExtData",
+    "getDeviceAccessConsent",
+    "getDeviceAccessConsentObjc",
+    "getPurposeConsent",
+    "itunesID",
+    "location",
+    "locationPrecision",
+    "parameterDictionary",
+    "removeAppExtData",
+    "setLatitude",
+    "updateAppExtData"
+   ]
+  },
+  {
+   "type": "TimerInterface",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "invalidate"
+   ]
+  },
+  {
+   "type": "TrackingEvent",
+   "kmp": null,
+   "members": 31,
+   "covered": 0,
+   "missing": [
+    "acceptInvitation",
+    "click",
+    "closeLinear",
+    "closeOverlay",
+    "collapse",
+    "companionClick",
+    "complete",
+    "creativeView",
+    "error",
+    "exitFullscreen",
+    "expand",
+    "firstQuartile",
+    "fullscreen",
+    "impression",
+    "loaded",
+    "midpoint",
+    "mute",
+    "normal",
+    "overlayClick",
+    "pause",
+    "play",
+    "prebidWin",
+    "rawValue",
+    "request",
+    "resume",
+    "rewind",
+    "skip",
+    "start",
+    "thirdQuartile",
+    "unknown",
+    "unmute"
+   ]
+  },
+  {
+   "type": "UserUniqueID",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "aType",
+    "ext",
+    "uniqueId"
+   ]
+  },
+  {
+   "type": "VideoControlsConfiguration",
+   "kmp": null,
+   "members": 10,
+   "covered": 0,
+   "missing": [
+    "closeButtonArea",
+    "closeButtonPosition",
+    "initialize",
+    "isAutoCloseOnCompletionEnabled",
+    "isMuted",
+    "isSoundButtonVisible",
+    "maxVideoDuration",
+    "skipButtonArea",
+    "skipButtonPosition",
+    "skipDelay"
+   ]
+  },
+  {
+   "type": "VideoParameters",
+   "kmp": "VideoParameters",
+   "members": 21,
+   "covered": 9,
+   "missing": [
+    "linearity",
+    "maxBitrate",
+    "maxDuration",
+    "minBitrate",
+    "minDuration",
+    "plcmnt",
+    "rawAPI",
+    "rawBattrs",
+    "rawPlaybackMethod",
+    "rawProtocols",
+    "rawSkippable",
+    "setSize"
+   ]
+  }
+ ],
+ "excluded_types": [
+  {
+   "type": "AdConfiguration",
+   "kmp": null,
+   "members": 8,
+   "covered": 0,
+   "missing": [
+    "adFormats",
+    "bannerParameters",
+    "isInterstitialAd",
+    "isRewarded",
+    "size",
+    "supportSKOverlay",
+    "videoControlsConfig",
+    "videoParameters"
+   ]
+  },
+  {
+   "type": "AdUnitConfig",
+   "kmp": null,
+   "members": 13,
+   "covered": 0,
+   "missing": [
+    "adConfiguration",
+    "adFormats",
+    "adPosition",
+    "adSize",
+    "additionalSizes",
+    "configId",
+    "globalORTBConfig",
+    "gpid",
+    "impORTBConfig",
+    "minSizePerc",
+    "nativeAdConfiguration",
+    "refreshInterval",
+    "setPbAdSlot"
+   ]
+  },
+  {
+   "type": "AdViewManagerDelegate",
+   "kmp": null,
+   "members": 21,
+   "covered": 0,
+   "missing": [
+    "adClickthroughDidClose",
+    "adDidClose",
+    "adDidCollapse",
+    "adDidComplete",
+    "adDidDisplay",
+    "adDidExpand",
+    "adDidLeaveApp",
+    "adDidSendRewardedEvent",
+    "adLoaded",
+    "adViewWasClicked",
+    "adWasClicked",
+    "displayView",
+    "failedToLoad",
+    "interstitialDisplayProperties",
+    "videoAdDidFinish",
+    "videoAdDidPause",
+    "videoAdDidResume",
+    "videoAdDidStart",
+    "videoAdWasMuted",
+    "videoAdWasUnmuted",
+    "viewControllerForModalPresentation"
+   ]
+  },
+  {
+   "type": "AdViewUtils",
+   "kmp": "AdViewUtils",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "BannerEventInteractionDelegate",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "didDismissModal",
+    "didDisplayAd",
+    "viewControllerForPresentingModal",
+    "willLeaveApp",
+    "willPresentModal"
+   ]
+  },
+  {
+   "type": "BannerEventLoadingDelegate",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "adServerDidWin",
+    "failedWithError",
+    "prebidDidWin"
+   ]
+  },
+  {
+   "type": "Bid",
+   "kmp": null,
+   "members": 20,
+   "covered": 0,
+   "missing": [
+    "KEY_RENDERER_NAME",
+    "KEY_RENDERER_VERSION",
+    "adFormat",
+    "adm",
+    "burl",
+    "events",
+    "exp",
+    "hasSuccessfulServerCache",
+    "impressionTrackingURLs",
+    "isWinning",
+    "meta",
+    "nurl",
+    "pluginRendererName",
+    "pluginRendererVersion",
+    "price",
+    "rewardedConfig",
+    "size",
+    "skadn",
+    "targetingInfo",
+    "videoAdConfiguration"
+   ]
+  },
+  {
+   "type": "BidResponse",
+   "kmp": "BidResponse",
+   "members": 9,
+   "covered": 0,
+   "missing": [
+    "adUnitId",
+    "addTargetingInfoValue",
+    "allBids",
+    "ext",
+    "removeBidsWithoutSuccessfulCache",
+    "targetingInfo",
+    "tmaxrequest",
+    "topBidWasFiltered",
+    "winningBid"
+   ]
+  },
+  {
+   "type": "CacheManager",
+   "kmp": "CacheManager",
+   "members": 4,
+   "covered": 3,
+   "missing": [
+    "cacheManagerExpireInterval"
+   ]
+  },
+  {
+   "type": "CustomModelObjects",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "registerCustomType",
+    "unregisterCustomType"
+   ]
+  },
+  {
+   "type": "DisplayView",
+   "kmp": null,
+   "members": 27,
+   "covered": 0,
+   "missing": [
+    "adClickthroughDidClose",
+    "adDidClose",
+    "adDidCollapse",
+    "adDidComplete",
+    "adDidDisplay",
+    "adDidExpand",
+    "adDidLeaveApp",
+    "adLoaded",
+    "adViewWasClicked",
+    "adWasClicked",
+    "displayView",
+    "failedToLoad",
+    "interactionDelegate",
+    "interstitialDisplayProperties",
+    "isCreativeOpened",
+    "isVideoPlaying",
+    "loadAd",
+    "loadingDelegate",
+    "modalManagerDidDismissModal",
+    "modalManagerWillPresentModal",
+    "videoAdDidFinish",
+    "videoAdDidPause",
+    "videoAdDidResume",
+    "videoAdDidStart",
+    "videoAdWasMuted",
+    "videoAdWasUnmuted",
+    "viewControllerForModalPresentation"
+   ]
+  },
+  {
+   "type": "DisplayViewInteractionDelegate",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "didDismissModal",
+    "didLeaveApp",
+    "trackImpression",
+    "viewControllerForModalPresentation",
+    "willPresentModal"
+   ]
+  },
+  {
+   "type": "DisplayViewLoadingDelegate",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "displayView",
+    "displayViewDidExpire",
+    "displayViewDidLoadAd"
+   ]
+  },
+  {
+   "type": "EventManager",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "trackEvent",
+    "trackStartVideo",
+    "trackVideoAdLoaded",
+    "trackVolumeChanged"
+   ]
+  },
+  {
+   "type": "EventTrackerProtocol",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "trackEvent",
+    "trackStartVideo",
+    "trackVideoAdLoaded",
+    "trackVolumeChanged"
+   ]
+  },
+  {
+   "type": "IMAAdSlotSize",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "Size320x480",
+    "Size400x300",
+    "Size640x480"
+   ]
+  },
+  {
+   "type": "IMAUtils",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "generateInstreamUriForGAM"
+   ]
+  },
+  {
+   "type": "ImageHelper",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "downloadImageAsync",
+    "downloadImageSync"
+   ]
+  },
+  {
+   "type": "InterstitialControllerInteractionDelegate",
+   "kmp": null,
+   "members": 8,
+   "covered": 0,
+   "missing": [
+    "interstitialControllerDidClickAd",
+    "interstitialControllerDidCloseAd",
+    "interstitialControllerDidComplete",
+    "interstitialControllerDidDisplay",
+    "interstitialControllerDidLeaveApp",
+    "trackImpression",
+    "trackUserReward",
+    "viewControllerForModalPresentation"
+   ]
+  },
+  {
+   "type": "InterstitialControllerLoadingDelegate",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "interstitialController",
+    "interstitialControllerDidExpire",
+    "interstitialControllerDidLoadAd"
+   ]
+  },
+  {
+   "type": "InterstitialDisplayProperties",
+   "kmp": null,
+   "members": 0,
+   "covered": 0,
+   "missing": []
+  },
+  {
+   "type": "InterstitialEventHandlerProtocol",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "interactionDelegate",
+    "loadingDelegate"
+   ]
+  },
+  {
+   "type": "InterstitialEventInteractionDelegate",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "didClickAd",
+    "didDismissAd",
+    "willLeaveApp",
+    "willPresentAd"
+   ]
+  },
+  {
+   "type": "InterstitialEventLoadingDelegate",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "adServerDidWin",
+    "failed",
+    "prebidDidWin"
+   ]
+  },
+  {
+   "type": "InterstitialLayout",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "aspectRatio",
+    "landscape",
+    "portrait",
+    "rawValue",
+    "undefined"
+   ]
+  },
+  {
+   "type": "Log",
+   "kmp": null,
+   "members": 13,
+   "covered": 0,
+   "missing": [
+    "clearLogFile",
+    "debug",
+    "error",
+    "getLogFileAsString",
+    "info",
+    "logLevel",
+    "logToFile",
+    "serialWriteToLog",
+    "setCustomLogger",
+    "severe",
+    "verbose",
+    "warn",
+    "whereAmI"
+   ]
+  },
+  {
+   "type": "LogLevel",
+   "kmp": "LogLevel",
+   "members": 8,
+   "covered": 5,
+   "missing": [
+    "rawValue",
+    "severe",
+    "stringValue"
+   ]
+  },
+  {
+   "type": "MediationNativeUtils",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "findNative"
+   ]
+  },
+  {
+   "type": "MediationUtils",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "isServerParameterDictInTargetingInfoDict",
+    "isServerParameterInTargetingInfo",
+    "isServerParameterInTargetingInfoDict"
+   ]
+  },
+  {
+   "type": "ModalManagerDelegate",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "modalManagerDidDismissModal",
+    "modalManagerWillPresentModal"
+   ]
+  },
+  {
+   "type": "ModalViewController",
+   "kmp": null,
+   "members": 6,
+   "covered": 0,
+   "missing": [
+    "prefersStatusBarHidden",
+    "shouldAutorotate",
+    "supportedInterfaceOrientations",
+    "viewDidLoad",
+    "viewWillAppear",
+    "viewWillDisappear"
+   ]
+  },
+  {
+   "type": "OMSession",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "addFriendlyObstruction",
+    "eventTracker",
+    "start"
+   ]
+  },
+  {
+   "type": "OMSessionWrapper",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "initializeNativeDisplaySession",
+    "initializeNativeVideoSession",
+    "initializeWebViewSession",
+    "injectJSLib"
+   ]
+  },
+  {
+   "type": "ORTBAdConfiguration",
+   "kmp": null,
+   "members": 10,
+   "covered": 0,
+   "missing": [
+    "closeButtonArea",
+    "closeButtonPosition",
+    "isAutoCloseOnCompletionEnabled",
+    "isMuted",
+    "isVideoProgressIndicatorVisible",
+    "jsonDictionary",
+    "maxVideoDuration",
+    "skipButtonArea",
+    "skipButtonPosition",
+    "skipDelay"
+   ]
+  },
+  {
+   "type": "ORTBBidExtSkadn",
+   "kmp": null,
+   "members": 9,
+   "covered": 0,
+   "missing": [
+    "campaign",
+    "fidelities",
+    "itunesitem",
+    "jsonDictionary",
+    "network",
+    "skoverlay",
+    "sourceapp",
+    "sourceidentifier",
+    "version"
+   ]
+  },
+  {
+   "type": "ORTBBidExtSkadnSKOverlay",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "delay",
+    "dismissible",
+    "endcarddelay",
+    "jsonDictionary",
+    "pos"
+   ]
+  },
+  {
+   "type": "ORTBBidResponseExt",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "extPrebid",
+    "jsonDictionary",
+    "responsetimemillis",
+    "tmaxrequest"
+   ]
+  },
+  {
+   "type": "ORTBBidResponseExtPrebid",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "jsonDictionary",
+    "passthrough"
+   ]
+  },
+  {
+   "type": "ORTBExtPrebidEvents",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "imp",
+    "jsonDictionary",
+    "win"
+   ]
+  },
+  {
+   "type": "ORTBExtPrebidPassthrough",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "adConfiguration",
+    "jsonDictionary",
+    "rewardedConfiguration",
+    "sdkConfiguration",
+    "type"
+   ]
+  },
+  {
+   "type": "ORTBRewardedClose",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "action",
+    "jsonDictionary",
+    "postrewardtime"
+   ]
+  },
+  {
+   "type": "ORTBRewardedCompletion",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "banner",
+    "jsonDictionary",
+    "video"
+   ]
+  },
+  {
+   "type": "ORTBRewardedCompletionBanner",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "event",
+    "jsonDictionary",
+    "time"
+   ]
+  },
+  {
+   "type": "ORTBRewardedCompletionVideo",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "endcard",
+    "jsonDictionary",
+    "playbackevent",
+    "time"
+   ]
+  },
+  {
+   "type": "ORTBRewardedCompletionVideoEndcard",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "event",
+    "jsonDictionary",
+    "time"
+   ]
+  },
+  {
+   "type": "ORTBRewardedConfiguration",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "close",
+    "completion",
+    "jsonDictionary",
+    "reward"
+   ]
+  },
+  {
+   "type": "ORTBRewardedReward",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "count",
+    "ext",
+    "jsonDictionary",
+    "type"
+   ]
+  },
+  {
+   "type": "ORTBSDKConfiguration",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "cftBanner",
+    "cftPreRender",
+    "jsonDictionary"
+   ]
+  },
+  {
+   "type": "ORTBSkadnFidelity",
+   "kmp": null,
+   "members": 5,
+   "covered": 0,
+   "missing": [
+    "fidelity",
+    "jsonDictionary",
+    "nonce",
+    "signature",
+    "timestamp"
+   ]
+  },
+  {
+   "type": "OpenMeasurementFriendlyObstructionPurpose",
+   "kmp": null,
+   "members": 8,
+   "covered": 0,
+   "missing": [
+    "modalViewControllerClose",
+    "modalViewControllerView",
+    "purposesCount",
+    "rawValue",
+    "videoViewLearnMoreButton",
+    "videoViewProgressBar",
+    "windowLockerActivityIndicator",
+    "windowLockerBackground"
+   ]
+  },
+  {
+   "type": "PrebidLogger",
+   "kmp": "PrebidLogger",
+   "members": 7,
+   "covered": 0,
+   "missing": [
+    "debug",
+    "error",
+    "info",
+    "severe",
+    "verbose",
+    "warn",
+    "whereAmI"
+   ]
+  },
+  {
+   "type": "PrebidMobileDisplayViewProtocol",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "loadAd"
+   ]
+  },
+  {
+   "type": "PrebidMobileInterstitialControllerProtocol",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "loadAd",
+    "show"
+   ]
+  },
+  {
+   "type": "PrebidServerConnection",
+   "kmp": null,
+   "members": 8,
+   "covered": 0,
+   "missing": [
+    "download",
+    "fireAndForget",
+    "get",
+    "head",
+    "internalIDKey",
+    "isPBMRequestKey",
+    "post",
+    "userAgentService"
+   ]
+  },
+  {
+   "type": "PrebidServerConnectionProtocol",
+   "kmp": null,
+   "members": 6,
+   "covered": 0,
+   "missing": [
+    "download",
+    "fireAndForget",
+    "get",
+    "head",
+    "post",
+    "userAgentService"
+   ]
+  },
+  {
+   "type": "PrebidServerResponse",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "error",
+    "statusCode"
+   ]
+  },
+  {
+   "type": "RewardedEventInteractionDelegate",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "userDidEarnReward"
+   ]
+  },
+  {
+   "type": "SkadnEventTracker",
+   "kmp": null,
+   "members": 4,
+   "covered": 0,
+   "missing": [
+    "trackEvent",
+    "trackStartVideo",
+    "trackVideoAdLoaded",
+    "trackVolumeChanged"
+   ]
+  },
+  {
+   "type": "UserAgentService",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "userAgent"
+   ]
+  },
+  {
+   "type": "Utils",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "delegate",
+    "findNative",
+    "round"
+   ]
+  },
+  {
+   "type": "VastTrackingEvents",
+   "kmp": null,
+   "members": 2,
+   "covered": 0,
+   "missing": [
+    "progressOffsets",
+    "trackingEvents"
+   ]
+  }
+ ]
+}

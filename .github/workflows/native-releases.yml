@@ -1,0 +1,24 @@
+# Daily: for each release of prebid-mobile-android or prebid-mobile-ios newer than PREBID_MOBILE_VERSION, opens one
+# issue (label native-release) with the release notes, the diff grouped by area and the checklist for aligning KMP.
+# An issue is opened once per release; closing it doesn't bring it back. See scripts/check_native_releases.py.
+name: Native releases
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Open an issue per new native release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_native_releases.py

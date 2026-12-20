@@ -1,0 +1,770 @@
+{
+ "summary": {
+  "types": 96,
+  "types_covered": 89,
+  "types_percent": 92.7,
+  "members": 801,
+  "members_covered": 754,
+  "members_percent": 94.1
+ },
+ "excluded": {
+  "AdUnit": "abstract base class; its members are counted on the subclasses",
+  "BannerBaseAdUnit": "abstract base class; its members are counted on the subclasses",
+  "ClickTrackerListener": "Javadoc starts with \"Internal\"",
+  "LogUtil.PrebidLogger": "Javadoc starts with \"Internal\"",
+  "NativeAsset": "abstract base class; its members are counted on the subclasses",
+  "ParametersMatcher": "Javadoc starts with \"Internal\"",
+  "SharedNetworkManager": "Javadoc starts with \"Internal\"",
+  "Util.Function1": "Javadoc starts with \"Internal\"",
+  "VideoBaseAdUnit": "abstract base class; its members are counted on the subclasses",
+  "AdFormat": "Javadoc starts with \"Internal\"",
+  "MediationBaseAdUnit": "Javadoc starts with \"Internal\"",
+  "MediationBaseFullScreenAdUnit": "Javadoc starts with \"Internal\"",
+  "BaseInterstitialAdUnit": "Javadoc starts with \"Internal\"",
+  "DisplayView": "Javadoc starts with \"Internal\"",
+  "InterstitialView": "Javadoc starts with \"Internal\"",
+  "PrebidDisplayView": "Javadoc starts with \"Internal\"",
+  "VideoView": "Javadoc starts with \"Internal\"",
+  "BuildConfig": "generated build constants"
+ },
+ "types": [
+  {
+   "type": "AdSize",
+   "kmp": "AdSize",
+   "members": 2,
+   "covered": 2,
+   "missing": []
+  },
+  {
+   "type": "BannerAdUnit",
+   "kmp": "BannerAdUnit",
+   "members": 16,
+   "covered": 15,
+   "missing": [
+    "getConfiguration"
+   ]
+  },
+  {
+   "type": "BannerParameters",
+   "kmp": "BannerParameters",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "CacheManager",
+   "kmp": "CacheManager",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "ContentObject",
+   "kmp": "ContentObject",
+   "members": 28,
+   "covered": 28,
+   "missing": []
+  },
+  {
+   "type": "ContentObject.ProducerObject",
+   "kmp": "ProducerObject",
+   "members": 6,
+   "covered": 6,
+   "missing": []
+  },
+  {
+   "type": "DataObject",
+   "kmp": "DataObject",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "DataObject.SegmentObject",
+   "kmp": "SegmentObject",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "EidsPlacement",
+   "kmp": "EidsPlacement",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "ExternalUserId",
+   "kmp": "ExternalUserId",
+   "members": 8,
+   "covered": 8,
+   "missing": []
+  },
+  {
+   "type": "ExternalUserId.UniqueId",
+   "kmp": "UniqueId",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "GeoCountryFormat",
+   "kmp": "GeoCountryFormat",
+   "members": 2,
+   "covered": 2,
+   "missing": []
+  },
+  {
+   "type": "Host",
+   "kmp": "Host",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "ImpressionTrackerListener",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "onImpressionTrackerFired"
+   ]
+  },
+  {
+   "type": "InStreamVideoAdUnit",
+   "kmp": "InStreamVideoAdUnit",
+   "members": 13,
+   "covered": 12,
+   "missing": [
+    "getConfiguration"
+   ]
+  },
+  {
+   "type": "InterstitialAdUnit",
+   "kmp": "InterstitialAdUnit",
+   "members": 16,
+   "covered": 15,
+   "missing": [
+    "getConfiguration"
+   ]
+  },
+  {
+   "type": "LogUtil",
+   "kmp": "LogUtil",
+   "members": 12,
+   "covered": 12,
+   "missing": []
+  },
+  {
+   "type": "NativeAdUnit",
+   "kmp": "NativeAdUnit",
+   "members": 25,
+   "covered": 23,
+   "missing": [
+    "getConfiguration",
+    "getNativeConfiguration"
+   ]
+  },
+  {
+   "type": "NativeAdUnit.CONTEXTSUBTYPE",
+   "kmp": "CONTEXTSUBTYPE",
+   "members": 14,
+   "covered": 14,
+   "missing": []
+  },
+  {
+   "type": "NativeAdUnit.CONTEXT_TYPE",
+   "kmp": "CONTEXT_TYPE",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "NativeAdUnit.PLACEMENTTYPE",
+   "kmp": "PLACEMENTTYPE",
+   "members": 6,
+   "covered": 6,
+   "missing": []
+  },
+  {
+   "type": "NativeData",
+   "kmp": "NativeData",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "NativeData.Type",
+   "kmp": "Type",
+   "members": 6,
+   "covered": 6,
+   "missing": []
+  },
+  {
+   "type": "NativeDataAsset",
+   "kmp": "NativeDataAsset",
+   "members": 7,
+   "covered": 7,
+   "missing": []
+  },
+  {
+   "type": "NativeDataAsset.DATA_TYPE",
+   "kmp": "DATA_TYPE",
+   "members": 14,
+   "covered": 14,
+   "missing": []
+  },
+  {
+   "type": "NativeEventTracker",
+   "kmp": "NativeEventTracker",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "NativeEventTracker.EVENT_TRACKING_METHOD",
+   "kmp": "TrackingMethod",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "NativeEventTracker.EVENT_TYPE",
+   "kmp": "EVENT_TYPE",
+   "members": 6,
+   "covered": 6,
+   "missing": []
+  },
+  {
+   "type": "NativeImage",
+   "kmp": "NativeImage",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "NativeImage.Type",
+   "kmp": "Type",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "NativeImageAsset",
+   "kmp": "NativeImageAsset",
+   "members": 12,
+   "covered": 12,
+   "missing": []
+  },
+  {
+   "type": "NativeImageAsset.IMAGE_TYPE",
+   "kmp": "IMAGE_TYPE",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "NativeParameters",
+   "kmp": "NativeParameters",
+   "members": 11,
+   "covered": 10,
+   "missing": [
+    "getNativeConfiguration"
+   ]
+  },
+  {
+   "type": "NativeTitle",
+   "kmp": "NativeTitle",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "NativeTitleAsset",
+   "kmp": "NativeTitleAsset",
+   "members": 7,
+   "covered": 7,
+   "missing": []
+  },
+  {
+   "type": "OnCompleteListener",
+   "kmp": "OnCompleteListener",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "OpenRtbMerger",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "globalMerge"
+   ]
+  },
+  {
+   "type": "PrebidEventDelegate",
+   "kmp": "PrebidEventDelegate",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "PrebidMobile",
+   "kmp": "PrebidMobile",
+   "members": 50,
+   "covered": 49,
+   "missing": [
+    "setPbsConfig"
+   ]
+  },
+  {
+   "type": "PrebidMobile.LogLevel",
+   "kmp": "LogLevel",
+   "members": 6,
+   "covered": 6,
+   "missing": []
+  },
+  {
+   "type": "PrebidNativeAd",
+   "kmp": "PrebidNativeAd",
+   "members": 17,
+   "covered": 17,
+   "missing": []
+  },
+  {
+   "type": "PrebidNativeAdEventListener",
+   "kmp": "PrebidNativeAdEventListener",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "PrebidNativeAdListener",
+   "kmp": "PrebidNativeAdListener",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "ResultCode",
+   "kmp": "ResultCode",
+   "members": 15,
+   "covered": 15,
+   "missing": []
+  },
+  {
+   "type": "RewardedVideoAdUnit",
+   "kmp": "RewardedVideoAdUnit",
+   "members": 13,
+   "covered": 12,
+   "missing": [
+    "getConfiguration"
+   ]
+  },
+  {
+   "type": "SharedId",
+   "kmp": "SharedId",
+   "members": 0,
+   "covered": 0,
+   "missing": []
+  },
+  {
+   "type": "Signals",
+   "kmp": "Signals",
+   "members": 0,
+   "covered": 0,
+   "missing": []
+  },
+  {
+   "type": "Signals.Api",
+   "kmp": "Api",
+   "members": 9,
+   "covered": 9,
+   "missing": []
+  },
+  {
+   "type": "Signals.CreativeAttribute",
+   "kmp": "CreativeAttribute",
+   "members": 25,
+   "covered": 25,
+   "missing": []
+  },
+  {
+   "type": "Signals.Placement",
+   "kmp": "Placement",
+   "members": 9,
+   "covered": 9,
+   "missing": []
+  },
+  {
+   "type": "Signals.PlaybackMethod",
+   "kmp": "PlaybackMethod",
+   "members": 8,
+   "covered": 8,
+   "missing": []
+  },
+  {
+   "type": "Signals.Plcmt",
+   "kmp": "Plcmt",
+   "members": 7,
+   "covered": 7,
+   "missing": []
+  },
+  {
+   "type": "Signals.Protocols",
+   "kmp": "Protocols",
+   "members": 12,
+   "covered": 12,
+   "missing": []
+  },
+  {
+   "type": "Signals.StartDelay",
+   "kmp": "StartDelay",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "TargetingParams",
+   "kmp": "TargetingParams",
+   "members": 40,
+   "covered": 40,
+   "missing": []
+  },
+  {
+   "type": "Util",
+   "kmp": "Util",
+   "members": 9,
+   "covered": 1,
+   "missing": [
+    "APPLOVIN_MAX_KEYWORDS_KEY",
+    "APPLOVIN_MAX_RESPONSE_ID_KEY",
+    "HTTP_CONNECTION_TIMEOUT",
+    "HTTP_SOCKET_TIMEOUT",
+    "NATIVE_AD_VISIBLE_PERIOD_MILLIS",
+    "apply",
+    "applyLocationPrecision",
+    "saveCacheId"
+   ]
+  },
+  {
+   "type": "VideoParameters",
+   "kmp": "VideoParameters",
+   "members": 15,
+   "covered": 15,
+   "missing": []
+  },
+  {
+   "type": "VisibilityActivityListener",
+   "kmp": null,
+   "members": 7,
+   "covered": 0,
+   "missing": [
+    "onActivityCreated",
+    "onActivityDestroyed",
+    "onActivityPaused",
+    "onActivityResumed",
+    "onActivitySaveInstanceState",
+    "onActivityStarted",
+    "onActivityStopped"
+   ]
+  },
+  {
+   "type": "VisibilityMonitor",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "stopTracking",
+    "trackInterstitial",
+    "trackView"
+   ]
+  },
+  {
+   "type": "AdUnitFormat",
+   "kmp": "AdUnitFormat",
+   "members": 2,
+   "covered": 2,
+   "missing": []
+  },
+  {
+   "type": "BidInfo",
+   "kmp": "BidInfo",
+   "members": 14,
+   "covered": 13,
+   "missing": [
+    "create"
+   ]
+  },
+  {
+   "type": "FetchDemandResult",
+   "kmp": "FetchDemandResult",
+   "members": 19,
+   "covered": 19,
+   "missing": []
+  },
+  {
+   "type": "InitializationStatus",
+   "kmp": "InitializationStatus",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "Position",
+   "kmp": "Position",
+   "members": 9,
+   "covered": 9,
+   "missing": []
+  },
+  {
+   "type": "VideoPlacementType",
+   "kmp": "VideoPlacementType",
+   "members": 6,
+   "covered": 5,
+   "missing": [
+    "mapToPlacementType"
+   ]
+  },
+  {
+   "type": "ExtendedId",
+   "kmp": "ExtendedId",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "ExtendedIdProvider",
+   "kmp": "ExtendedIdProvider",
+   "members": 4,
+   "covered": 4,
+   "missing": []
+  },
+  {
+   "type": "ExtendedIdProvider.Info",
+   "kmp": "Info",
+   "members": 2,
+   "covered": 2,
+   "missing": []
+  },
+  {
+   "type": "AdException",
+   "kmp": "AdException",
+   "members": 8,
+   "covered": 8,
+   "missing": []
+  },
+  {
+   "type": "MediationBannerAdUnit",
+   "kmp": "MediationBannerAdUnit",
+   "members": 15,
+   "covered": 15,
+   "missing": []
+  },
+  {
+   "type": "MediationInterstitialAdUnit",
+   "kmp": "MediationInterstitialAdUnit",
+   "members": 15,
+   "covered": 15,
+   "missing": []
+  },
+  {
+   "type": "MediationNativeAdUnit",
+   "kmp": "MediationNativeAdUnit",
+   "members": 14,
+   "covered": 14,
+   "missing": []
+  },
+  {
+   "type": "MediationRewardedVideoAdUnit",
+   "kmp": "MediationRewardedVideoAdUnit",
+   "members": 14,
+   "covered": 14,
+   "missing": []
+  },
+  {
+   "type": "OnFetchCompleteListener",
+   "kmp": "OnFetchCompleteListener",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "OnFetchDemandResult",
+   "kmp": "OnFetchDemandResult",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "PrebidAdUnit",
+   "kmp": "PrebidAdUnit",
+   "members": 7,
+   "covered": 7,
+   "missing": []
+  },
+  {
+   "type": "PrebidRequest",
+   "kmp": "PrebidRequest",
+   "members": 7,
+   "covered": 7,
+   "missing": []
+  },
+  {
+   "type": "PluginCapability",
+   "kmp": "PluginCapability",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "PluginRegistry",
+   "kmp": "PluginRegistry",
+   "members": 7,
+   "covered": 7,
+   "missing": []
+  },
+  {
+   "type": "PluginRegistry.Entry",
+   "kmp": "Entry",
+   "members": 3,
+   "covered": 3,
+   "missing": []
+  },
+  {
+   "type": "PluginRegistry.Identify",
+   "kmp": "Identify",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "PluginRegistry.Lifecycle",
+   "kmp": "Lifecycle",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "PrebidPluginInfo",
+   "kmp": "PrebidPluginInfo",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "BannerView",
+   "kmp": "BannerView",
+   "members": 22,
+   "covered": 22,
+   "missing": []
+  },
+  {
+   "type": "InterstitialAdUnit",
+   "kmp": "InterstitialAdUnit",
+   "members": 19,
+   "covered": 19,
+   "missing": []
+  },
+  {
+   "type": "PrebidDestroyable",
+   "kmp": null,
+   "members": 1,
+   "covered": 0,
+   "missing": [
+    "destroy"
+   ]
+  },
+  {
+   "type": "PrebidMobileInterstitialControllerInterface",
+   "kmp": null,
+   "members": 3,
+   "covered": 0,
+   "missing": [
+    "destroy",
+    "loadAd",
+    "show"
+   ]
+  },
+  {
+   "type": "PrebidRenderer",
+   "kmp": null,
+   "members": 8,
+   "covered": 0,
+   "missing": [
+    "createBannerAdView",
+    "createInterstitialController",
+    "getData",
+    "getVersion",
+    "isSupportRenderingFor",
+    "registerEventListener",
+    "sendsWinNotice",
+    "unregisterEventListener"
+   ]
+  },
+  {
+   "type": "RewardedAdUnit",
+   "kmp": "RewardedAdUnit",
+   "members": 17,
+   "covered": 17,
+   "missing": []
+  },
+  {
+   "type": "BannerVideoListener",
+   "kmp": "BannerVideoListener",
+   "members": 5,
+   "covered": 5,
+   "missing": []
+  },
+  {
+   "type": "BannerViewListener",
+   "kmp": "BannerViewListener",
+   "members": 6,
+   "covered": 6,
+   "missing": []
+  },
+  {
+   "type": "InterstitialAdUnitListener",
+   "kmp": "InterstitialAdUnitListener",
+   "members": 6,
+   "covered": 6,
+   "missing": []
+  },
+  {
+   "type": "RewardedAdUnitListener",
+   "kmp": "RewardedAdUnitListener",
+   "members": 7,
+   "covered": 7,
+   "missing": []
+  },
+  {
+   "type": "PluginEventListener",
+   "kmp": "PluginEventListener",
+   "members": 1,
+   "covered": 1,
+   "missing": []
+  },
+  {
+   "type": "PrebidMobilePluginRegister",
+   "kmp": "PrebidMobilePluginRegister",
+   "members": 10,
+   "covered": 7,
+   "missing": [
+    "getDefaultPluginRenderer",
+    "getPluginForPreferredRenderer",
+    "getRTBListOfRenderersFor"
+   ]
+  },
+  {
+   "type": "PrebidMobilePluginRenderer",
+   "kmp": "PrebidMobilePluginRenderer",
+   "members": 8,
+   "covered": 6,
+   "missing": [
+    "createBannerAdView",
+    "getData"
+   ]
+  }
+ ]
+}

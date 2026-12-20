@@ -1,0 +1,116 @@
+# Releases the version in gradle.properties (VERSION_NAME), by hand from the Actions tab:
+#  1. CI (ci.yml) must pass.
+#  2. Maven Central: the SDK, the four Android adapters and the Compose module, signed, under io.github.thanhhaidev,
+#     when the `release` environment has the Maven Central secrets; without them the release is the Swift package and
+#     the GitHub release only, and its notes say so.
+#  3. The Swift package: the XCFramework and the OM SDK are zipped and attached to a GitHub release, and the release
+#     tag points at a commit whose Package.swift names those zips and their checksums (main keeps the local-build
+#     manifest; the tag commit sits on top of the commit released).
+#
+# Before the first release: verify the io.github.thanhhaidev namespace on central.sonatype.com, then add to the
+# `release` environment (Settings > Environments) the secrets CENTRAL_USERNAME and CENTRAL_PASSWORD (a Central Portal
+# user token), SIGNING_KEY (an ASCII-armored GPG private key whose public key is on keys.openpgp.org) and
+# SIGNING_PASSWORD; scripts/setup_release_secrets.sh sets them. See website/docs/contributing.mdx. A release without
+# them can be followed by one with them only for a new version: a version's tag is made once.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publishing_type:
+        description: "Maven Central: AUTOMATIC publishes once validated; USER_MANAGED waits for Publish in the Portal"
+        type: choice
+        options: [AUTOMATIC, USER_MANAGED]
+        default: AUTOMATIC
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: macos-26
+    timeout-minutes: 90
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Version
+        run: |
+          VERSION=$(sed -n 's/^VERSION_NAME=//p' gradle.properties)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null; then
+            echo "Tag $VERSION exists: bump VERSION_NAME in gradle.properties first" >&2; exit 1
+          fi
+          # The release notes are the CHANGELOG.md section of this version.
+          awk -v v="$VERSION" '$0 ~ "^## "v"( |$)" {on=1; next} on && /^## / {exit} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no '## $VERSION' section" >&2; exit 1; }
+      - name: Maven Central credentials
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+        run: |
+          if [ -n "$SIGNING_KEY" ] && [ -n "$CENTRAL_USERNAME" ] && [ -n "$CENTRAL_PASSWORD" ]; then
+            echo "MAVEN=true" >> "$GITHUB_ENV"
+          else
+            echo "MAVEN=false" >> "$GITHUB_ENV"
+            echo "::notice::No Maven Central secrets in the release environment: releasing the Swift package and the GitHub release only."
+            printf '\n---\n\nThis release is not on Maven Central yet. On Android, build it from source: see [Installation](https://thanhhaidev.github.io/prebid-mobile-kmp/docs/installation). The Swift package uses the XCFrameworks attached below.\n' >> "$RUNNER_TEMP/notes.md"
+          fi
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: true
+
+      - name: Build and sign the Maven publications
+        if: env.MAVEN == 'true'
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew publishAllPublicationsToStagingRepository
+      - name: Zip the XCFrameworks
+        run: |
+          ./gradlew :prebid-mobile-kmp:assemblePrebidMobileKMPReleaseXCFramework
+          mkdir -p build/release
+          # ditto keeps the frameworks' symlinks, which the Swift Package Manager needs.
+          (cd core/build/XCFrameworks/release && ditto -c -k --sequesterRsrc --keepParent PrebidMobileKMP.xcframework "$GITHUB_WORKSPACE/build/release/PrebidMobileKMP.xcframework.zip")
+          (cd third_party/omsdk/ios && ditto -c -k --sequesterRsrc --keepParent OMSDK_Prebidorg.xcframework "$GITHUB_WORKSPACE/build/release/OMSDK_Prebidorg.xcframework.zip")
+          echo "KMP_CHECKSUM=$(swift package compute-checksum build/release/PrebidMobileKMP.xcframework.zip)" >> "$GITHUB_ENV"
+          echo "OMSDK_CHECKSUM=$(swift package compute-checksum build/release/OMSDK_Prebidorg.xcframework.zip)" >> "$GITHUB_ENV"
+
+      - name: Publish to Maven Central
+        if: env.MAVEN == 'true'
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          PUBLISHING_TYPE: ${{ inputs.publishing_type }}
+        run: scripts/publish_maven_central.sh
+
+      - name: Tag the Swift package
+        run: |
+          python3 scripts/set_release_package.py "$VERSION" "$KMP_CHECKSUM" "$OMSDK_CHECKSUM"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Release $VERSION: Package.swift uses the release's XCFrameworks" -- Package.swift
+          git tag -a "$VERSION" -m "Prebid Mobile KMP $VERSION"
+          git push origin "refs/tags/$VERSION"
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$VERSION" --verify-tag --title "Prebid Mobile KMP $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
+            build/release/PrebidMobileKMP.xcframework.zip build/release/OMSDK_Prebidorg.xcframework.zip

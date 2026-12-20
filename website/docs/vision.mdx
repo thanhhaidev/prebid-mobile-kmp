@@ -1,0 +1,121 @@
+---
+title: Vision
+description: What one shared Kotlin core makes possible next for Prebid Mobile KMP. Smarter bidding, remote configuration and privacy-safe ad analytics, each built once for Android and iOS.
+---
+
+# Vision
+
+Rebuilding Prebid Mobile on Kotlin Multiplatform is the first step, not the goal. Once the auction, the rendering and the measurement live in one codebase, features that would take two teams and two release trains can be built **once** and behave the same on every device. Three directions follow from that.
+
+:::caution[Proposal]
+Everything marked <Planned /> on this page is design, not code. The hooks it builds on (marked *today*) exist and are documented in the rest of these docs.
+:::
+
+<Layers
+  layers={[
+    {cells: [{title: 'Remote config', items: ['Placements, floors, timeouts, refresh', 'Flags, sampling, experiments'], tone: 'accent'}], note: 'drives ↓'},
+    {
+      cells: [
+        {title: 'Bidding', items: ['Floors, prefetch', 'Render decisions, adaptive timeouts'], tone: 'accent'},
+        {title: 'Shared core (today)', items: ['Auction, rendering', 'Viewability, video, rewards'], tone: 'core'},
+        {title: 'Ad events', items: ['Bids, renders, viewable time', 'Clicks, closes, rewards'], tone: 'accent'},
+      ],
+      note: '↺ bidding learns from ad events',
+    },
+  ]}
+/>
+
+Each piece is useful alone, and they reinforce each other: remote config tunes bidding without an app release, ad events measure the result, and bidding policies learn from those measurements.
+
+## 1. Bidding <Planned />
+
+**Today:** server-side header bidding through Prebid Server, GAM's app-event arbitration and the mediation bid store, all in shared code. The timeout already adapts to Prebid Server's `tmaxrequest`.
+
+**Next:**
+
+| Mechanism | What it does | Where it lives |
+| --- | --- | --- |
+| **Price floors** | A floor per placement (`imp.bidfloor`, Prebid's `ext.prebid.floors`), static or from remote config, optionally per country, format or time of day | `commonMain`: a `FloorProvider` consulted by the request builder |
+| **Bid prefetch** | Fetch the next interstitial or rewarded bid before it's needed, keep it until it expires, refresh it in the background | `commonMain`: a bid cache with expiry, next to the mediation bid store |
+| **Render decision** | One policy that chooses between Prebid's bid and the ad server's or mediation network's ad, by price and latency budget | `commonMain`: generalizes GAM's app-event race and the mediation store |
+| **On-device signals** | Bidder SDK tokens and app-provided signals added to the request through a provider interface, like `ExtendedIdProvider` today | `commonMain` interface, implemented per bidder |
+| **Adaptive timeouts** | Per-placement timeouts from measured latency instead of one global value | `commonMain`, fed by ad events |
+
+Because the request builder, the bid store and the arbitration are already shared, each of these is one implementation with one test suite, instead of two that drift.
+
+## 2. Remote configuration <Planned />
+
+**Today:** every setting (config ids, sizes, refresh intervals, timeouts) is set in app code, so changing one needs an app release on both stores.
+
+**Next:** a placement-based configuration, fetched at start and cached:
+
+```kotlin nocheck
+// Planned API: a sketch
+PrebidMobile.remoteConfigUrl = "https://config.example.com/prebid/app.json"
+PrebidMobile.initializeSdk(context) { status -> }
+
+val banner = BannerView(context, Placement("home_top"))   // config id, size, formats, refresh, floor come from the config
+```
+
+```json title="app.json (sketch)"
+{
+  "version": 12,
+  "ttlSeconds": 3600,
+  "timeoutMillis": 1500,
+  "placements": {
+    "home_top": {"configId": "prebid-demo-banner-320-50", "sizes": [[320, 50]], "refreshSeconds": 60, "floor": 0.05},
+    "level_end": {"configId": "prebid-demo-video-interstitial-320-480", "formats": ["video"], "prefetch": true}
+  },
+  "flags": {"openMeasurement": true, "rendering": true},
+  "analytics": {"sampleRate": 0.1}
+}
+```
+
+Design rules:
+
+- **Shared from end to end.** Fetching uses the existing `HttpTransport`, caching the existing `KeyValueStore`; parsing, validation and merging are `commonMain` code. Android and iOS get the same configuration logic.
+- **Safe by default.** An invalid or unreachable config falls back to the last good one, then to the values in code. Values set in code win over remote ones.
+- **Not everything is remote.** Consent and privacy signals are never set remotely: they come from the CMP and the app.
+- **Experiments.** A placement can carry variants (different floors, timeouts or refresh intervals), assigned by a stable bucket, and reported in the ad events so results can be compared.
+- **Kill switches.** Turn off a format, rendering or Open Measurement for an app version without shipping a fix.
+
+## 3. Ad events and user behavior on ads {#ad-events}
+
+**Today:** `AdEvents`, defined once in `commonMain`, emits these events on both platforms to the app's listeners, gated by consent ([Ad events](/docs/ad-events)). `PrebidEventDelegate` still gives the raw JSON of every auction ([Targeting & identity](/docs/targeting#auction-events)).
+
+| Stage | Events |
+| --- | --- |
+| Auction | request, response (bidders, prices, latency), no bid, timeout |
+| Decision | Prebid won, ad server won, mediation network won |
+| Render | creative loaded, render time, render error |
+| Viewability | impression, viewable impression (MRC: 50 % for 1 s display, 2 s video), time in view, max exposure |
+| Engagement | click, close, close before completion, video quartiles, mute / unmute, skip, reward earned |
+| Lifecycle | refresh, expiry; prefetch used or wasted <Planned /> |
+
+What the stream feeds:
+
+- **The app:** a listener to forward events to the analytics tool the publisher already uses. *Today.*
+- **A collector:** batched, sampled delivery to an endpoint the publisher chooses, with an offline queue. <Planned />
+- **The SDK itself:** frequency capping on the device, no refresh for banners that were never viewable, adaptive timeouts, floor tuning. <Planned />
+
+### Privacy first
+
+Measuring how people interact with ads must not turn into tracking people:
+
+- Events describe **ads, not users**: no device identifiers, no IP-derived data, no content of the app. A per-session random id at most.
+- Collection follows consent: TCF purpose 7 (measure advertising performance), and off under COPPA, decided in shared code from the same `UserConsent` signals the request builder reads. A collector will also follow US privacy and GPP opt-outs, since it sends data out.
+- Sampling, retention and the endpoint are the publisher's choice; the SDK sends nothing anywhere by default.
+
+## Why this needs one codebase
+
+Each of these features is mostly logic: policies, state machines, parsers, timers and rules about consent. Written twice, they drift, and a floor, an experiment or a viewability metric that differs by platform makes the data useless. In `commonMain`, they are written, reviewed and tested once, and the platform layers they need (HTTP, storage, views, timers) already exist.
+
+## Proposed order
+
+| Order | Scope |
+| --- | --- |
+| 1 | Ad event stream: event model, emission points in the shared core, app listener, consent gating. **Built** ([Ad events](/docs/ad-events)) |
+| 2 | Remote configuration: placements, fetch / cache / fallback, flags, experiments |
+| 3 | Bidding: floors, prefetch, render decision policy, adaptive timeouts driven by ad events |
+
+These come after the first release to Maven Central and as a Swift package ([roadmap](/docs/roadmap)), and are open for discussion.

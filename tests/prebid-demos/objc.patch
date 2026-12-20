@@ -1,0 +1,239 @@
+diff --git a/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMDisplayRewardedViewController.m b/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMDisplayRewardedViewController.m
+index 66a8b04..5d700b6 100644
+--- a/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMDisplayRewardedViewController.m
++++ b/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMDisplayRewardedViewController.m
+@@ -59,7 +59,7 @@ - (void)rewardedAd:(RewardedAdUnit *)rewardedAd didFailToReceiveAdWithError:(NSE
+ }
+ 
+ - (void)rewardedAdUserDidEarnReward:(RewardedAdUnit *)rewardedAd reward:(PrebidReward *)reward {
+-    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, [reward.count doubleValue]);
++    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, (double)reward.count);
+ }
+ 
+ @end
+diff --git a/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMVideoRewardedViewController.m b/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMVideoRewardedViewController.m
+index 1b63f4f..811e72e 100644
+--- a/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMVideoRewardedViewController.m
++++ b/PrebidDemoObjectiveC/Examples/GAM/RenderingAPI/GAMVideoRewardedViewController.m
+@@ -59,7 +59,7 @@ - (void)rewardedAd:(RewardedAdUnit *)rewardedAd didFailToReceiveAdWithError:(NSE
+ }
+ 
+ - (void)rewardedAdUserDidEarnReward:(RewardedAdUnit *)rewardedAd reward:(PrebidReward *)reward {
+-    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, [reward.count doubleValue]);
++    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, (double)reward.count);
+ }
+ 
+ @end
+diff --git a/PrebidDemoObjectiveC/Examples/InApp/InAppDisplayRewardedViewController.m b/PrebidDemoObjectiveC/Examples/InApp/InAppDisplayRewardedViewController.m
+index a2df4fa..c2d2b3e 100644
+--- a/PrebidDemoObjectiveC/Examples/InApp/InAppDisplayRewardedViewController.m
++++ b/PrebidDemoObjectiveC/Examples/InApp/InAppDisplayRewardedViewController.m
+@@ -55,7 +55,7 @@ - (void)rewardedAd:(RewardedAdUnit *)rewardedAd didFailToReceiveAdWithError:(NSE
+ }
+ 
+ - (void)rewardedAdUserDidEarnReward:(RewardedAdUnit *)rewardedAd reward:(PrebidReward *)reward {
+-    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, [reward.count doubleValue]);
++    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, (double)reward.count);
+ }
+ 
+ @end
+diff --git a/PrebidDemoObjectiveC/Examples/InApp/InAppVideoRewardedViewController.m b/PrebidDemoObjectiveC/Examples/InApp/InAppVideoRewardedViewController.m
+index ab468ea..ef70fee 100644
+--- a/PrebidDemoObjectiveC/Examples/InApp/InAppVideoRewardedViewController.m
++++ b/PrebidDemoObjectiveC/Examples/InApp/InAppVideoRewardedViewController.m
+@@ -55,7 +55,7 @@ - (void)rewardedAd:(RewardedAdUnit *)rewardedAd didFailToReceiveAdWithError:(NSE
+ }
+ 
+ - (void)rewardedAdUserDidEarnReward:(RewardedAdUnit *)rewardedAd reward:(PrebidReward *)reward {
+-    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, [reward.count doubleValue]);
++    NSLog(@"User did earn reward - type: %@, count: %f", reward.type, (double)reward.count);
+ }
+ 
+ @end
+diff --git a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.h b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.h
+index 462dbf4..b5a5821 100644
+--- a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.h
++++ b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.h
+@@ -20,13 +20,12 @@
+ 
+ NS_ASSUME_NONNULL_BEGIN
+ 
+-/// An example showcasing the implementation of the `PrebidMobileDisplayViewProtocol`.
++/// The view `SampleRenderer` gives the SDK for a banner.
+ /// A sample view that is used for rendering ads.
+-@interface SampleAdView : UIView <PrebidMobileDisplayViewProtocol>
++@interface SampleAdView : UIView
+ 
+-@property (nonatomic, weak, nullable) id<DisplayViewInteractionDelegate> interactionDelegate;
+-@property (nonatomic, weak, nullable) id<DisplayViewLoadingDelegate> loadingDelegate;
+-@property (nonatomic, strong) Bid *bid;
++@property (nonatomic, strong, nullable) id<BannerViewListener> listener;
++@property (nonatomic, strong) PluginBid *bid;
+ 
+ - (void)loadAd;
+ 
+diff --git a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.m b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.m
+index b355d5b..a9a91a1 100644
+--- a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.m
++++ b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleAdView.m
+@@ -74,14 +74,11 @@ - (void)loadAd {
+     dispatch_async(dispatch_get_main_queue(), ^{
+         if (self.bid.adm) {
+             [self.webView loadHTMLString:self.bid.adm baseURL:nil];
+-            [self.loadingDelegate displayViewDidLoadAd:self];
++            [self.listener onAdLoaded];
+         } else {
+             NSString * errorMessage = @"Renderer did fail - there is no ADM in the response.";
+-            NSError *error = [NSError errorWithDomain:@"SampleAdViewErrorDomain"
+-                                                 code:101
+-                                             userInfo:@{NSLocalizedDescriptionKey: errorMessage}];
+-            
+-            [self.loadingDelegate displayView:self didFailWithError:error];
++            [self.listener onAdFailedError:[[PrebidAdError alloc] initWithResultCode:PMKMPResultCode.invalidAdObject
++                                                                              message:errorMessage]];
+         }
+     });
+ }
+diff --git a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.h b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.h
+index 48890d3..dd314d8 100644
+--- a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.h
++++ b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.h
+@@ -20,13 +20,14 @@
+ 
+ NS_ASSUME_NONNULL_BEGIN
+ 
+-/// An example showcasing the implementation of the `PrebidMobileInterstitialControllerProtocol`.
++/// The full-screen ad `SampleRenderer` gives the SDK.
+ /// A sample controller that is used for rendering ads.
+-@interface SampleInterstitialController : NSObject <PrebidMobileInterstitialControllerProtocol>
++@interface SampleInterstitialController : NSObject <PluginInterstitialController>
+ 
+-@property (nonatomic, weak) id<InterstitialControllerLoadingDelegate> loadingDelegate;
+-@property (nonatomic, weak) id<InterstitialControllerInteractionDelegate> interactionDelegate;
+-@property (nonatomic, strong) Bid *bid;
++@property (nonatomic, strong, nullable) id<PluginInterstitialListener> listener;
++@property (nonatomic, strong) PluginBid *bid;
++
++- (void)loadAd;
+ 
+ @end
+ 
+diff --git a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.m b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.m
+index cdb3894..b857266 100644
+--- a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.m
++++ b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleInterstitialController.m
+@@ -60,30 +60,34 @@ - (void)loadAd {
+     dispatch_async(dispatch_get_main_queue(), ^{
+         if (self.bid.adm) {
+             [self.webView loadHTMLString:self.bid.adm baseURL:nil];
+-            [self.loadingDelegate interstitialControllerDidLoadAd:self];
++            [self.listener onAdLoaded];
+         } else {
+-            NSString * errorMessage = @"Renderer did fail - there is no ADM in the response.";
+-            NSError *error = [NSError errorWithDomain:@"SampleInterstitialControllerErrorDomain"
+-                                                 code:102
+-                                             userInfo:@{NSLocalizedDescriptionKey: errorMessage}];
+-            [self.loadingDelegate interstitialController:self didFailWithError:error];
++            [self fail:@"Renderer did fail - there is no ADM in the response."];
+         }
+     });
+ }
+ 
+-- (void)show {
++- (void)showPresenter:(id _Nullable)presenter {
+     dispatch_async(dispatch_get_main_queue(), ^{
+-        UIViewController *presentingController = [UIApplication.sharedApplication topViewController];
++        UIViewController *presentingController = [presenter isKindOfClass:UIViewController.class]
++            ? presenter
++            : [UIApplication.sharedApplication topViewController];
+         if (presentingController) {
+-            [presentingController presentViewController:self.interstitialViewController animated:YES completion:nil];
++            [presentingController presentViewController:self.interstitialViewController animated:YES completion:^{
++                [self.listener onAdDisplayed];
++            }];
+         } else {
+-            NSString * errorMessage = @"Couldn't find a controller to present from.";
+-            NSError *error = [NSError errorWithDomain:@"SampleInterstitialControllerErrorDomain"
+-                                                 code:103
+-                                             userInfo:@{NSLocalizedDescriptionKey: errorMessage}];
+-            [self.loadingDelegate interstitialController:self didFailWithError:error];
++            [self fail:@"Couldn't find a controller to present from."];
+         }
+     });
+ }
+ 
++- (void)destroy {
++    [self.interstitialViewController dismissViewControllerAnimated:NO completion:nil];
++}
++
++- (void)fail:(NSString *)message {
++    [self.listener onAdFailedError:[[PrebidAdError alloc] initWithResultCode:PMKMPResultCode.invalidAdObject message:message]];
++}
++
+ @end
+diff --git a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleRenderer.m b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleRenderer.m
+index d612efa..d5149a8 100644
+--- a/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleRenderer.m
++++ b/PrebidDemoObjectiveC/Examples/InApp/SampleRenderers/SampleRenderer.m
+@@ -19,40 +19,46 @@ @implementation SampleRenderer
+ 
+ @synthesize name;
+ @synthesize version;
+-@synthesize data;
++@synthesize dataJson;
++@synthesize sendsWinNotice;
+ 
+ - (instancetype)init {
+     self = [super init];
+     if (self) {
+         name = @"SampleRenderer";
+         version = @"1.0.0";
++        sendsWinNotice = NO;
+     }
+     return self;
+ }
+ 
+-- (UIView<PrebidMobileDisplayViewProtocol> * _Nullable)createBannerViewWith:(CGRect)frame
+-                                                                        bid:(Bid * _Nonnull)bid
+-                                                            adConfiguration:(AdUnitConfig * _Nonnull)adConfiguration
+-                                                            loadingDelegate:(id<DisplayViewLoadingDelegate> _Nonnull)loadingDelegate
+-                                                        interactionDelegate:(id<DisplayViewInteractionDelegate> _Nonnull)interactionDelegate {
+-    SampleAdView *adView = [[SampleAdView alloc] initWithFrame:frame];
++- (BOOL)isSupportRenderingForAdUnit:(PluginAdUnit *)adUnit {
++    return YES;
++}
++
++/// This method creates an instance of `SampleAdView`, which is a custom view used to display the ad.
++- (UIView * _Nullable)createBannerViewContainer:(UIView *)container
++                                            bid:(PluginBid *)bid
++                                       listener:(id<BannerViewListener>)listener {
++    SampleAdView *adView = [[SampleAdView alloc] initWithFrame:container.bounds];
+     
+-    adView.interactionDelegate = interactionDelegate;
+-    adView.loadingDelegate = loadingDelegate;
++    adView.listener = listener;
+     adView.bid = bid;
++    [adView loadAd];
+     
+     return adView;
+ }
+ 
+-- (id<PrebidMobileInterstitialControllerProtocol>)createInterstitialControllerWithBid:(Bid *)bid
+-                                                                      adConfiguration:(AdUnitConfig *)adConfiguration
+-                                                                      loadingDelegate:(id<InterstitialControllerLoadingDelegate>)loadingDelegate
+-                                                                  interactionDelegate:(id<InterstitialControllerInteractionDelegate>)interactionDelegate {
++/// This method creates an instance of `SampleInterstitialController`,
++/// a custom controller used to display interstitial ads.
++- (id<PluginInterstitialController> _Nullable)createInterstitialControllerContext:(id _Nullable)context
++                                                                               bid:(PluginBid *)bid
++                                                                          listener:(id<PluginInterstitialListener>)listener {
+     SampleInterstitialController *interstitialController = [[SampleInterstitialController alloc] init];
+     
+-    interstitialController.loadingDelegate = loadingDelegate;
+-    interstitialController.interactionDelegate = interactionDelegate;
++    interstitialController.listener = listener;
+     interstitialController.bid = bid;
++    [interstitialController loadAd];
+     
+     return interstitialController;
+ }

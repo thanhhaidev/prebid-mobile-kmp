@@ -1,0 +1,100 @@
+---
+title: Targeting & identity
+description: First-party data, user IDs (SharedID, extended-ID providers), location, OpenRTB config and auction events in Prebid Mobile KMP.
+---
+
+# Targeting & identity
+
+`TargetingParams` holds what goes into every bid request: first-party data, identifiers and app information. The examples are in
+Kotlin; Java calls the same members as `TargetingParams.setX(…)`. Swift and Objective-C use the native iOS names on
+`Targeting.shared`, such as `storeURL` and `addAppExtData(key:value:)`.
+
+## First-party data
+
+```kotlin
+TargetingParams.addExtData("section", "sports")          // app.ext.data
+TargetingParams.addUserKeyword("football")               // user.keywords
+TargetingParams.storeUrl = "https://play.google.com/store/apps/details?id=com.example"
+TargetingParams.addBidderToAccessControlList("appnexus") // bidders allowed to read the data
+```
+
+Anything else OpenRTB carries (app content, user data segments, `app.keywords`) goes through the global OpenRTB config, merged into every request:
+
+```kotlin
+import org.prebid.mobile.BannerAdUnit
+
+val adUnit = BannerAdUnit("prebid-demo-banner-320-50", 320, 50)
+TargetingParams.globalOrtbConfig = """{"app": {"content": {"language": "en"}}}"""
+adUnit.impOrtbConfig = """{"ext": {"gpid": "/1111/home"}}"""   // per impression
+```
+
+## User IDs
+
+```kotlin
+import org.prebid.mobile.api.eid.ExtendedIdProvider
+
+fun registerIds(myIdModule: ExtendedIdProvider) {
+    TargetingParams.sendSharedId = true   // SharedID (pubcid.org), persisted only with TCF purpose 1 consent
+    TargetingParams.externalUserIds = listOf(
+        ExternalUserId("example.com", listOf(ExternalUserId.UniqueId("user-123", atype = 1))),
+    )
+    TargetingParams.registerExtendedIdProvider(myIdModule)   // asked for IDs before every request
+    PrebidMobile.eidsPlacement = EidsPlacement.OPEN_RTB_2_6  // user.eids; OPEN_RTB_2_5: user.ext.eids; COMPATIBLE: both
+}
+```
+
+An `ExtendedIdProvider` has a `providerInfo` (name and version) and `getExtendedIds()`, which returns any
+`ExtendedId`: an `ExternalUserId`, or an OpenRTB 2.6 EID given as JSON (Android `ExtendedId.wrap(json)`, iOS
+`RawExtendedId(json:)`).
+
+- An exception skips the provider for that request.
+- An ID without a source or uid, or from a source already in the request, is left out.
+- `onRegister()` runs when a registration adds the provider, before its IDs are used (not for a second provider with
+  the same name and version). `onUnregister()` runs when the registered one is removed. In Swift they are the
+  optional methods of iOS's `ExtendedIdProvider`.
+
+The demo apps' *Extended ID Provider* example registers one; the request carries its IDs in `user.eids`.
+
+## Location
+
+```kotlin
+PrebidMobile.shareGeoLocation = true   // device.geo: the last known location, only with location permission
+TargetingParams.setUserLatLng(48.85, 2.35)
+TargetingParams.locationDecimalPrecision = 2
+```
+
+The SDK never asks for the permission. `device.geo.country` comes from the SIM, the network or the locale on Android and from the locale on iOS; `PrebidMobile.geoCountryFormat` picks alpha-2 (default) or alpha-3.
+
+## Auction events
+
+```kotlin
+PrebidMobile.eventDelegate = PrebidEventDelegate { request, response ->
+    Log.d("Prebid", response) // the JSON of every auction that got an answer
+}
+```
+
+```swift
+final class AuctionLogger: NSObject, PrebidEventDelegate {
+    func prebidBidRequestDidFinish(requestData: Data?, responseData: Data?) {
+        // the JSON of every auction that got an answer
+    }
+}
+
+let logger = AuctionLogger()
+Prebid.shared.eventDelegate = logger // held weakly: keep the logger
+```
+
+It is called off the main thread. With `PrebidMobileKMP` alone, Swift sets `PrebidMobile.shared.__kmpEventDelegate`,
+with `onBidResponse(request:response:)`.
+
+It gives the raw JSON, the native way. For typed events from the auction to the view (bidder, price, latency, impression, viewability, clicks) on both platforms, use [Ad events](/docs/ad-events).
+
+## Debugging
+
+| Setting | Effect |
+| --- | --- |
+| `PrebidMobile.logLevel` | `VERBOSE` … `ERROR`, or `NONE` |
+| `PrebidMobile.pbsDebug` | Asks Prebid Server for its debug output (`test: 1`) |
+| `PrebidMobile.storedAuctionResponse` | A stored response id: Prebid Server answers with it, no real auction |
+| `PrebidMobile.addStoredBidResponse(bidder, id)` | A stored response for one bidder |
+| `PrebidMobile.addCustomHeader(name, value)` | Extra HTTP header on every request |

@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+xcuserdata/
+DerivedData/
+_ref/
+# Vendor SDKs the iOS adapters compile against: downloaded by scripts/fetch_ios_sdks.sh, not kept in the repository.
+third_party/ios-sdks/*
+!third_party/ios-sdks/README.md
+
+# Rendered by promo/demo-video/render.mjs; the website keeps its own copy in website/static/video.
+promo/demo-video/out/

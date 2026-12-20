@@ -1,0 +1,192 @@
+---
+title: Google Ad Manager
+description: GAM rendering with Prebid Mobile KMP. GAM decides between its ad and Prebid's through the PrebidAppEvent app event, and the SDK renders Prebid's creative.
+---
+
+# Google Ad Manager
+
+With the GAM event handlers, the SDK runs the auction, sends the keywords to GAM, and lets GAM decide:
+
+- **A Prebid line item wins:** its creative sends the `PrebidAppEvent` app event, and the SDK renders Prebid's bid
+  itself (HTML with MRAID, or VAST video).
+- **GAM's own ad wins:** GAM's view is shown.
+
+Add the event handlers module: `prebid-mobile-kmp-gam-event-handlers` on Android, the `PrebidMobileGAMEventHandlers`
+product on iOS ([Installation](./installation)). The ad units are the ones of the [Banner](./banner) and
+[Interstitial & rewarded](./fullscreen) pages, created with an event handler.
+
+## Banner
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.api.rendering.BannerView
+import org.prebid.mobile.eventhandlers.GamBannerEventHandler
+
+val eventHandler = GamBannerEventHandler(activity, "/21808260008/prebid_oxb_320x50_banner", AdSize(320, 50))
+val banner = BannerView(activity, "prebid-demo-banner-320-50", eventHandler)
+container.addView(banner)
+banner.loadAd()
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.AdSize;
+import org.prebid.mobile.api.rendering.BannerView;
+import org.prebid.mobile.eventhandlers.GamBannerEventHandler;
+
+GamBannerEventHandler eventHandler =
+    new GamBannerEventHandler(activity, "/21808260008/prebid_oxb_320x50_banner", new AdSize(320, 50));
+BannerView banner = new BannerView(activity, "prebid-demo-banner-320-50", eventHandler);
+container.addView(banner);
+banner.loadAd();
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import GoogleMobileAds
+import PrebidMobileGAMEventHandlers
+
+let eventHandler = GAMBannerEventHandler(adUnitID: "/21808260008/prebid_oxb_320x50_banner",
+                                         validGADAdSizes: [nsValue(for: AdSizeBanner)])
+// Google Mobile Ads has a BannerView too: name Prebid's with its module.
+let banner = PrebidMobile.BannerView(frame: CGRect(x: 0, y: 0, width: 320, height: 50),
+                                     configID: "prebid-demo-banner-320-50",
+                                     adSize: CGSize(width: 320, height: 50),
+                                     eventHandler: eventHandler)
+parent.addSubview(banner)
+banner.loadAd()
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import GoogleMobileAds;
+@import PrebidMobileGAMEventHandlers;
+
+GAMBannerEventHandler *eventHandler =
+    [[GAMBannerEventHandler alloc] initWithAdUnitID:@"/21808260008/prebid_oxb_320x50_banner"
+                                    validGADAdSizes:@[NSValueFromGADAdSize(GADAdSizeBanner)]];
+BannerView *banner = [[BannerView alloc] initWithFrame:CGRectMake(0, 0, 320, 50)
+                                              configID:@"prebid-demo-banner-320-50"
+                                                adSize:CGSizeMake(320, 50)
+                                          eventHandler:eventHandler];
+[parent addSubview:banner];
+[banner loadAd];
+```
+
+</TabItem>
+</Tabs>
+
+Set the listener or delegate as on the [Banner](./banner#add-a-banner) page.
+
+## Interstitial and rewarded
+
+<Tabs groupId="language" queryString="lang">
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import org.prebid.mobile.api.rendering.InterstitialRenderingAdUnit
+import org.prebid.mobile.api.rendering.RewardedAdUnit
+import org.prebid.mobile.eventhandlers.GamInterstitialEventHandler
+import org.prebid.mobile.eventhandlers.GamRewardedEventHandler
+
+val interstitial = InterstitialRenderingAdUnit(activity, "prebid-demo-display-interstitial-320-480",
+    GamInterstitialEventHandler(activity, "/21808260008/prebid_oxb_html_interstitial"))
+val rewarded = RewardedAdUnit(activity, "prebid-demo-banner-rewarded-time",
+    GamRewardedEventHandler(activity, "/21808260008/prebid_oxb_rewarded_video_test"))
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.prebid.mobile.api.rendering.InterstitialAdUnit;
+import org.prebid.mobile.api.rendering.RewardedAdUnit;
+import org.prebid.mobile.eventhandlers.GamInterstitialEventHandler;
+import org.prebid.mobile.eventhandlers.GamRewardedEventHandler;
+
+InterstitialAdUnit interstitial = new InterstitialAdUnit(activity, "prebid-demo-display-interstitial-320-480",
+    new GamInterstitialEventHandler(activity, "/21808260008/prebid_oxb_html_interstitial"));
+RewardedAdUnit rewarded = new RewardedAdUnit(activity, "prebid-demo-banner-rewarded-time",
+    new GamRewardedEventHandler(activity, "/21808260008/prebid_oxb_rewarded_video_test"));
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import PrebidMobileGAMEventHandlers
+
+let interstitial = InterstitialRenderingAdUnit(
+    configID: "prebid-demo-display-interstitial-320-480",
+    eventHandler: GAMInterstitialEventHandler(adUnitID: "/21808260008/prebid_oxb_html_interstitial"))
+let rewarded = RewardedAdUnit(
+    configID: "prebid-demo-banner-rewarded-time",
+    eventHandler: GAMRewardedAdEventHandler(adUnitID: "/21808260008/prebid_oxb_rewarded_video_test"))
+```
+
+</TabItem>
+<TabItem value="objc" label="Objective-C">
+
+```objc
+@import PrebidMobileGAMEventHandlers;
+
+InterstitialRenderingAdUnit *interstitial = [[InterstitialRenderingAdUnit alloc]
+    initWithConfigID:@"prebid-demo-display-interstitial-320-480"
+        eventHandler:[[GAMInterstitialEventHandler alloc] initWithAdUnitID:@"/21808260008/prebid_oxb_html_interstitial"]];
+RewardedAdUnit *rewarded = [[RewardedAdUnit alloc]
+    initWithConfigID:@"prebid-demo-banner-rewarded-time"
+        eventHandler:[[GAMRewardedAdEventHandler alloc] initWithAdUnitID:@"/21808260008/prebid_oxb_rewarded_video_test"]];
+```
+
+</TabItem>
+</Tabs>
+
+Then load and show them as on the [Interstitial & rewarded](./fullscreen) page. When GAM has no ad for a rewarded unit
+("No ad to show"), the SDK renders Prebid's bid if it has one.
+
+## How the decision works
+
+The arbitration lives in shared code, so it behaves the same on both platforms:
+
+1. Prebid's auction returns a bid; its keywords go into the GAM request.
+2. GAM answers. A Prebid line item's creative sends `PrebidAppEvent` within 600 ms.
+3. App event in time: the SDK renders Prebid's bid. No app event: GAM's ad is shown.
+
+The event handlers keep the class names of Prebid's native modules (`org.prebid.mobile.eventhandlers.Gam…EventHandler`; on iOS `GAMBannerEventHandler`, `GAMInterstitialEventHandler` and `GAMRewardedAdEventHandler`), so existing setups keep resolving them. They need Google Mobile Ads (`play-services-ads` 25.5 on Android, 13.x on iOS).
+
+## GMA Next-Gen SDK (Android)
+
+An app on Google's GMA Next-Gen SDK (`com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk`, tested with 1.2.1) uses `prebid-mobile-kmp-next-gen-event-handlers` instead. The handlers keep the native module's names and work as above, with the same arbitration:
+
+```kotlin title="Android (prebid-mobile-kmp-next-gen-event-handlers)"
+import org.prebid.mobile.AdSize
+import org.prebid.mobile.api.rendering.BannerView
+import org.prebid.mobile.api.rendering.InterstitialRenderingAdUnit
+import org.prebid.mobile.api.rendering.RewardedAdUnit
+import org.prebid.mobile.eventhandlers.nextgen.NextGenBannerEventHandler
+import org.prebid.mobile.eventhandlers.nextgen.NextGenInterstitialEventHandler
+import org.prebid.mobile.eventhandlers.nextgen.NextGenRewardedEventHandler
+
+val banner = BannerView(activity, "prebid-demo-banner-320-50",
+    NextGenBannerEventHandler(activity, "/21808260008/prebid_oxb_320x50_banner", AdSize(320, 50)))
+val interstitial = InterstitialRenderingAdUnit(activity, "prebid-demo-display-interstitial-320-480",
+    NextGenInterstitialEventHandler(activity, "/21808260008/prebid_oxb_html_interstitial"))
+val rewarded = RewardedAdUnit(activity, "prebid-demo-banner-rewarded-time",
+    NextGenRewardedEventHandler(activity, "/21808260008/prebid_oxb_rewarded_video_test"))
+```
+
+`nextGenAdRequestConfiguration` sets up each request before Prebid's keywords are added (content URL, PPID…). With the Original API, pass a Next-Gen request builder (`BannerAdRequest.Builder`, `AdRequest.Builder`, `NativeAdRequest.Builder`…) to `fetchDemand`: the keywords are put on it, as natively. The builder can't remove targeting, so make a new one for each request.
+
+- The Next-Gen SDK and `play-services-ads` can't be in the same app: use this module or the GAM one, not both.
+- One difference from the native handler: when the user earns a rewarded ad's reward, the native handler reports the
+  ad closed at once and again when it closes. Here the app hears `onAdClosed` once, when the ad closes, as with the
+  GAM handler.

@@ -1,0 +1,81 @@
+---
+title: How Prebid works
+description: The ideas behind Prebid Mobile, for a developer new to header bidding - Prebid Server, config ids, targeting keywords, line items, and the Original and Rendering APIs.
+---
+
+# How Prebid works
+
+Prebid Mobile lets many ad buyers bid on each ad slot of your app, before your ad server picks an ad. This page
+explains the pieces once, so the integration pages can be short. If you already use Prebid Mobile, skip to
+[Choosing an integration](./integrations).
+
+## The pieces
+
+| Piece | What it is |
+| --- | --- |
+| **Prebid Server** | A server that runs the auction: it receives one bid request from the app and asks many bidders (demand partners) for bids. You run your own, or use a hosted one |
+| **Account id** | Your account on that Prebid Server: `PrebidMobile.prebidServerAccountId` |
+| **Config id** | The id of a *stored impression* on Prebid Server: which bidders to ask for this slot, and their settings. Each ad unit in the app has one (`prebid-demo-banner-320-50`). The app sends only the id, so bidders change on the server, without an app release |
+| **Ad unit** | An object in the app for one slot: its config id, size and formats. It runs the auction for that slot |
+| **Bid** | A bidder's offer: a price, a creative (HTML, VAST video or native assets) and tracking URLs |
+| **Prebid Cache** | Where Prebid Server keeps the winning creative, so the ad server only has to carry a short id |
+| **Ad server** | Your primary ad server, such as Google Ad Manager, or a mediation SDK such as AdMob or AppLovin MAX. It decides between Prebid's bid and its own demand |
+
+## One auction, step by step
+
+1. The app asks the ad unit for bids: `fetchDemand` or `loadAd`.
+2. The SDK sends one OpenRTB bid request to Prebid Server, with the config id, the device and app information, and
+   what the user consented to.
+3. Prebid Server runs the auction among the bidders of the stored impression, and answers with the winning bid.
+4. The SDK turns the winning bid into **targeting keywords**, short key-value pairs such as:
+
+   | Key | Value |
+   | --- | --- |
+   | `hb_pb` | The price bucket, such as `0.50` |
+   | `hb_bidder` | The winning bidder |
+   | `hb_size` | The creative's size, such as `320x50` |
+   | `hb_cache_id` | Where Prebid Cache keeps the creative |
+
+5. The ad server gets the keywords and compares Prebid's price with its own demand.
+6. If Prebid wins, its creative is rendered, and the win and impression notices go out.
+
+## Line items
+
+The ad server learns about Prebid's bid through **line items**. A Prebid line item is an ad server campaign that
+targets one price bucket, `hb_pb = 0.50` for one, at that price. A set of them, one per bucket, lets the ad server
+compare any Prebid bid with its other demand.
+
+You set up the line items once, in the ad server. Prebid's documentation has the
+[setup for Google Ad Manager](https://docs.prebid.org/adops/step-by-step.html), and for the mediation networks in the
+[AdMob](https://docs.prebid.org/prebid-mobile/modules/rendering/android-sdk-integration-admob.html) and
+[MAX](https://docs.prebid.org/prebid-mobile/modules/rendering/android-sdk-integration-max.html) guides.
+
+## Who renders the ad
+
+The last step, rendering, is where the integration models differ:
+
+- **[Original API](./original-api):** the ad server renders the ad. A Prebid line item's creative, the *Prebid
+  Universal Creative*, fetches the winning creative from Prebid Cache and shows it in the ad server's view. The SDK
+  only adds the keywords to your ad request.
+- **[Rendering API](./banner):** the SDK renders the ad itself, in its own views: HTML with MRAID, VAST video, and
+  [native ads](./native) drawn by your layout. With no ad server, this is *In-App* bidding.
+- **[GAM rendering](./gam):** Google Ad Manager still decides, then hands the slot back to the SDK when a Prebid line
+  item wins, and the SDK renders the bid.
+- **[Mediation](./mediation):** AdMob or MAX runs its waterfall, and calls Prebid's adapter when Prebid's line item
+  wins. The adapter renders the bid.
+
+The Rendering API gives Prebid's own rendering, viewability and video player on both platforms. The Original API
+keeps your ad server in full control of the creative. [Choosing an integration](./integrations) compares the four.
+
+## Words you'll meet
+
+| Word | Meaning |
+| --- | --- |
+| **OpenRTB** | The IAB standard for bid requests and responses that Prebid Server speaks. `ortbConfig` settings are OpenRTB JSON merged into the request |
+| **`imp`** | One impression (slot) in an OpenRTB request: what the ad unit asks for |
+| **Stored request / stored impression** | Settings kept on Prebid Server under an id, merged into each request that names it |
+| **`nurl`, `burl`** | The bid's win and billing URLs: `nurl` is called when the bid wins, `burl` when the ad is shown |
+| **MRAID** | The API an HTML ad uses to talk to the app: expand, resize, close, viewability |
+| **VAST** | The XML format of video ads: media files, tracking events, end cards |
+| **OM SDK** | The IAB Open Measurement SDK, which lets measurement vendors verify viewability: [Measurement](./measurement) |
+| **TCF, GPP, COPPA** | Consent and privacy signals the SDK reads and sends: [Privacy](./privacy) |

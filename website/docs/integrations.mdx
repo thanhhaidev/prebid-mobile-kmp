@@ -1,0 +1,36 @@
+---
+title: Choosing an integration
+sidebar_label: Choosing an integration
+description: The Original API, Prebid rendering, GAM rendering, and AdMob or AppLovin MAX mediation compared.
+---
+
+# Choosing an integration
+
+Every model shares the same [configuration](/docs/), [targeting](/docs/targeting) and [privacy](/docs/privacy) setup, and the same auction code.
+
+| | Original API | Prebid rendering | GAM rendering | AdMob / MAX mediation |
+| --- | --- | --- | --- | --- |
+| **Module** | `prebid-mobile-kmp` | `prebid-mobile-kmp` | `prebid-mobile-kmp-gam-event-handlers` (or `prebid-mobile-kmp-next-gen-event-handlers` on the GMA Next-Gen SDK) / `PrebidMobileGAMEventHandlers` | `prebid-mobile-kmp-admob-adapters`, `prebid-mobile-kmp-max-adapters` / `PrebidMobileAdMobAdapters`, `PrebidMobileMAXAdapters` |
+| **Auction** | Prebid, then your ad server | Prebid | Prebid, then GAM | Prebid inside the mediation waterfall |
+| **Renders** | Your ad server, via the Prebid Universal Creative | The SDK | GAM, or the SDK when Prebid's line item wins | AdMob / MAX, with the SDK rendering Prebid's bid through the adapter |
+| **Ad server setup** | Prebid line items on `hb_*` keys | None | Prebid line items that send the `PrebidAppEvent` app event | Prebid as a custom event / custom network |
+| **Formats** | Banner, interstitial, rewarded, in-stream video, native, multiformat | Banner, interstitial, rewarded, native | Banner, interstitial, rewarded | Banner, interstitial, rewarded, native |
+
+## Which one?
+
+- **No ad server, or Prebid-only demand:** [Prebid rendering](/docs/banner).
+- **Already on Google Ad Manager, keeping your GAM ad objects:** the [Original API](/docs/original-api).
+- **On Google Ad Manager, and letting the SDK render Prebid's creatives:** [GAM rendering](/docs/gam). Better measurement (OM, MRAID, VAST in the SDK) than the Universal Creative.
+- **Monetizing through AdMob or AppLovin MAX:** [mediation](/docs/mediation).
+
+Models can be combined in one app, placement by placement.
+
+## Another ad server
+
+Nothing in the core is tied to GAM, AdMob or MAX. To support another ad server or mediation SDK:
+
+- **Keywords only:** implement `TargetingApplier` for its request type ([Original API](/docs/original-api#other-ad-servers)).
+- **Ad server that decides:** implement `BannerEventHandler`, `InterstitialEventHandler` or `RewardedEventHandler`. For GAM-style app events, wrap the SDK's ad in `AdServerBannerAd` and use `AdServerBannerEventHandler`.
+- **Mediation SDK:** implement `PrebidMediationDelegate`, and an adapter that calls `PrebidMediation.takeBid(responseId, serverParameters)` and renders with `BannerView(context, mediationBid)`, `InterstitialRenderingAdUnit(context, mediationBid)` or `RewardedAdUnit(context, mediationBid)`.
+
+The iOS adapters are written this way in Swift; `samples/swift-typecheck/AdServerUsage.swift` shows the shape.

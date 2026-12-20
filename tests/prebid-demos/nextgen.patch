@@ -1,0 +1,500 @@
+diff --git a/PrebidNextGenDemo/build.gradle b/PrebidNextGenDemo/build.gradle
+index bcccfdb..56a3df1 100644
+--- a/PrebidNextGenDemo/build.gradle
++++ b/PrebidNextGenDemo/build.gradle
+@@ -27,11 +27,11 @@ android {
+ }
+ 
+ dependencies {
+-    implementation "org.prebid:prebid-mobile-sdk:3.5.0"
+-    implementation "org.prebid:prebid-mobile-sdk-next-gen-event-handlers:3.5.0"
++    implementation "io.github.thanhhaidev:prebid-mobile-kmp:1.0.0"
++    implementation "io.github.thanhhaidev:prebid-mobile-kmp-next-gen-event-handlers:1.0.0"
+ 
+     // For testing SNAPSHOT releases
+-    // implementation "org.prebid:prebid-mobile-sdk:$prebidSdkVersionName-SNAPSHOT"
++    // implementation "io.github.thanhhaidev:prebid-mobile-kmp:1.0.0"
+ 
+     // Standard libraries
+     implementation libs.kotlin.stdlib
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/CustomApplication.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/CustomApplication.kt
+index 1a889ae..31ff059 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/CustomApplication.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/CustomApplication.kt
+@@ -37,14 +37,14 @@ class CustomApplication : Application() {
+     override fun onCreate() {
+         super.onCreate()
+         initPrebidSDK()
+-        TargetingParams.setSubjectToGDPR(true)
++        TargetingParams.subjectToGDPR = true
+         Settings.init(this)
+         initNextGenSdk()
+     }
+ 
+     private fun initPrebidSDK() {
+-        PrebidMobile.setPrebidServerAccountId("0689a263-318d-448b-a3d4-b02e8a709d9d")
+-        PrebidMobile.setCustomStatusEndpoint("https://prebid-server-test-j.prebid.org/status")
++        PrebidMobile.prebidServerAccountId = "0689a263-318d-448b-a3d4-b02e8a709d9d"
++        PrebidMobile.customStatusEndpoint = "https://prebid-server-test-j.prebid.org/status"
+         PrebidMobile.initializeSdk(applicationContext, "https://prebid-server-test-j.prebid.org/openrtb2/auction") { status ->
+             if (status == InitializationStatus.SUCCEEDED) {
+                 Log.d(TAG, "SDK initialized successfully!")
+@@ -52,10 +52,9 @@ class CustomApplication : Application() {
+                 Log.e(TAG, "SDK initialization error: $status\n${status.description}")
+             }
+         }
+-        PrebidMobile.setShareGeoLocation(true)
++        PrebidMobile.shareGeoLocation = true
+ 
+-        TargetingParams.setGlobalOrtbConfig(
+-            """
++        TargetingParams.globalOrtbConfig = """
+                 {
+                   "displaymanager": "Google",
+                   "displaymanagerver": "${MobileAds.getVersion()}",
+@@ -66,7 +65,6 @@ class CustomApplication : Application() {
+                   }
+                 }
+             """.trimIndent()
+-        )
+     }
+ 
+     private fun initNextGenSdk() {
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiBanner320x50Activity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiBanner320x50Activity.kt
+index a365e0e..043c704 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiBanner320x50Activity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiBanner320x50Activity.kt
+@@ -64,7 +64,7 @@ class OriginalApiBanner320x50Activity : BaseAdActivity() {
+         // Optional: the activation of the native impression tracker
+         adUnit?.activatePrebidImpressionTracker(adView)
+ 
+-        adUnit?.setAutoRefreshInterval(refreshTimeSeconds)
++        adUnit?.autoRefreshInterval = refreshTimeSeconds
+         adUnit?.fetchDemand(adRequestBuilder) {
+             adView.loadAd(adRequestBuilder.build(), object : AdLoadCallback<BannerAd> {
+                 override fun onAdLoaded(ad: BannerAd) {
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiDisplayBannerMultiSizeActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiDisplayBannerMultiSizeActivity.kt
+index ce2b277..faa8ac8 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiDisplayBannerMultiSizeActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiDisplayBannerMultiSizeActivity.kt
+@@ -61,7 +61,7 @@ class OriginalApiDisplayBannerMultiSizeActivity : BaseAdActivity() {
+         adWrapperView.addView(adView)
+ 
+         adUnit = BannerAdUnit(CONFIG_ID, WIDTH, HEIGHT)
+-        adUnit?.setAutoRefreshInterval(refreshTimeSeconds)
++        adUnit?.autoRefreshInterval = refreshTimeSeconds
+ 
+         val parameters = BannerParameters()
+         parameters.api = listOf(Signals.Api.MRAID_3, Signals.Api.OMID_1)
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerActivity.kt
+index c511867..64755c6 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerActivity.kt
+@@ -70,7 +70,7 @@ class OriginalApiMultiformatBannerActivity : BaseAdActivity() {
+             HEIGHT,
+             EnumSet.of(AdUnitFormat.BANNER, AdUnitFormat.VIDEO)
+         )
+-        adUnit?.setAutoRefreshInterval(refreshTimeSeconds)
++        adUnit?.autoRefreshInterval = refreshTimeSeconds
+ 
+         // 2. Configure parameters
+         val parameters = BannerParameters()
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeInAppActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeInAppActivity.kt
+index 608e8ff..1fd8342 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeInAppActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeInAppActivity.kt
+@@ -69,9 +69,9 @@ class OriginalApiMultiformatBannerVideoNativeInAppActivity : BaseAdActivity() {
+ 
+         // 2. Create PrebidRequest with needed multiformat parameters
+         val prebidRequest = PrebidRequest()
+-        prebidRequest.setBannerParameters(createBannerParameters())
+-        prebidRequest.setVideoParameters(createVideoParameters())
+-        prebidRequest.setNativeParameters(createNativeParameters())
++        prebidRequest.bannerParameters = createBannerParameters()
++        prebidRequest.videoParameters = createVideoParameters()
++        prebidRequest.nativeParameters = createNativeParameters()
+ 
+         // 3. Make a bid request to Prebid Server
+         val requestBuilder = NativeAdRequest.Builder(
+@@ -152,46 +152,46 @@ class OriginalApiMultiformatBannerVideoNativeInAppActivity : BaseAdActivity() {
+         val assets = mutableListOf<NativeAsset>()
+ 
+         val title = NativeTitleAsset()
+-        title.setLength(90)
++        title.length = 90
+         title.isRequired = true
+         assets.add(title)
+ 
+         val icon = NativeImageAsset(20, 20, 20, 20)
+-        icon.imageType = NativeImageAsset.IMAGE_TYPE.ICON
++        icon.imageType = NativeImageAsset.ImageType.ICON
+         icon.isRequired = true
+         assets.add(icon)
+ 
+         val image = NativeImageAsset(200, 200, 200, 200)
+-        image.imageType = NativeImageAsset.IMAGE_TYPE.MAIN
++        image.imageType = NativeImageAsset.ImageType.MAIN
+         image.isRequired = true
+         assets.add(image)
+ 
+         val data = NativeDataAsset()
+         data.len = 90
+-        data.dataType = NativeDataAsset.DATA_TYPE.SPONSORED
++        data.dataType = NativeDataAsset.DataType.SPONSORED
+         data.isRequired = true
+         assets.add(data)
+ 
+         val body = NativeDataAsset()
+         body.isRequired = true
+-        body.dataType = NativeDataAsset.DATA_TYPE.DESC
++        body.dataType = NativeDataAsset.DataType.DESC
+         assets.add(body)
+ 
+         val cta = NativeDataAsset()
+         cta.isRequired = true
+-        cta.dataType = NativeDataAsset.DATA_TYPE.CTATEXT
++        cta.dataType = NativeDataAsset.DataType.CTATEXT
+         assets.add(cta)
+ 
+         val nativeParameters = NativeParameters(assets)
+         nativeParameters.addEventTracker(
+             NativeEventTracker(
+-                NativeEventTracker.EVENT_TYPE.IMPRESSION,
+-                arrayListOf(NativeEventTracker.EVENT_TRACKING_METHOD.IMAGE)
++                NativeEventTracker.EventType.IMPRESSION,
++                arrayListOf(NativeEventTracker.TrackingMethod.IMAGE)
+             )
+         )
+-        nativeParameters.setContextType(NativeAdUnit.CONTEXT_TYPE.SOCIAL_CENTRIC)
+-        nativeParameters.setPlacementType(NativeAdUnit.PLACEMENTTYPE.CONTENT_FEED)
+-        nativeParameters.setContextSubType(NativeAdUnit.CONTEXTSUBTYPE.GENERAL_SOCIAL)
++        nativeParameters.contextType = NativeParameters.ContextType.SOCIAL_CENTRIC
++        nativeParameters.placementType = NativeParameters.PlacementType.CONTENT_FEED
++        nativeParameters.contextSubtype = NativeParameters.ContextSubtype.GENERAL_SOCIAL
+ 
+         return nativeParameters
+     }
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeStylesActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeStylesActivity.kt
+index a44216f..132947e 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeStylesActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiMultiformatBannerVideoNativeStylesActivity.kt
+@@ -54,9 +54,9 @@ class OriginalApiMultiformatBannerVideoNativeStylesActivity : BaseAdActivity() {
+ 
+         // 2. Create PrebidRequest with needed multiformat parameters
+         val prebidRequest = PrebidRequest()
+-        prebidRequest.setBannerParameters(createBannerParameters())
+-        prebidRequest.setVideoParameters(createVideoParameters())
+-        prebidRequest.setNativeParameters(createNativeParameters())
++        prebidRequest.bannerParameters = createBannerParameters()
++        prebidRequest.videoParameters = createVideoParameters()
++        prebidRequest.nativeParameters = createNativeParameters()
+ 
+         // 3. Make a bid request to Prebid Server
+         val requestBuilder = BannerAdRequest.Builder(
+@@ -123,46 +123,46 @@ class OriginalApiMultiformatBannerVideoNativeStylesActivity : BaseAdActivity() {
+         val assets = mutableListOf<NativeAsset>()
+ 
+         val title = NativeTitleAsset()
+-        title.setLength(90)
++        title.length = 90
+         title.isRequired = true
+         assets.add(title)
+ 
+         val icon = NativeImageAsset(20, 20, 20, 20)
+-        icon.imageType = NativeImageAsset.IMAGE_TYPE.ICON
++        icon.imageType = NativeImageAsset.ImageType.ICON
+         icon.isRequired = true
+         assets.add(icon)
+ 
+         val image = NativeImageAsset(200, 200, 200, 200)
+-        image.imageType = NativeImageAsset.IMAGE_TYPE.MAIN
++        image.imageType = NativeImageAsset.ImageType.MAIN
+         image.isRequired = true
+         assets.add(image)
+ 
+         val data = NativeDataAsset()
+         data.len = 90
+-        data.dataType = NativeDataAsset.DATA_TYPE.SPONSORED
++        data.dataType = NativeDataAsset.DataType.SPONSORED
+         data.isRequired = true
+         assets.add(data)
+ 
+         val body = NativeDataAsset()
+         body.isRequired = true
+-        body.dataType = NativeDataAsset.DATA_TYPE.DESC
++        body.dataType = NativeDataAsset.DataType.DESC
+         assets.add(body)
+ 
+         val cta = NativeDataAsset()
+         cta.isRequired = true
+-        cta.dataType = NativeDataAsset.DATA_TYPE.CTATEXT
++        cta.dataType = NativeDataAsset.DataType.CTATEXT
+         assets.add(cta)
+ 
+         val nativeParameters = NativeParameters(assets)
+         nativeParameters.addEventTracker(
+             NativeEventTracker(
+-                NativeEventTracker.EVENT_TYPE.IMPRESSION,
+-                arrayListOf(NativeEventTracker.EVENT_TRACKING_METHOD.IMAGE)
++                NativeEventTracker.EventType.IMPRESSION,
++                arrayListOf(NativeEventTracker.TrackingMethod.IMAGE)
+             )
+         )
+-        nativeParameters.setContextType(NativeAdUnit.CONTEXT_TYPE.SOCIAL_CENTRIC)
+-        nativeParameters.setPlacementType(NativeAdUnit.PLACEMENTTYPE.CONTENT_FEED)
+-        nativeParameters.setContextSubType(NativeAdUnit.CONTEXTSUBTYPE.GENERAL_SOCIAL)
++        nativeParameters.contextType = NativeParameters.ContextType.SOCIAL_CENTRIC
++        nativeParameters.placementType = NativeParameters.PlacementType.CONTENT_FEED
++        nativeParameters.contextSubtype = NativeParameters.ContextSubtype.GENERAL_SOCIAL
+ 
+         return nativeParameters
+     }
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeInAppActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeInAppActivity.kt
+index d671a04..7bfecdf 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeInAppActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeInAppActivity.kt
+@@ -34,9 +34,10 @@ import com.google.common.collect.Lists
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.launch
+ import org.prebid.mobile.NativeAdUnit
++import org.prebid.mobile.NativeParameters
+ import org.prebid.mobile.NativeDataAsset
+ import org.prebid.mobile.NativeEventTracker
+-import org.prebid.mobile.NativeEventTracker.EVENT_TRACKING_METHOD
++import org.prebid.mobile.NativeEventTracker.TrackingMethod
+ import org.prebid.mobile.NativeImageAsset
+ import org.prebid.mobile.NativeTitleAsset
+ import org.prebid.mobile.PrebidNativeAd
+@@ -67,9 +68,9 @@ class OriginalApiNativeInAppActivity : BaseAdActivity() {
+     private fun createAd() {
+         // 1. Create NativeAdUnit
+         adUnit = NativeAdUnit(CONFIG_ID)
+-        adUnit?.setContextType(NativeAdUnit.CONTEXT_TYPE.SOCIAL_CENTRIC)
+-        adUnit?.setPlacementType(NativeAdUnit.PLACEMENTTYPE.CONTENT_FEED)
+-        adUnit?.setContextSubType(NativeAdUnit.CONTEXTSUBTYPE.GENERAL_SOCIAL)
++        adUnit?.setContextType(NativeParameters.ContextType.SOCIAL_CENTRIC)
++        adUnit?.setPlacementType(NativeParameters.PlacementType.CONTENT_FEED)
++        adUnit?.setContextSubType(NativeParameters.ContextSubtype.GENERAL_SOCIAL)
+ 
+         // 2. Add native assets and trackers
+         addNativeAssets(adUnit)
+@@ -176,42 +177,42 @@ class OriginalApiNativeInAppActivity : BaseAdActivity() {
+         // ADD NATIVE ASSETS
+ 
+         val title = NativeTitleAsset()
+-        title.setLength(90)
++        title.length = 90
+         title.isRequired = true
+         adUnit?.addAsset(title)
+ 
+         val icon = NativeImageAsset(20, 20, 20, 20)
+-        icon.imageType = NativeImageAsset.IMAGE_TYPE.ICON
++        icon.imageType = NativeImageAsset.ImageType.ICON
+         icon.isRequired = true
+         adUnit?.addAsset(icon)
+ 
+         val image = NativeImageAsset(200, 200, 200, 200)
+-        image.imageType = NativeImageAsset.IMAGE_TYPE.MAIN
++        image.imageType = NativeImageAsset.ImageType.MAIN
+         image.isRequired = true
+         adUnit?.addAsset(image)
+ 
+         val data = NativeDataAsset()
+         data.len = 90
+-        data.dataType = NativeDataAsset.DATA_TYPE.SPONSORED
++        data.dataType = NativeDataAsset.DataType.SPONSORED
+         data.isRequired = true
+         adUnit?.addAsset(data)
+ 
+         val body = NativeDataAsset()
+         body.isRequired = true
+-        body.dataType = NativeDataAsset.DATA_TYPE.DESC
++        body.dataType = NativeDataAsset.DataType.DESC
+         adUnit?.addAsset(body)
+ 
+         val cta = NativeDataAsset()
+         cta.isRequired = true
+-        cta.dataType = NativeDataAsset.DATA_TYPE.CTATEXT
++        cta.dataType = NativeDataAsset.DataType.CTATEXT
+         adUnit?.addAsset(cta)
+ 
+         // ADD NATIVE EVENT TRACKERS
+         // Image pixels only: in-app native ads (PrebidNativeAd) don't execute JS trackers.
+-        val methods = ArrayList<EVENT_TRACKING_METHOD>()
+-        methods.add(EVENT_TRACKING_METHOD.IMAGE)
++        val methods = ArrayList<TrackingMethod>()
++        methods.add(TrackingMethod.IMAGE)
+         try {
+-            val tracker = NativeEventTracker(NativeEventTracker.EVENT_TYPE.IMPRESSION, methods)
++            val tracker = NativeEventTracker(NativeEventTracker.EventType.IMPRESSION, methods)
+             adUnit?.addEventTracker(tracker)
+         } catch (e: Exception) {
+             e.printStackTrace()
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeStylesActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeStylesActivity.kt
+index 0ddd1a5..41e1486 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeStylesActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/original/OriginalApiNativeStylesActivity.kt
+@@ -9,6 +9,7 @@ import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
+ import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
+ import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+ import org.prebid.mobile.NativeAdUnit
++import org.prebid.mobile.NativeParameters
+ import org.prebid.mobile.NativeDataAsset
+ import org.prebid.mobile.NativeEventTracker
+ import org.prebid.mobile.NativeImageAsset
+@@ -34,9 +35,9 @@ class OriginalApiNativeStylesActivity : BaseAdActivity() {
+     private fun createAd() {
+         // 1. Create Ad unit
+         nativeAdUnit = NativeAdUnit(CONFIG_ID)
+-        nativeAdUnit?.setContextType(NativeAdUnit.CONTEXT_TYPE.SOCIAL_CENTRIC)
+-        nativeAdUnit?.setPlacementType(NativeAdUnit.PLACEMENTTYPE.CONTENT_FEED)
+-        nativeAdUnit?.setContextSubType(NativeAdUnit.CONTEXTSUBTYPE.GENERAL_SOCIAL)
++        nativeAdUnit?.setContextType(NativeParameters.ContextType.SOCIAL_CENTRIC)
++        nativeAdUnit?.setPlacementType(NativeParameters.PlacementType.CONTENT_FEED)
++        nativeAdUnit?.setContextSubType(NativeParameters.ContextSubtype.GENERAL_SOCIAL)
+ 
+         // 2. Configure Native Assets and Trackers
+         addNativeAssets(nativeAdUnit)
+@@ -79,41 +80,41 @@ class OriginalApiNativeStylesActivity : BaseAdActivity() {
+         // ADD ASSETS
+ 
+         val title = NativeTitleAsset()
+-        title.setLength(90)
++        title.length = 90
+         title.isRequired = true
+         adUnit?.addAsset(title)
+ 
+         val icon = NativeImageAsset(20, 20, 20, 20)
+-        icon.imageType = NativeImageAsset.IMAGE_TYPE.ICON
++        icon.imageType = NativeImageAsset.ImageType.ICON
+         icon.isRequired = true
+         adUnit?.addAsset(icon)
+ 
+         val image = NativeImageAsset(200, 200, 200, 200)
+-        image.imageType = NativeImageAsset.IMAGE_TYPE.MAIN
++        image.imageType = NativeImageAsset.ImageType.MAIN
+         image.isRequired = true
+         adUnit?.addAsset(image)
+ 
+         val data = NativeDataAsset()
+         data.len = 90
+-        data.dataType = NativeDataAsset.DATA_TYPE.SPONSORED
++        data.dataType = NativeDataAsset.DataType.SPONSORED
+         data.isRequired = true
+         adUnit?.addAsset(data)
+ 
+         val body = NativeDataAsset()
+         body.isRequired = true
+-        body.dataType = NativeDataAsset.DATA_TYPE.DESC
++        body.dataType = NativeDataAsset.DataType.DESC
+         adUnit?.addAsset(body)
+ 
+         val cta = NativeDataAsset()
+         cta.isRequired = true
+-        cta.dataType = NativeDataAsset.DATA_TYPE.CTATEXT
++        cta.dataType = NativeDataAsset.DataType.CTATEXT
+         adUnit?.addAsset(cta)
+ 
+         // ADD EVENT TRACKERS
+-        val methods = ArrayList<NativeEventTracker.EVENT_TRACKING_METHOD>()
+-        methods.add(NativeEventTracker.EVENT_TRACKING_METHOD.IMAGE)
++        val methods = ArrayList<NativeEventTracker.TrackingMethod>()
++        methods.add(NativeEventTracker.TrackingMethod.IMAGE)
+ 
+-        val tracker = NativeEventTracker(NativeEventTracker.EVENT_TYPE.IMPRESSION, methods)
++        val tracker = NativeEventTracker(NativeEventTracker.EventType.IMPRESSION, methods)
+         adUnit?.addEventTracker(tracker)
+     }
+ 
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiNativeActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiNativeActivity.kt
+index 55c39ed..0093fda 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiNativeActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiNativeActivity.kt
+@@ -37,6 +37,7 @@ import com.google.common.collect.Lists
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.launch
+ import org.prebid.mobile.NativeAdUnit
++import org.prebid.mobile.NativeParameters
+ import org.prebid.mobile.NativeDataAsset
+ import org.prebid.mobile.NativeEventTracker
+ import org.prebid.mobile.NativeImageAsset
+@@ -93,42 +94,42 @@ class RenderingApiNativeActivity : BaseAdActivity() {
+ 
+     private fun configureNativeAdUnit(configId: String = CONFIG_ID): NativeAdUnit {
+         val adUnit = NativeAdUnit(configId)
+-        adUnit.setContextType(NativeAdUnit.CONTEXT_TYPE.SOCIAL_CENTRIC)
+-        adUnit.setPlacementType(NativeAdUnit.PLACEMENTTYPE.CONTENT_FEED)
+-        adUnit.setContextSubType(NativeAdUnit.CONTEXTSUBTYPE.GENERAL_SOCIAL)
++        adUnit.setContextType(NativeParameters.ContextType.SOCIAL_CENTRIC)
++        adUnit.setPlacementType(NativeParameters.PlacementType.CONTENT_FEED)
++        adUnit.setContextSubType(NativeParameters.ContextSubtype.GENERAL_SOCIAL)
+         // Image pixels only: in-app native ads (PrebidNativeAd) don't execute JS trackers.
+-        val methods = ArrayList<NativeEventTracker.EVENT_TRACKING_METHOD>()
+-        methods.add(NativeEventTracker.EVENT_TRACKING_METHOD.IMAGE)
++        val methods = ArrayList<NativeEventTracker.TrackingMethod>()
++        methods.add(NativeEventTracker.TrackingMethod.IMAGE)
+         try {
+-            val tracker = NativeEventTracker(NativeEventTracker.EVENT_TYPE.IMPRESSION, methods)
++            val tracker = NativeEventTracker(NativeEventTracker.EventType.IMPRESSION, methods)
+             adUnit.addEventTracker(tracker)
+         } catch (e: Exception) {
+             e.printStackTrace()
+         }
+         val title = NativeTitleAsset()
+-        title.setLength(90)
++        title.length = 90
+         title.isRequired = true
+         adUnit.addAsset(title)
+         val icon = NativeImageAsset(20, 20, 20, 20)
+-        icon.imageType = NativeImageAsset.IMAGE_TYPE.ICON
++        icon.imageType = NativeImageAsset.ImageType.ICON
+         icon.isRequired = true
+         adUnit.addAsset(icon)
+         val image = NativeImageAsset(200, 200, 200, 200)
+-        image.imageType = NativeImageAsset.IMAGE_TYPE.MAIN
++        image.imageType = NativeImageAsset.ImageType.MAIN
+         image.isRequired = true
+         adUnit.addAsset(image)
+         val data = NativeDataAsset()
+         data.len = 90
+-        data.dataType = NativeDataAsset.DATA_TYPE.SPONSORED
++        data.dataType = NativeDataAsset.DataType.SPONSORED
+         data.isRequired = true
+         adUnit.addAsset(data)
+         val body = NativeDataAsset()
+         body.isRequired = true
+-        body.dataType = NativeDataAsset.DATA_TYPE.DESC
++        body.dataType = NativeDataAsset.DataType.DESC
+         adUnit.addAsset(body)
+         val cta = NativeDataAsset()
+         cta.isRequired = true
+-        cta.dataType = NativeDataAsset.DATA_TYPE.CTATEXT
++        cta.dataType = NativeDataAsset.DataType.CTATEXT
+         adUnit.addAsset(cta)
+         return adUnit
+     }
+diff --git a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiVideoRewardedActivity.kt b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiVideoRewardedActivity.kt
+index 2df5f32..067687e 100644
+--- a/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiVideoRewardedActivity.kt
++++ b/PrebidNextGenDemo/src/main/java/org/prebid/mobile/prebidnextgendemo/activities/ads/rendering/RenderingApiVideoRewardedActivity.kt
+@@ -22,7 +22,7 @@ import org.prebid.mobile.api.rendering.RewardedAdUnit
+ import org.prebid.mobile.api.rendering.listeners.RewardedAdUnitListener
+ import org.prebid.mobile.eventhandlers.nextgen.NextGenRewardedEventHandler
+ import org.prebid.mobile.prebidnextgendemo.activities.BaseAdActivity
+-import org.prebid.mobile.rendering.interstitial.rewarded.Reward
++import org.prebid.mobile.Reward
+ 
+ class RenderingApiVideoRewardedActivity : BaseAdActivity() {
+ 
+diff --git a/settings.gradle b/settings.gradle
+index 1c2526e..d7011f7 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -29,6 +29,7 @@ dependencyResolutionManagement {
+     repositories {
+         google()
+         mavenCentral()
++        mavenLocal() // Prebid Mobile KMP, until its first release is on Maven Central
+         maven {
+             name = "Central Portal Snapshots"
+             url = uri("https://central.sonatype.com/repository/maven-snapshots/")

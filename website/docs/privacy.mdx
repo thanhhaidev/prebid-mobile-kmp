@@ -1,0 +1,56 @@
+---
+title: Privacy
+description: GDPR (TCF), US privacy, GPP and COPPA signals, device identifiers and what Prebid Mobile KMP reads on its own.
+---
+
+# Privacy
+
+The SDK reads the consent signals a consent management platform (CMP) stores, adds them to every request, and only reads device identifiers when the rules allow it. These rules are shared code, so they are the same on Android and iOS.
+
+## Signals the SDK reads
+
+From the IAB keys in `SharedPreferences` (Android) or `UserDefaults` (iOS):
+
+| Key | Goes to |
+| --- | --- |
+| `IABTCF_gdprApplies` | `regs.ext.gdpr` |
+| `IABTCF_TCString` | `user.ext.consent` |
+| `IABTCF_PurposeConsents` | Whether device identifiers may be read (purpose 1) |
+| `IABUSPrivacy_String` | `regs.ext.us_privacy` |
+| `IABGPP_HDR_GppString`, `IABGPP_GppSID` | `regs.gpp`, `regs.gpp_sid` |
+
+## Overrides
+
+```kotlin
+TargetingParams.subjectToGDPR = true             // instead of IABTCF_gdprApplies
+TargetingParams.gdprConsentString = "CP…"        // instead of IABTCF_TCString
+TargetingParams.purposeConsents = "1111111111"   // instead of IABTCF_PurposeConsents
+TargetingParams.subjectToCOPPA = true            // regs.coppa
+```
+
+In Swift, with `import PrebidMobile`, these are `Bool?` as in the native iOS SDK: `Targeting.shared.subjectToGDPR = true`.
+
+## Device identifiers
+
+The advertising id (Android) or IDFA (iOS) and the SharedID are used only when the device-access rule allows it, the same rule as Prebid's Android SDK:
+
+- Purpose 1 consent given: allowed.
+- No purpose 1 answer, and GDPR doesn't apply (or is unknown): allowed.
+- GDPR applies without purpose 1 consent: not allowed.
+- `TargetingParams.trustGDPRApplies = true` lets "GDPR doesn't apply" alone allow it.
+
+On Android the SDK reads the advertising id in the background when it is initialized, if the consent stored by then allows it, and otherwise with the first bid request. It is sent only when the rule allows it at that request.
+
+On Android the SDK also saves the web view's user agent between launches, so the first bid request doesn't wait for WebView to start. It does so only while the same rule allows it, and removes the saved value when it no longer does.
+
+On iOS the IDFA is read only once App Tracking Transparency has authorized it; the SDK never shows the ATT prompt. `device.lmt` reflects limit ad tracking on both platforms.
+
+## Location
+
+Location is sent only with `PrebidMobile.shareGeoLocation = true` **and** the app's location permission; the SDK never requests it.
+
+## Ad events
+
+The [ad event stream](/docs/ad-events) follows the same signals: no events under COPPA, and where GDPR applies, only
+with TCF purpose 7 ("Measure advertising performance") by consent or legitimate interest. Events carry no device
+identifier and stay in the app.

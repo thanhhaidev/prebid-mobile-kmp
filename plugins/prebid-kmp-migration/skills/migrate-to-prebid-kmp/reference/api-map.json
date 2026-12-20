@@ -1,0 +1,2237 @@
+{
+ "_generated_by": "scripts/build_migration_plugin_data.py in the Prebid Mobile KMP repository; do not edit",
+ "android": {
+  "class_notes": {
+   "BidResponseCache": "`PrebidMediation.takeBid(responseId, PrebidMediation.keywords(responseId))`",
+   "CONTEXTSUBTYPE": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "CONTEXT_TYPE": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "DATA_TYPE": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "EVENT_TRACKING_METHOD": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "EVENT_TYPE": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "ExtendedIdProvider": "`override val providerInfo` (a property, as on iOS). Java implementations are unchanged",
+   "Float": "`setUserLatLng(Double, Double)`",
+   "IMAGE_TYPE": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "LogLevel": "`LogLevel` (`org.prebid.mobile`)",
+   "NativeAdProvider": "`PrebidMediation.nativeAd(extras.getString(NativeAdUnit.BUNDLE_KEY_CACHE_ID))` (`org.prebid.mobile.api.mediation`), which also reports the win event",
+   "NativeAdUnit": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "NativeData": "`type` is the OpenRTB number, as on iOS: `NativeData.Type.getFromTypeNumber(nativeData.type)`, `NativeImage.Type.getTypeFromNumber(nativeImage.type)`. The two enums keep their names and entries",
+   "NativeDataAsset": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "NativeEventTracker": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "NativeImage": "`type` is the OpenRTB number, as on iOS: `NativeData.Type.getFromTypeNumber(nativeData.type)`, `NativeImage.Type.getTypeFromNumber(nativeImage.type)`. The two enums keep their names and entries",
+   "NativeImageAsset": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "OnCompleteListener": "`resultCode: ResultCode`: never null here",
+   "PLACEMENTTYPE": "`NativeDataAsset.DataType`, `NativeParameters.ContextType`, `NativeParameters.ContextSubtype`, `NativeParameters.PlacementType`, `NativeImageAsset.ImageType`, `NativeEventTracker.EventType`, `NativeEventTracker.TrackingMethod`, in the same order; the entries keep their names",
+   "PrebidMobile": "`LogLevel` (`org.prebid.mobile`)",
+   "ResultCode": "`resultCode: ResultCode`: never null here",
+   "TargetingParams": "`setUserLatLng(Double, Double)`",
+   "Type": "`type` is the OpenRTB number, as on iOS: `NativeData.Type.getFromTypeNumber(nativeData.type)`, `NativeImage.Type.getTypeFromNumber(nativeImage.type)`. The two enums keep their names and entries"
+  },
+  "coverage": {
+   "members": 801,
+   "members_covered": 754,
+   "members_percent": 94.1,
+   "types": 96,
+   "types_covered": 89,
+   "types_percent": 92.7
+  },
+  "kmp_classes": {
+   "AdEvent": [
+    "org.prebid.mobile.events"
+   ],
+   "AdEventApi": [
+    "org.prebid.mobile.events"
+   ],
+   "AdEventFormat": [
+    "org.prebid.mobile.events"
+   ],
+   "AdEventListener": [
+    "org.prebid.mobile.events"
+   ],
+   "AdEventStage": [
+    "org.prebid.mobile.events"
+   ],
+   "AdEventType": [
+    "org.prebid.mobile.events"
+   ],
+   "AdEvents": [
+    "org.prebid.mobile.events"
+   ],
+   "AdException": [
+    "org.prebid.mobile.api.exceptions"
+   ],
+   "AdExpirationListener": [
+    "org.prebid.mobile"
+   ],
+   "AdManagerRequestConfiguration": [
+    "org.prebid.mobile.eventhandlers"
+   ],
+   "AdMobMediationBannerUtils": [
+    "org.prebid.mobile.admob"
+   ],
+   "AdMobMediationInterstitialUtils": [
+    "org.prebid.mobile.admob"
+   ],
+   "AdMobMediationRewardedUtils": [
+    "org.prebid.mobile.admob"
+   ],
+   "AdPosition": [
+    "org.prebid.mobile"
+   ],
+   "AdServerAdListener": [
+    "org.prebid.mobile"
+   ],
+   "AdServerBannerAd": [
+    "org.prebid.mobile"
+   ],
+   "AdServerBannerAdFactory": [
+    "org.prebid.mobile"
+   ],
+   "AdServerBannerEventHandler": [
+    "org.prebid.mobile"
+   ],
+   "AdServerFullScreenAd": [
+    "org.prebid.mobile"
+   ],
+   "AdServerFullScreenAdFactory": [
+    "org.prebid.mobile"
+   ],
+   "AdServerInterstitialEventHandler": [
+    "org.prebid.mobile"
+   ],
+   "AdSize": [
+    "org.prebid.mobile"
+   ],
+   "AdUnit": [
+    "org.prebid.mobile"
+   ],
+   "AdUnitFormat": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.data"
+   ],
+   "AdViewUtils": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.addendum"
+   ],
+   "BannerAdUnit": [
+    "org.prebid.mobile"
+   ],
+   "BannerEventHandler": [
+    "org.prebid.mobile"
+   ],
+   "BannerEventListener": [
+    "org.prebid.mobile"
+   ],
+   "BannerParameters": [
+    "org.prebid.mobile"
+   ],
+   "BannerVideoListener": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.listeners"
+   ],
+   "BannerView": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering"
+   ],
+   "BannerViewListener": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.listeners"
+   ],
+   "BidInfo": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.data"
+   ],
+   "BidResponse": [
+    "org.prebid.mobile"
+   ],
+   "CacheManager": [
+    "org.prebid.mobile"
+   ],
+   "ContentObject": [
+    "org.prebid.mobile"
+   ],
+   "DataObject": [
+    "org.prebid.mobile"
+   ],
+   "EidsPlacement": [
+    "org.prebid.mobile"
+   ],
+   "ExtendedId": [
+    "org.prebid.mobile.api.eid"
+   ],
+   "ExtendedIdProvider": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.eid"
+   ],
+   "ExternalUserId": [
+    "org.prebid.mobile"
+   ],
+   "FetchDemandResult": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.data"
+   ],
+   "GamBannerEventHandler": [
+    "org.prebid.mobile.eventhandlers"
+   ],
+   "GamInterstitialEventHandler": [
+    "org.prebid.mobile.eventhandlers"
+   ],
+   "GamRewardedEventHandler": [
+    "org.prebid.mobile.eventhandlers"
+   ],
+   "GamUtils": [
+    "org.prebid.mobile.eventhandlers.utils"
+   ],
+   "GeoCountryFormat": [
+    "org.prebid.mobile"
+   ],
+   "Host": [
+    "org.prebid.mobile"
+   ],
+   "InStreamVideoAdUnit": [
+    "org.prebid.mobile"
+   ],
+   "InitializationStatus": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.data"
+   ],
+   "InterstitialAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering"
+   ],
+   "InterstitialAdUnitListener": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.listeners"
+   ],
+   "InterstitialEventHandler": [
+    "org.prebid.mobile"
+   ],
+   "InterstitialEventListener": [
+    "org.prebid.mobile"
+   ],
+   "InterstitialRenderingAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering"
+   ],
+   "LogLevel": [
+    "org.prebid.mobile"
+   ],
+   "LogUtil": [
+    "org.prebid.mobile"
+   ],
+   "MaxMediationBannerUtils": [
+    "com.applovin.mediation.adapters.prebid.utils"
+   ],
+   "MaxMediationInterstitialUtils": [
+    "com.applovin.mediation.adapters.prebid.utils"
+   ],
+   "MaxMediationRewardedUtils": [
+    "com.applovin.mediation.adapters.prebid.utils"
+   ],
+   "MediationBannerAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationBaseAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationBaseFullScreenAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationBid": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationBidResult": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationError": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationInterstitialAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationNativeAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationRewardedAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "MediationRewardedVideoAdUnit": [
+    "org.prebid.mobile.api.mediation"
+   ],
+   "NativeAdMarkup": [
+    "org.prebid.mobile"
+   ],
+   "NativeAdMarkupAsset": [
+    "org.prebid.mobile"
+   ],
+   "NativeAdUnit": [
+    "org.prebid.mobile"
+   ],
+   "NativeAsset": [
+    "org.prebid.mobile"
+   ],
+   "NativeData": [
+    "org.prebid.mobile"
+   ],
+   "NativeDataAsset": [
+    "org.prebid.mobile"
+   ],
+   "NativeEventTracker": [
+    "org.prebid.mobile"
+   ],
+   "NativeEventTrackerResponse": [
+    "org.prebid.mobile"
+   ],
+   "NativeImage": [
+    "org.prebid.mobile"
+   ],
+   "NativeImageAsset": [
+    "org.prebid.mobile"
+   ],
+   "NativeLink": [
+    "org.prebid.mobile"
+   ],
+   "NativeParameters": [
+    "org.prebid.mobile"
+   ],
+   "NativeTitle": [
+    "org.prebid.mobile"
+   ],
+   "NativeTitleAsset": [
+    "org.prebid.mobile"
+   ],
+   "NextGenAdRequestConfiguration": [
+    "org.prebid.mobile.eventhandlers.nextgen"
+   ],
+   "NextGenBannerEventHandler": [
+    "org.prebid.mobile.eventhandlers.nextgen"
+   ],
+   "NextGenInterstitialEventHandler": [
+    "org.prebid.mobile.eventhandlers.nextgen"
+   ],
+   "NextGenRewardedEventHandler": [
+    "org.prebid.mobile.eventhandlers.nextgen"
+   ],
+   "OnCompleteListener": [
+    "org.prebid.mobile"
+   ],
+   "OnFetchCompleteListener": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation.listeners"
+   ],
+   "OnFetchDemandResult": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.original"
+   ],
+   "PbFindSizeError": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.addendum"
+   ],
+   "PlatformContext": [
+    "org.prebid.mobile"
+   ],
+   "PlatformJsonObject": [
+    "org.prebid.mobile"
+   ],
+   "PlatformView": [
+    "org.prebid.mobile"
+   ],
+   "PluginAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PluginBid": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PluginCapability": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.plugin"
+   ],
+   "PluginEventListener": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PluginEventSupport": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PluginInterstitialController": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PluginInterstitialListener": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PluginRegistry": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.plugin"
+   ],
+   "Position": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.data"
+   ],
+   "PrebidAdError": [
+    "org.prebid.mobile"
+   ],
+   "PrebidAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.original"
+   ],
+   "PrebidBannerAdapter": [
+    "org.prebid.mobile.admob"
+   ],
+   "PrebidBaseAdapter": [
+    "org.prebid.mobile.admob"
+   ],
+   "PrebidBid": [
+    "org.prebid.mobile"
+   ],
+   "PrebidEventDelegate": [
+    "org.prebid.mobile"
+   ],
+   "PrebidInterstitialAdapter": [
+    "org.prebid.mobile.admob"
+   ],
+   "PrebidLogger": [
+    "org.prebid.mobile"
+   ],
+   "PrebidMaxMediationAdapter": [
+    "com.applovin.mediation.adapters"
+   ],
+   "PrebidMediation": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "PrebidMediationDelegate": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.mediation"
+   ],
+   "PrebidMobile": [
+    "org.prebid.mobile"
+   ],
+   "PrebidMobilePluginRegister": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PrebidMobilePluginRenderer": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.pluginrenderer"
+   ],
+   "PrebidNativeAd": [
+    "org.prebid.mobile"
+   ],
+   "PrebidNativeAdEventListener": [
+    "org.prebid.mobile"
+   ],
+   "PrebidNativeAdListener": [
+    "org.prebid.mobile"
+   ],
+   "PrebidNativeAdMapper": [
+    "org.prebid.mobile.admob"
+   ],
+   "PrebidNativeAdapter": [
+    "org.prebid.mobile.admob"
+   ],
+   "PrebidPluginInfo": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.plugin"
+   ],
+   "PrebidRequest": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.original"
+   ],
+   "PrebidRewardedAdapter": [
+    "org.prebid.mobile.admob"
+   ],
+   "RenderingAds": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering"
+   ],
+   "ResultCode": [
+    "org.prebid.mobile"
+   ],
+   "Reward": [
+    "org.prebid.mobile"
+   ],
+   "RewardedAdUnit": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering"
+   ],
+   "RewardedAdUnitListener": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.rendering.listeners"
+   ],
+   "RewardedEventHandler": [
+    "org.prebid.mobile"
+   ],
+   "RewardedEventListener": [
+    "org.prebid.mobile"
+   ],
+   "RewardedVideoAdUnit": [
+    "org.prebid.mobile"
+   ],
+   "SdkInitializationListener": [
+    "org.prebid.mobile"
+   ],
+   "Signals": [
+    "org.prebid.mobile"
+   ],
+   "TargetingApplier": [
+    "org.prebid.mobile"
+   ],
+   "TargetingAppliers": [
+    "org.prebid.mobile"
+   ],
+   "TargetingParams": [
+    "org.prebid.mobile"
+   ],
+   "Util": [
+    "org.prebid.mobile"
+   ],
+   "VideoParameters": [
+    "org.prebid.mobile"
+   ],
+   "VideoPlacementType": [
+    "org.prebid.mobile",
+    "org.prebid.mobile.api.data"
+   ]
+  },
+  "kotlin": {
+   "functions": {
+    "activateInterstitialPrebidImpressionTracker": [
+     "AdUnit",
+     "PrebidAdUnit"
+    ],
+    "activatePrebidImpressionTracker": [
+     "AdUnit",
+     "PrebidAdUnit"
+    ],
+    "add": [
+     "PluginRegistry"
+    ],
+    "addAdditionalSize": [
+     "BannerAdUnit"
+    ],
+    "addAdditionalSizes": [
+     "BannerView",
+     "MediationBannerAdUnit"
+    ],
+    "addAppKeyword": [
+     "TargetingParams"
+    ],
+    "addAppKeywords": [
+     "TargetingParams"
+    ],
+    "addAsset": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit",
+     "NativeParameters"
+    ],
+    "addBidderToAccessControlList": [
+     "TargetingParams"
+    ],
+    "addCategory": [
+     "ContentObject"
+    ],
+    "addCustomHeader": [
+     "PrebidMobile"
+    ],
+    "addData": [
+     "ContentObject",
+     "PrebidNativeAd"
+    ],
+    "addEventTracker": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit",
+     "NativeParameters"
+    ],
+    "addExtData": [
+     "TargetingParams"
+    ],
+    "addExternalUserId": [
+     "TargetingParams"
+    ],
+    "addImage": [
+     "PrebidNativeAd"
+    ],
+    "addListener": [
+     "AdEvents"
+    ],
+    "addMime": [
+     "NativeImageAsset"
+    ],
+    "addSegment": [
+     "DataObject"
+    ],
+    "addStoredBidResponse": [
+     "PrebidMobile"
+    ],
+    "addTitle": [
+     "PrebidNativeAd"
+    ],
+    "addUserData": [
+     "TargetingParams"
+    ],
+    "addUserKeyword": [
+     "TargetingParams"
+    ],
+    "addUserKeywords": [
+     "TargetingParams"
+    ],
+    "androidUri": [
+     "Util"
+    ],
+    "apply": [
+     "TargetingApplier"
+    ],
+    "assignNativeAssetID": [
+     "PrebidMobile"
+    ],
+    "banner": [
+     "RenderingAds"
+    ],
+    "body": [
+     "NativeDataAsset",
+     "NativeImageAsset",
+     "NativeTitleAsset"
+    ],
+    "call": [
+     "PluginRegistry"
+    ],
+    "canPerformRefresh": [
+     "AdMobMediationBannerUtils",
+     "AdMobMediationInterstitialUtils",
+     "AdMobMediationRewardedUtils",
+     "MaxMediationBannerUtils",
+     "MaxMediationInterstitialUtils",
+     "MaxMediationRewardedUtils",
+     "PrebidMediationDelegate"
+    ],
+    "checkGoogleMobileAdsCompatibility": [
+     "PrebidMobile"
+    ],
+    "checkGoogleMobileAdsNextGenCompatibility": [
+     "PrebidMobile"
+    ],
+    "clear": [
+     "BannerView",
+     "BidResponse",
+     "CacheManager"
+    ],
+    "clearAccessControlList": [
+     "TargetingParams"
+    ],
+    "clearAppKeywords": [
+     "TargetingParams"
+    ],
+    "clearCustomHeaders": [
+     "PrebidMobile"
+    ],
+    "clearDataList": [
+     "ContentObject"
+    ],
+    "clearExtData": [
+     "TargetingParams"
+    ],
+    "clearExternalUserIds": [
+     "TargetingParams"
+    ],
+    "clearStoredBidResponses": [
+     "PrebidMobile"
+    ],
+    "clearUserData": [
+     "TargetingParams"
+    ],
+    "clearUserKeywords": [
+     "TargetingParams"
+    ],
+    "configure": [
+     "AdManagerRequestConfiguration",
+     "NextGenAdRequestConfiguration"
+    ],
+    "contains": [
+     "PluginRegistry"
+    ],
+    "containsPlugin": [
+     "PrebidMobile",
+     "PrebidMobilePluginRegister"
+    ],
+    "containsPluginRenderer": [
+     "PrebidMobile"
+    ],
+    "create": [
+     "AdServerBannerAdFactory",
+     "AdServerFullScreenAdFactory",
+     "PrebidNativeAd"
+    ],
+    "createBannerView": [
+     "PrebidMobilePluginRenderer"
+    ],
+    "createCustomHost": [
+     "Host"
+    ],
+    "createInterstitialController": [
+     "PrebidMobilePluginRenderer"
+    ],
+    "createPlayer": [
+     "BannerView",
+     "BidResponse"
+    ],
+    "createSurface": [
+     "BannerView",
+     "BidResponse"
+    ],
+    "debug": [
+     "LogUtil"
+    ],
+    "destroy": [
+     "AdServerBannerAd",
+     "AdServerBannerEventHandler",
+     "AdServerFullScreenAd",
+     "AdServerInterstitialEventHandler",
+     "AdUnit",
+     "BannerEventHandler",
+     "BannerView",
+     "BidResponse",
+     "GamBannerEventHandler",
+     "GamInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "InterstitialAdUnit",
+     "InterstitialEventHandler",
+     "InterstitialRenderingAdUnit",
+     "MediationBaseAdUnit",
+     "MediationNativeAdUnit",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler",
+     "PluginInterstitialController",
+     "PrebidAdUnit",
+     "RewardedAdUnit",
+     "RewardedEventHandler"
+    ],
+    "didPrebidWin": [
+     "GamUtils"
+    ],
+    "download": [
+     "PrebidNativeAdMapper"
+    ],
+    "e": [
+     "LogUtil"
+    ],
+    "equals": [
+     "AdException",
+     "ContentObject",
+     "DataObject",
+     "PrebidPluginInfo",
+     "Reward",
+     "Signals"
+    ],
+    "error": [
+     "LogUtil"
+    ],
+    "failure": [
+     "AdViewUtils"
+    ],
+    "fetchDemand": [
+     "AdUnit",
+     "MediationBaseAdUnit",
+     "MediationNativeAdUnit",
+     "PrebidAdUnit"
+    ],
+    "fetchDemandBidInfo": [
+     "AdUnit",
+     "MediationBaseAdUnit",
+     "MediationNativeAdUnit"
+    ],
+    "findNative": [
+     "AdViewUtils"
+    ],
+    "findPrebidCreativeSize": [
+     "AdViewUtils"
+    ],
+    "friendlyObstructions": [
+     "BannerView",
+     "BidResponse"
+    ],
+    "from": [
+     "NativeAdMarkupAsset",
+     "NativeLink"
+    ],
+    "fromJson": [
+     "NativeAdMarkup"
+    ],
+    "fromResultCode": [
+     "FetchDemandResult"
+    ],
+    "fromString": [
+     "Position"
+    ],
+    "generateInstreamUriForGam": [
+     "Util"
+    ],
+    "get": [
+     "",
+     "CacheManager"
+    ],
+    "getActive": [
+     "PluginRegistry"
+    ],
+    "getActiveEntries": [
+     "PluginRegistry"
+    ],
+    "getAdapterVersion": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "getAdditionalSizes": [
+     "BannerView"
+    ],
+    "getAmount": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "getAutoRefreshDelayInMs": [
+     "BannerView"
+    ],
+    "getDeviceAccessConsent": [
+     "TargetingParams"
+    ],
+    "getDrawable": [
+     "PrebidNativeAdMapper"
+    ],
+    "getExtObject": [
+     "NativeEventTracker"
+    ],
+    "getExtendedIds": [
+     "ExtendedIdProvider",
+     "TargetingParams"
+    ],
+    "getFromTypeNumber": [
+     "NativeData"
+    ],
+    "getIncludeBidderKeysFlag": [
+     "PrebidMobile"
+    ],
+    "getIncludeWinnersFlag": [
+     "PrebidMobile"
+    ],
+    "getJson": [
+     "ExtendedId",
+     "ExternalUserId"
+    ],
+    "getJsonObject": [
+     "ContentObject",
+     "DataObject",
+     "NativeAsset"
+    ],
+    "getLabel": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "getLogLevel": [
+     "LogUtil"
+    ],
+    "getNativeRequestObject": [
+     "NativeAdUnit"
+    ],
+    "getNumberFromType": [
+     "NativeData",
+     "NativeImage"
+    ],
+    "getPurposeConsent": [
+     "TargetingParams"
+    ],
+    "getRegistry": [
+     "PluginCapability"
+    ],
+    "getSDKVersionInfo": [
+     "PrebidBaseAdapter"
+    ],
+    "getScale": [
+     "PrebidNativeAdMapper"
+    ],
+    "getSdkVersion": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "getTimeoutModified": [
+     "PrebidMobile"
+    ],
+    "getTypeFromNumber": [
+     "NativeImage"
+    ],
+    "getUri": [
+     "PrebidNativeAdMapper"
+    ],
+    "getUserKeywordsSet": [
+     "TargetingParams"
+    ],
+    "getVersionInfo": [
+     "PrebidBaseAdapter"
+    ],
+    "handleClick": [
+     "PrebidNativeAdMapper"
+    ],
+    "handleGamCustomTargetingUpdate": [
+     "GamUtils"
+    ],
+    "handleKeywordsUpdate": [
+     "AdMobMediationBannerUtils",
+     "AdMobMediationInterstitialUtils",
+     "AdMobMediationRewardedUtils",
+     "MaxMediationBannerUtils",
+     "MaxMediationInterstitialUtils",
+     "MaxMediationRewardedUtils",
+     "PrebidMediationDelegate"
+    ],
+    "hashCode": [
+     "AdException",
+     "ContentObject",
+     "DataObject",
+     "PrebidPluginInfo",
+     "Reward",
+     "Signals"
+    ],
+    "identify": [
+     "PluginRegistry"
+    ],
+    "info": [
+     "LogUtil"
+    ],
+    "initialize": [
+     "PrebidBaseAdapter",
+     "PrebidMaxMediationAdapter"
+    ],
+    "initializeSdk": [
+     "PrebidMobile"
+    ],
+    "interstitial": [
+     "RenderingAds"
+    ],
+    "iosUri": [
+     "Util"
+    ],
+    "isAllowedAccessDeviceData": [
+     "TargetingParams"
+    ],
+    "isOnScreen": [
+     "PrebidMediation"
+    ],
+    "isSupportRenderingFor": [
+     "PrebidMobilePluginRenderer"
+    ],
+    "isValid": [
+     "CacheManager"
+    ],
+    "keywords": [
+     "PrebidMediation"
+    ],
+    "load": [
+     "AdServerBannerAd",
+     "AdServerFullScreenAd",
+     "GamBannerEventHandler",
+     "GamInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler",
+     "PrebidNativeAdMapper"
+    ],
+    "loadAd": [
+     "BannerView",
+     "BidResponse",
+     "InterstitialAdUnit",
+     "InterstitialRenderingAdUnit",
+     "RewardedAdUnit"
+    ],
+    "loadAdViewAd": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "loadBannerAd": [
+     "PrebidBannerAdapter"
+    ],
+    "loadInterstitialAd": [
+     "PrebidInterstitialAdapter",
+     "PrebidMaxMediationAdapter"
+    ],
+    "loadNativeAd": [
+     "PrebidMaxMediationAdapter",
+     "PrebidNativeAdapter"
+    ],
+    "loadRewardedAd": [
+     "PrebidMaxMediationAdapter",
+     "PrebidRewardedAdapter"
+    ],
+    "log": [
+     "PrebidLogger"
+    ],
+    "mapToVideoPlacementType": [
+     "VideoPlacementType"
+    ],
+    "nativeAd": [
+     "PrebidMediation"
+    ],
+    "onAdClicked": [
+     "BannerEventListener",
+     "BannerView",
+     "BannerViewListener",
+     "BidResponse",
+     "GamBannerEventHandler",
+     "InterstitialAdUnit",
+     "InterstitialAdUnitListener",
+     "InterstitialEventListener",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler",
+     "PluginInterstitialListener",
+     "PrebidBannerAdapter",
+     "PrebidInterstitialAdapter",
+     "PrebidMaxMediationAdapter",
+     "PrebidNativeAdEventListener",
+     "PrebidNativeAdMapper",
+     "PrebidRewardedAdapter",
+     "RewardedAdUnit",
+     "RewardedAdUnitListener"
+    ],
+    "onAdClosed": [
+     "BannerEventListener",
+     "BannerView",
+     "BannerViewListener",
+     "BidResponse",
+     "GamBannerEventHandler",
+     "InterstitialAdUnit",
+     "InterstitialAdUnitListener",
+     "InterstitialEventListener",
+     "PluginInterstitialListener",
+     "PrebidBannerAdapter",
+     "PrebidInterstitialAdapter",
+     "PrebidMaxMediationAdapter",
+     "PrebidRewardedAdapter",
+     "RewardedAdUnit",
+     "RewardedAdUnitListener"
+    ],
+    "onAdDismissedFullScreenContent": [
+     "GamBannerEventHandler",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler"
+    ],
+    "onAdDisplayed": [
+     "BannerView",
+     "BannerViewListener",
+     "BidResponse",
+     "InterstitialAdUnit",
+     "InterstitialAdUnitListener",
+     "InterstitialEventListener",
+     "PluginInterstitialListener",
+     "PrebidBannerAdapter",
+     "PrebidInterstitialAdapter",
+     "PrebidMaxMediationAdapter",
+     "PrebidRewardedAdapter",
+     "RewardedAdUnit",
+     "RewardedAdUnitListener"
+    ],
+    "onAdEvent": [
+     "AdEventListener"
+    ],
+    "onAdExpired": [
+     "AdExpirationListener",
+     "BannerView",
+     "BannerViewListener",
+     "InterstitialAdUnit",
+     "InterstitialAdUnitListener",
+     "PrebidMaxMediationAdapter",
+     "PrebidNativeAdEventListener",
+     "PrebidNativeAdMapper",
+     "RewardedAdUnit",
+     "RewardedAdUnitListener"
+    ],
+    "onAdFailed": [
+     "BannerEventListener",
+     "BannerView",
+     "BannerViewListener",
+     "BidResponse",
+     "InterstitialAdUnit",
+     "InterstitialAdUnitListener",
+     "InterstitialEventListener",
+     "MediationBannerAdUnit",
+     "PluginInterstitialListener",
+     "PrebidBannerAdapter",
+     "PrebidInterstitialAdapter",
+     "PrebidMaxMediationAdapter",
+     "PrebidRewardedAdapter",
+     "RewardedAdUnit",
+     "RewardedAdUnitListener"
+    ],
+    "onAdFailedToLoad": [
+     "GamBannerEventHandler",
+     "GamInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler"
+    ],
+    "onAdFailedToShowFullScreenContent": [
+     "GamBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler"
+    ],
+    "onAdImpression": [
+     "PrebidMaxMediationAdapter",
+     "PrebidNativeAdEventListener",
+     "PrebidNativeAdMapper"
+    ],
+    "onAdLoaded": [
+     "",
+     "BannerView",
+     "BannerViewListener",
+     "BidResponse",
+     "GamBannerEventHandler",
+     "GamInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "InterstitialAdUnit",
+     "InterstitialAdUnitListener",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler",
+     "PluginInterstitialListener",
+     "PrebidBannerAdapter",
+     "PrebidInterstitialAdapter",
+     "PrebidMaxMediationAdapter",
+     "PrebidRewardedAdapter",
+     "RewardedAdUnit",
+     "RewardedAdUnitListener"
+    ],
+    "onAdOpened": [
+     "GamBannerEventHandler"
+    ],
+    "onAdServerAppEvent": [
+     "AdServerAdListener",
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler"
+    ],
+    "onAdServerClicked": [
+     "AdServerAdListener",
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler"
+    ],
+    "onAdServerClosed": [
+     "AdServerAdListener",
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler"
+    ],
+    "onAdServerDisplayed": [
+     "AdServerAdListener",
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler"
+    ],
+    "onAdServerFailed": [
+     "AdServerAdListener",
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler"
+    ],
+    "onAdServerLoaded": [
+     "AdServerAdListener",
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler"
+    ],
+    "onAdServerReward": [
+     "AdServerAdListener",
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler"
+    ],
+    "onAdServerWin": [
+     "BannerEventListener",
+     "BidResponse",
+     "InterstitialEventListener"
+    ],
+    "onAdShowedFullScreenContent": [
+     "GamBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler"
+    ],
+    "onAppEvent": [
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler"
+    ],
+    "onBidResponse": [
+     "PrebidEventDelegate"
+    ],
+    "onClickThroughClosed": [
+     "BidResponse"
+    ],
+    "onClicked": [
+     "BidResponse"
+    ],
+    "onClosed": [
+     "BidResponse"
+    ],
+    "onComplete": [
+     "OnCompleteListener",
+     "OnFetchCompleteListener",
+     "OnFetchDemandResult"
+    ],
+    "onCompleted": [
+     "BidResponse"
+    ],
+    "onConfigurationChanged": [
+     "BannerView"
+    ],
+    "onDestroy": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "onDisplayed": [
+     "BidResponse"
+    ],
+    "onExpanded": [
+     "BidResponse"
+    ],
+    "onFailed": [
+     "BidResponse"
+    ],
+    "onInitializationComplete": [
+     "SdkInitializationListener"
+    ],
+    "onLayoutChanged": [
+     "BidResponse"
+    ],
+    "onLoaded": [
+     "BidResponse"
+    ],
+    "onModalDismissed": [
+     "BidResponse"
+    ],
+    "onMuteChanged": [
+     "BidResponse"
+    ],
+    "onPaused": [
+     "BidResponse"
+    ],
+    "onPrebidNativeLoaded": [
+     "PrebidNativeAdListener"
+    ],
+    "onPrebidNativeNotFound": [
+     "PrebidNativeAdListener"
+    ],
+    "onPrebidNativeNotValid": [
+     "PrebidNativeAdListener"
+    ],
+    "onPrebidSdkWin": [
+     "BannerEventListener",
+     "BidResponse",
+     "InterstitialEventListener"
+    ],
+    "onProgress": [
+     "BidResponse"
+    ],
+    "onRegister": [
+     "ExtendedIdProvider"
+    ],
+    "onResized": [
+     "BidResponse"
+    ],
+    "onResumed": [
+     "BidResponse"
+    ],
+    "onReward": [
+     "BidResponse"
+    ],
+    "onSoundTapped": [
+     "BidResponse"
+    ],
+    "onStarted": [
+     "BidResponse"
+    ],
+    "onUnregister": [
+     "ExtendedIdProvider"
+    ],
+    "onUserEarnedReward": [
+     "BidResponse",
+     "PluginInterstitialListener",
+     "PrebidMaxMediationAdapter",
+     "PrebidRewardedAdapter",
+     "RewardedAdUnit",
+     "RewardedAdUnitListener",
+     "RewardedEventListener"
+    ],
+    "onVideoCompleted": [
+     "BannerVideoListener",
+     "BannerView"
+    ],
+    "onVideoMuted": [
+     "BannerVideoListener",
+     "BannerView"
+    ],
+    "onVideoPaused": [
+     "BannerVideoListener",
+     "BannerView"
+    ],
+    "onVideoResumed": [
+     "BannerVideoListener",
+     "BannerView"
+    ],
+    "onVideoTapped": [
+     "BidResponse"
+    ],
+    "onVideoUnMuted": [
+     "BannerVideoListener",
+     "BannerView"
+    ],
+    "onWatchAgainTapped": [
+     "BidResponse"
+    ],
+    "parametersMatch": [
+     "PrebidMediation"
+    ],
+    "parse": [
+     "PrebidMobile"
+    ],
+    "parseErrorMessage": [
+     "FetchDemandResult"
+    ],
+    "parseServerParameters": [
+     "PrebidMediation"
+    ],
+    "performClick": [
+     "PrebidNativeAd"
+    ],
+    "post": [
+     "NextGenAdRequestConfiguration"
+    ],
+    "prepare": [
+     "GamUtils"
+    ],
+    "prepareViewForInteraction": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "present": [
+     "BidResponse"
+    ],
+    "print": [
+     "LogUtil"
+    ],
+    "println": [
+     "LogUtil"
+    ],
+    "read": [
+     "BannerView"
+    ],
+    "recordImpression": [
+     "AdServerBannerAd",
+     "GamBannerEventHandler",
+     "NextGenBannerEventHandler",
+     "PrebidNativeAdMapper"
+    ],
+    "refreshAllowed": [
+     "MediationBannerAdUnit"
+    ],
+    "register": [
+     "TargetingAppliers"
+    ],
+    "registerEventDelegate": [
+     "PluginEventSupport"
+    ],
+    "registerEventListener": [
+     "PrebidMobilePluginRegister",
+     "PrebidMobilePluginRenderer"
+    ],
+    "registerExposure": [
+     "PrebidNativeAd"
+    ],
+    "registerExtendedIdProvider": [
+     "TargetingParams"
+    ],
+    "registerPlugin": [
+     "PrebidMobile",
+     "PrebidMobilePluginRegister"
+    ],
+    "registerPluginRenderer": [
+     "PrebidMobile"
+    ],
+    "registerView": [
+     "PrebidNativeAd"
+    ],
+    "remove": [
+     "PluginRegistry"
+    ],
+    "removeAll": [
+     "PluginRegistry"
+    ],
+    "removeAllListeners": [
+     "AdEvents"
+    ],
+    "removeAppKeyword": [
+     "TargetingParams"
+    ],
+    "removeBidderFromAccessControlList": [
+     "TargetingParams"
+    ],
+    "removeExtData": [
+     "TargetingParams"
+    ],
+    "removeExternalUserId": [
+     "TargetingParams"
+    ],
+    "removeListener": [
+     "AdEvents"
+    ],
+    "removeUserKeyword": [
+     "TargetingParams"
+    ],
+    "requestAd": [
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler",
+     "BannerEventHandler",
+     "GamBannerEventHandler",
+     "GamInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "InterstitialEventHandler",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler",
+     "RewardedEventHandler"
+    ],
+    "reset": [
+     ""
+    ],
+    "resetSharedId": [
+     "TargetingParams"
+    ],
+    "resumeAutoRefresh": [
+     "AdUnit",
+     "PrebidAdUnit"
+    ],
+    "resumeRefresh": [
+     "MediationBaseAdUnit"
+    ],
+    "rewarded": [
+     "RenderingAds"
+    ],
+    "save": [
+     "CacheManager"
+    ],
+    "setAUrlSupport": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setAutoRefreshDelay": [
+     "BannerView"
+    ],
+    "setBannerEventListener": [
+     "AdServerBannerEventHandler",
+     "BannerEventHandler",
+     "GamBannerEventHandler",
+     "NextGenBannerEventHandler"
+    ],
+    "setBannerListener": [
+     "BannerView"
+    ],
+    "setBannerVideoListener": [
+     "BannerView"
+    ],
+    "setContextSubType": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setContextType": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setDUrlSupport": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setDisableStatusCheck": [
+     "PrebidMobile"
+    ],
+    "setEventHandler": [
+     "BannerView"
+    ],
+    "setExpiry": [
+     "CacheManager"
+    ],
+    "setExt": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setIncludeBidderKeysFlag": [
+     "PrebidMobile"
+    ],
+    "setIncludeWinnersFlag": [
+     "PrebidMobile"
+    ],
+    "setInterstitialAdUnitListener": [
+     "InterstitialAdUnit"
+    ],
+    "setInterstitialEventListener": [
+     "AdServerInterstitialEventHandler",
+     "GamInterstitialEventHandler",
+     "InterstitialEventHandler",
+     "NextGenInterstitialEventHandler"
+    ],
+    "setIsMuted": [
+     "BannerView",
+     "InterstitialAdUnit",
+     "MediationBannerAdUnit",
+     "MediationBaseFullScreenAdUnit",
+     "RewardedAdUnit"
+    ],
+    "setIsSoundButtonVisible": [
+     "BannerView",
+     "InterstitialAdUnit",
+     "MediationBannerAdUnit",
+     "MediationBaseFullScreenAdUnit",
+     "RewardedAdUnit"
+    ],
+    "setLogLevel": [
+     "LogUtil"
+    ],
+    "setLogger": [
+     "LogUtil"
+    ],
+    "setManualImpressionsEnabled": [
+     "AdServerBannerAd",
+     "GamBannerEventHandler",
+     "NextGenBannerEventHandler"
+    ],
+    "setMinSizePercentage": [
+     "InterstitialAdUnit",
+     "MediationInterstitialAdUnit"
+    ],
+    "setMuted": [
+     "BannerView",
+     "BidResponse"
+    ],
+    "setPlacementCount": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setPlacementType": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setPluginEventListener": [
+     "BannerView",
+     "InterstitialAdUnit",
+     "RewardedAdUnit"
+    ],
+    "setPrebidServerHost": [
+     "PrebidMobile"
+    ],
+    "setPrivacy": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setRefreshInterval": [
+     "MediationBannerAdUnit"
+    ],
+    "setResponseToLocalExtras": [
+     "AdMobMediationBannerUtils",
+     "AdMobMediationInterstitialUtils",
+     "AdMobMediationRewardedUtils",
+     "MaxMediationBannerUtils",
+     "MaxMediationInterstitialUtils",
+     "MaxMediationRewardedUtils",
+     "PrebidMediationDelegate"
+    ],
+    "setRewardedAdUnitListener": [
+     "RewardedAdUnit"
+    ],
+    "setRewardedEventListener": [
+     "AdServerInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "NextGenRewardedEventHandler",
+     "RewardedEventHandler"
+    ],
+    "setSeq": [
+     "MediationNativeAdUnit",
+     "NativeAdUnit"
+    ],
+    "setSkipDelay": [
+     "MediationBaseFullScreenAdUnit"
+    ],
+    "setSoundButtonVisible": [
+     "BannerView",
+     "BidResponse"
+    ],
+    "setUserLatLng": [
+     "TargetingParams"
+    ],
+    "setVideoPlacement": [
+     "BidResponse"
+    ],
+    "setWatchAgain": [
+     "BidResponse"
+    ],
+    "show": [
+     "AdServerFullScreenAd",
+     "AdServerInterstitialEventHandler",
+     "BannerView",
+     "BidResponse",
+     "GamInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "InterstitialAdUnit",
+     "InterstitialEventHandler",
+     "InterstitialRenderingAdUnit",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler",
+     "PluginInterstitialController",
+     "RewardedAdUnit",
+     "RewardedEventHandler"
+    ],
+    "showInterstitialAd": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "showPluginView": [
+     "BannerView",
+     "BidResponse"
+    ],
+    "showRewardedAd": [
+     "PrebidMaxMediationAdapter"
+    ],
+    "showVideo": [
+     "BannerView",
+     "BidResponse"
+    ],
+    "stopAutoRefresh": [
+     "AdUnit",
+     "PrebidAdUnit"
+    ],
+    "stopRefresh": [
+     "BannerView",
+     "BidResponse",
+     "MediationBaseAdUnit"
+    ],
+    "success": [
+     "AdViewUtils"
+    ],
+    "supports": [
+     "TargetingApplier"
+    ],
+    "takeBid": [
+     "PrebidMediation"
+    ],
+    "toJsonString": [
+     "ContentObject",
+     "DataObject"
+    ],
+    "toMap": [
+     "AdEvent"
+    ],
+    "toResultCode": [
+     "FetchDemandResult"
+    ],
+    "toString": [
+     "AdEvent",
+     "AdException",
+     "AdSize",
+     "BidInfo",
+     "MediationBidResult",
+     "PbFindSizeError",
+     "PluginCapability",
+     "PrebidAdError",
+     "PrebidBid",
+     "PrebidPluginInfo",
+     "Reward",
+     "Signals"
+    ],
+    "trackImpression": [
+     "AdServerBannerEventHandler",
+     "AdServerInterstitialEventHandler",
+     "BannerEventHandler",
+     "GamBannerEventHandler",
+     "GamInterstitialEventHandler",
+     "GamRewardedEventHandler",
+     "InterstitialEventHandler",
+     "NextGenBannerEventHandler",
+     "NextGenInterstitialEventHandler",
+     "NextGenRewardedEventHandler",
+     "RewardedEventHandler"
+    ],
+    "trackViews": [
+     "PrebidNativeAdMapper"
+    ],
+    "unregister": [
+     "TargetingAppliers"
+    ],
+    "unregisterAllPlugins": [
+     "PrebidMobilePluginRegister"
+    ],
+    "unregisterEventDelegate": [
+     "PluginEventSupport"
+    ],
+    "unregisterEventListener": [
+     "PrebidMobilePluginRegister",
+     "PrebidMobilePluginRenderer"
+    ],
+    "unregisterExtendedIdProvider": [
+     "TargetingParams"
+    ],
+    "unregisterPlugin": [
+     "PrebidMobile",
+     "PrebidMobilePluginRegister"
+    ],
+    "unregisterPluginRenderer": [
+     "PrebidMobile"
+    ],
+    "unregisterView": [
+     "PrebidNativeAd"
+    ],
+    "untrackView": [
+     "PrebidNativeAdMapper"
+    ],
+    "updateExtData": [
+     "TargetingParams"
+    ],
+    "verbose": [
+     "LogUtil"
+    ],
+    "videoOptions": [
+     "MediationBannerAdUnit",
+     "MediationBaseFullScreenAdUnit"
+    ],
+    "warning": [
+     "LogUtil"
+    ],
+    "wrap": [
+     "ExtendedId"
+    ],
+    "wtf": [
+     "LogUtil"
+    ]
+   },
+   "properties": [
+    "aUrlSupport",
+    "adFormats",
+    "adManagerRequestConfiguration",
+    "adPosition",
+    "adSize",
+    "adSizes",
+    "adUnitFormats",
+    "additionalSizes",
+    "album",
+    "api",
+    "appContent",
+    "artist",
+    "assetExt",
+    "assets",
+    "assetsurl",
+    "auctionSettingsId",
+    "autoRefreshDelaySeconds",
+    "autoRefreshInterval",
+    "bannerParameters",
+    "battr",
+    "bidResponse",
+    "bundleName",
+    "categories",
+    "clicktrackers",
+    "closeButtonArea",
+    "closeButtonPosition",
+    "configId",
+    "contentRating",
+    "context",
+    "contextSubtype",
+    "contextType",
+    "creativeFactoryTimeout",
+    "creativeFactoryTimeoutPreRenderContent",
+    "creativeSize",
+    "customLogger",
+    "customStatusEndpoint",
+    "dUrlSupport",
+    "data",
+    "dataExt",
+    "dataList",
+    "dataType",
+    "dcourl",
+    "description",
+    "domain",
+    "eidsPlacement",
+    "embeddable",
+    "episode",
+    "eventDelegate",
+    "eventHandler",
+    "eventTrackers",
+    "eventtrackers",
+    "ext",
+    "externalUserIds",
+    "fallback",
+    "filterOutUncachedBids",
+    "forceSdkToChooseWinner",
+    "gdprConsentString",
+    "genre",
+    "geoCountryFormat",
+    "globalOrtbConfig",
+    "gpid",
+    "h",
+    "hMin",
+    "height",
+    "hostUrl",
+    "id",
+    "imageExt",
+    "imageType",
+    "img",
+    "impOrtbConfig",
+    "imptrackers",
+    "includeBidderKeys",
+    "includeWinners",
+    "inserter",
+    "interstitialMinHeightPercentage",
+    "interstitialMinWidthPercentage",
+    "isAutoCloseOnCompletionEnabled",
+    "isExpired",
+    "isInterstitial",
+    "isMuted",
+    "isRequired",
+    "isRewarded",
+    "isSoundButtonVisible",
+    "isVideoProgressIndicatorVisible",
+    "isrc",
+    "jstracker",
+    "keywords",
+    "language",
+    "len",
+    "length",
+    "linearity",
+    "link",
+    "listener",
+    "liveStream",
+    "locationDecimalPrecision",
+    "logLevel",
+    "matcher",
+    "maxBitrate",
+    "maxDuration",
+    "maxVideoDuration",
+    "maxVideoDurationSeconds",
+    "mimes",
+    "minBitrate",
+    "minDuration",
+    "minHeight",
+    "minSizePercentage",
+    "minWidth",
+    "mm",
+    "name",
+    "nativeAdMarkup",
+    "nativeParameters",
+    "nextGenAdRequestConfiguration",
+    "omidPartnerName",
+    "omidPartnerVersion",
+    "pbAdSlot",
+    "pbsDebug",
+    "placement",
+    "placementCount",
+    "placementType",
+    "playbackMethod",
+    "plcmt",
+    "pluginEventListener",
+    "prebidServerAccountId",
+    "prebidServerHost",
+    "privacy",
+    "producer",
+    "productionQuality",
+    "progressIndicatorOverride",
+    "protocols",
+    "publisherName",
+    "purposeConsents",
+    "qaMediaRating",
+    "refreshIntervalSeconds",
+    "required",
+    "rewardedListener",
+    "season",
+    "segments",
+    "sendSharedId",
+    "seq",
+    "series",
+    "shareGeoLocation",
+    "shouldAssignNativeAssetID",
+    "shouldDisableStatusCheck",
+    "skipButtonArea",
+    "skipButtonPosition",
+    "skipDelay",
+    "skipDelaySeconds",
+    "skippable",
+    "sourceRelationship",
+    "sourceapp",
+    "startDelay",
+    "storeUrl",
+    "storedAuctionResponse",
+    "subjectToCOPPA",
+    "subjectToGDPR",
+    "supportSKOverlayForInterstitial",
+    "timeoutMillis",
+    "title",
+    "titleExt",
+    "trustGDPRApplies",
+    "url",
+    "useCacheForReportingWithRenderingApi",
+    "userExt",
+    "userLatitude",
+    "userLongitude",
+    "userRating",
+    "value",
+    "version",
+    "videoEnd",
+    "videoListener",
+    "videoParameters",
+    "videoPlacementType",
+    "w",
+    "wMin",
+    "width"
+   ]
+  },
+  "missing_members": {
+   "BannerAdUnit": {
+    "getConfiguration": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "BidInfo": {
+    "create": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "InStreamVideoAdUnit": {
+    "getConfiguration": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "InterstitialAdUnit": {
+    "getConfiguration": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "NativeAdUnit": {
+    "getConfiguration": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "getNativeConfiguration": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "NativeParameters": {
+    "getNativeConfiguration": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "PrebidMobile": {
+    "setPbsConfig": "Not needed: server ad settings are read from the response"
+   },
+   "PrebidMobilePluginRegister": {
+    "getDefaultPluginRenderer": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "getPluginForPreferredRenderer": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "getRTBListOfRenderersFor": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "PrebidMobilePluginRenderer": {
+    "createBannerAdView": "The KMP plugin API, the same on iOS: `createBannerView(container, bid, listener)` with a `PluginBid` and a `BannerViewListener`, `createInterstitialController(context, bid, listener)`; `name`, `version`, `dataJson` are properties. See [below](#your-own-plugin-renderers-event-handlers-and-adapters)",
+    "getData": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "RewardedVideoAdUnit": {
+    "getConfiguration": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "Util": {
+    "APPLOVIN_MAX_KEYWORDS_KEY": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "APPLOVIN_MAX_RESPONSE_ID_KEY": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "HTTP_CONNECTION_TIMEOUT": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "HTTP_SOCKET_TIMEOUT": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "NATIVE_AD_VISIBLE_PERIOD_MILLIS": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "apply": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "applyLocationPrecision": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "saveCacheId": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   },
+   "VideoPlacementType": {
+    "mapToPlacementType": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md."
+   }
+  },
+  "missing_types": {
+   "ImpressionTrackerListener": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "OpenRtbMerger": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "PrebidDestroyable": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "PrebidMobileInterstitialControllerInterface": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "PrebidRenderer": "Not ported: a class the native SDK makes public for its own use.",
+   "VisibilityActivityListener": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "VisibilityMonitor": "Not ported: a class the native SDK makes public for its own use."
+  },
+  "native_packages": [
+   "com.applovin.mediation.adapters",
+   "com.applovin.mediation.adapters.prebid",
+   "com.applovin.mediation.adapters.prebid.managers",
+   "com.applovin.mediation.adapters.prebid.utils",
+   "org.prebid.mobile",
+   "org.prebid.mobile.addendum",
+   "org.prebid.mobile.admob",
+   "org.prebid.mobile.api.data",
+   "org.prebid.mobile.api.eid",
+   "org.prebid.mobile.api.exceptions",
+   "org.prebid.mobile.api.mediation",
+   "org.prebid.mobile.api.mediation.listeners",
+   "org.prebid.mobile.api.original",
+   "org.prebid.mobile.api.plugin",
+   "org.prebid.mobile.api.rendering",
+   "org.prebid.mobile.api.rendering.listeners",
+   "org.prebid.mobile.api.rendering.pluginrenderer",
+   "org.prebid.mobile.configuration",
+   "org.prebid.mobile.eventhandlers",
+   "org.prebid.mobile.eventhandlers.global",
+   "org.prebid.mobile.eventhandlers.nextgen",
+   "org.prebid.mobile.eventhandlers.nextgen.global",
+   "org.prebid.mobile.eventhandlers.nextgen.utils",
+   "org.prebid.mobile.eventhandlers.utils",
+   "org.prebid.mobile.http",
+   "org.prebid.mobile.rendering.bidding.data.bid",
+   "org.prebid.mobile.rendering.bidding.display",
+   "org.prebid.mobile.rendering.bidding.events",
+   "org.prebid.mobile.rendering.bidding.interfaces",
+   "org.prebid.mobile.rendering.bidding.listeners",
+   "org.prebid.mobile.rendering.bidding.loader",
+   "org.prebid.mobile.rendering.errors",
+   "org.prebid.mobile.rendering.interstitial",
+   "org.prebid.mobile.rendering.interstitial.rewarded",
+   "org.prebid.mobile.rendering.listeners",
+   "org.prebid.mobile.rendering.loading",
+   "org.prebid.mobile.rendering.models",
+   "org.prebid.mobile.rendering.models.internal",
+   "org.prebid.mobile.rendering.models.ntv",
+   "org.prebid.mobile.rendering.models.openrtb",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.apps",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.devices",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.geo",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.imps",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.imps.pmps",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.mapper",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.source",
+   "org.prebid.mobile.rendering.models.openrtb.bidRequests.users",
+   "org.prebid.mobile.rendering.mraid",
+   "org.prebid.mobile.rendering.mraid.handler",
+   "org.prebid.mobile.rendering.mraid.methods",
+   "org.prebid.mobile.rendering.mraid.methods.network",
+   "org.prebid.mobile.rendering.mraid.methods.others",
+   "org.prebid.mobile.rendering.networking",
+   "org.prebid.mobile.rendering.networking.exception",
+   "org.prebid.mobile.rendering.networking.modelcontrollers",
+   "org.prebid.mobile.rendering.networking.parameters",
+   "org.prebid.mobile.rendering.networking.tracking",
+   "org.prebid.mobile.rendering.networking.urlBuilder",
+   "org.prebid.mobile.rendering.parser",
+   "org.prebid.mobile.rendering.sdk",
+   "org.prebid.mobile.rendering.sdk.calendar",
+   "org.prebid.mobile.rendering.sdk.deviceData.managers",
+   "org.prebid.mobile.rendering.sdk.scripts",
+   "org.prebid.mobile.rendering.session.manager",
+   "org.prebid.mobile.rendering.utils.broadcast",
+   "org.prebid.mobile.rendering.utils.broadcast.local",
+   "org.prebid.mobile.rendering.utils.constants",
+   "org.prebid.mobile.rendering.utils.device",
+   "org.prebid.mobile.rendering.utils.exposure",
+   "org.prebid.mobile.rendering.utils.helpers",
+   "org.prebid.mobile.rendering.utils.ntv",
+   "org.prebid.mobile.rendering.utils.url",
+   "org.prebid.mobile.rendering.utils.url.action",
+   "org.prebid.mobile.rendering.video",
+   "org.prebid.mobile.rendering.video.vast",
+   "org.prebid.mobile.rendering.views",
+   "org.prebid.mobile.rendering.views.base",
+   "org.prebid.mobile.rendering.views.browser",
+   "org.prebid.mobile.rendering.views.interstitial",
+   "org.prebid.mobile.rendering.views.video",
+   "org.prebid.mobile.rendering.views.webview",
+   "org.prebid.mobile.rendering.views.webview.mraid",
+   "org.prebid.mobile.tasksmanager",
+   "org.prebid.mobile.test.utils"
+  ],
+  "renamed_types": {
+   "NativeAdUnit.CONTEXTSUBTYPE": "NativeParameters.ContextSubtype",
+   "NativeAdUnit.CONTEXT_TYPE": "NativeParameters.ContextType",
+   "NativeAdUnit.PLACEMENTTYPE": "NativeParameters.PlacementType",
+   "NativeDataAsset.DATA_TYPE": "NativeDataAsset.DataType",
+   "NativeEventTracker.EVENT_TRACKING_METHOD": "NativeEventTracker.TrackingMethod",
+   "NativeEventTracker.EVENT_TYPE": "NativeEventTracker.EventType",
+   "NativeImageAsset.IMAGE_TYPE": "NativeImageAsset.ImageType"
+  }
+ },
+ "ios": {
+  "class_notes": {
+   "Api": "`Signals.Api(7)`",
+   "BannerEventHandler": "The KMP event handler protocols: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The GAM handlers keep their native names",
+   "BannerView": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "CGSize": "`[AdSize]`, as KMP's `BannerEventHandler` requires: `.cgSize` gives each one's `CGSize`",
+   "GAMBannerEventHandler": "`[AdSize]`, as KMP's `BannerEventHandler` requires: `.cgSize` gives each one's `CGSize`",
+   "ImageHelper": "Not ported: a helper the native SDK made public for its own use. Download the image with `URLSession` or the app's image library",
+   "Int": "`Int32`",
+   "InterstitialEventHandlerProtocol": "The KMP event handler protocols: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The GAM handlers keep their native names",
+   "Log": "`Prebid.shared.debugLogFileEnabled`, then `PrebidLogFile.shared.getLogFileAsString()` and `clearLogFile()`. `Log` keeps its levels (`Log.error(\u2026)`\u2026)",
+   "NSNumber": "An `int32_t`: `(double)reward.count`",
+   "NativeAdConfiguration": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "NativeMarkupRequestObject": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "PluginRendererFactory": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "Position": "Not ported: the native setters of `closeButtonPosition` and `skipButtonPosition` keep only `topLeft` and `topRight`, as KMP does. (`AdPosition.locked` is unavailable natively too.)",
+   "Prebid": "`Int32`",
+   "PrebidMediationDelegate": "The KMP `PrebidMediationDelegate`: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The AdMob and MAX utils keep their native names",
+   "PrebidMobilePluginRenderer": "The KMP plugin API: see [below](#your-own-plugin-renderers-event-handlers-and-adapters)",
+   "ResultCode": "Add a `default:`. The native names are there, but some share a code: `prebidServerNotSpecified` and `prebidServerURLInvalid` are both `.invalidHostUrl`. `rawValue` gives the native number",
+   "RewardedConfig": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "RewardedEventHandlerProtocol": "The KMP event handler protocols: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The GAM handlers keep their native names",
+   "Signals": "`Signals.Api(7)`",
+   "VideoControlsConfiguration": "Properties of the ad unit, under the same names (`isMuted`, `skipDelay`, `closeButtonArea`, `isAutoCloseOnCompletionEnabled`\u2026). KMP doesn't expose the ad unit's configuration object"
+  },
+  "coverage": {
+   "members": 715,
+   "members_covered": 665,
+   "members_percent": 93.0,
+   "types": 87,
+   "types_covered": 78,
+   "types_percent": 89.7
+  },
+  "missing_members": {
+   "BannerEventHandler": {
+    "interactionDelegate": "The KMP event handler protocols: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The GAM handlers keep their native names",
+    "loadingDelegate": "The KMP event handler protocols: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The GAM handlers keep their native names"
+   },
+   "BannerView": {
+    "adUnitConfig": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "didDismissModal": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "didDisplayAd": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "didLeaveApp": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "trackImpression": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "viewControllerForModalPresentation": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "viewControllerForPresentingModal": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "willLeaveApp": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+    "willPresentModal": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object"
+   },
+   "BidResponse": {
+    "adUnitId": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "addTargetingInfoValue": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "allBids": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "ext": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "removeBidsWithoutSuccessfulCache": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "setTargetingInfo": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "tmaxrequest": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "topBidWasFiltered": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "winningBid": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md."
+   },
+   "CacheManager": {
+    "cacheManagerExpireInterval": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md."
+   },
+   "Log": {
+    "clearLogFile": "`Prebid.shared.debugLogFileEnabled`, then `PrebidLogFile.shared.getLogFileAsString()` and `clearLogFile()`. `Log` keeps its levels (`Log.error(\u2026)`\u2026)",
+    "getLogFileAsString": "`Prebid.shared.debugLogFileEnabled`, then `PrebidLogFile.shared.getLogFileAsString()` and `clearLogFile()`. `Log` keeps its levels (`Log.error(\u2026)`\u2026)",
+    "logToFile": "`Prebid.shared.debugLogFileEnabled`, then `PrebidLogFile.shared.getLogFileAsString()` and `clearLogFile()`. `Log` keeps its levels (`Log.error(\u2026)`\u2026)",
+    "serialWriteToLog": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "setCustomLogger": "`Prebid.shared.customLogger`"
+   },
+   "LogLevel": {
+    "rawValue": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "severe": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "stringValue": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md."
+   },
+   "Position": {
+    "center": "Not ported: the native setters of `closeButtonPosition` and `skipButtonPosition` keep only `topLeft` and `topRight`, as KMP does. (`AdPosition.locked` is unavailable natively too.)",
+    "custom": "Not ported: the native setters of `closeButtonPosition` and `skipButtonPosition` keep only `topLeft` and `topRight`, as KMP does. (`AdPosition.locked` is unavailable natively too.)",
+    "undefined": "Not ported: the native setters of `closeButtonPosition` and `skipButtonPosition` keep only `topLeft` and `topRight`, as KMP does. (`AdPosition.locked` is unavailable natively too.)"
+   },
+   "Prebid": {
+    "callEventDelegateAsync_prebidBidRequestDidFinishWith": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+    "readsCachedLocationOnStart": "Not ported: the location is read at the request, not at start"
+   },
+   "PrebidLogger": {
+    "debug": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "error": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "info": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "severe": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "verbose": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "warn": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+    "whereAmI": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md."
+   },
+   "PrebidMediationDelegate": {
+    "cleanUpAdObject": "The KMP `PrebidMediationDelegate`: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The AdMob and MAX utils keep their native names",
+    "getAdView": "The KMP `PrebidMediationDelegate`: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The AdMob and MAX utils keep their native names",
+    "setUpAdObject": "The KMP `PrebidMediationDelegate`: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The AdMob and MAX utils keep their native names"
+   },
+   "PrebidMobilePluginRenderer": {
+    "data": "The KMP plugin API: see [below](#your-own-plugin-renderers-event-handlers-and-adapters)",
+    "didInjectView": "The KMP plugin API: see [below](#your-own-plugin-renderers-event-handlers-and-adapters)",
+    "registerEventDelegate": "The KMP plugin API: see [below](#your-own-plugin-renderers-event-handlers-and-adapters)",
+    "unregisterEventDelegate": "The KMP plugin API: see [below](#your-own-plugin-renderers-event-handlers-and-adapters)"
+   },
+   "Utils": {
+    "round": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md."
+   }
+  },
+  "missing_types": {
+   "AdConfiguration": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "AdUnitConfig": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "AdViewManagerDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "BannerEventInteractionDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "BannerEventLoadingDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "Bid": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "CustomModelObjects": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "DisplayView": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "DisplayViewInteractionDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "DisplayViewLoadingDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "EventManager": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "EventTrackerProtocol": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ImageHelper": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "InterstitialAd": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "InterstitialControllerInteractionDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "InterstitialControllerLoadingDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "InterstitialDisplayProperties": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "InterstitialEventHandlerProtocol": "The KMP event handler protocols: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The GAM handlers keep their native names",
+   "InterstitialEventInteractionDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "InterstitialEventLoadingDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "InterstitialLayout": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "MediationNativeUtils": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "MediationUtils": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ModalManagerDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ModalViewController": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "NativeAdConfiguration": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "NativeMarkupRequestObject": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "OMSession": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "OMSessionWrapper": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBAdConfiguration": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBBidExtSkadn": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBBidExtSkadnSKOverlay": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBBidResponseExt": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBBidResponseExtPrebid": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBExtPrebidEvents": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBExtPrebidPassthrough": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBRewardedClose": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBRewardedCompletion": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBRewardedCompletionBanner": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBRewardedCompletionVideo": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBRewardedCompletionVideoEndcard": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBRewardedConfiguration": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBRewardedReward": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBSDKConfiguration": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "ORTBSkadnFidelity": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "OpenMeasurementFriendlyObstructionPurpose": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "PluginRendererFactory": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "PrebidMobileDisplayViewProtocol": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "PrebidMobileInterstitialControllerProtocol": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "PrebidServerConnection": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "PrebidServerConnectionProtocol": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "PrebidServerResponse": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "PrimaryAdRequesterProtocol": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "RewardedConfig": "Not ported: the native SDK's own plumbing, callbacks between its classes and objects reached only through `adUnitConfig`. `NativeRequest.getNativeRequestObject()` is there, and gives the same `imp.native` object",
+   "RewardedEventHandlerProtocol": "The KMP event handler protocols: see [below](#your-own-plugin-renderers-event-handlers-and-adapters). The GAM handlers keep their native names",
+   "RewardedEventInteractionDelegate": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "SkadnEventTracker": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "TimerInterface": "No equivalent under this name in Prebid Mobile KMP: see reference/migration-guide.md.",
+   "UserAgentService": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "VastTrackingEvents": "Not ported: the native SDK makes it public for its own use and leaves it out of its API reference. See reference/migration-guide.md.",
+   "VideoControlsConfiguration": "Properties of the ad unit, under the same names (`isMuted`, `skipDelay`, `closeButtonArea`, `isAutoCloseOnCompletionEnabled`\u2026). KMP doesn't expose the ad unit's configuration object"
+  },
+  "renamed_types": {
+   "Log.logToFile": "Prebid.shared.debugLogFileEnabled"
+  }
+ },
+ "requirements": {
+  "android": {
+   "applovin_sdk": "13.1.0",
+   "min_sdk": 23,
+   "min_sdk_by_module": {
+    "admob-adapters": 24,
+    "gam-event-handlers": 24,
+    "next-gen-event-handlers": 24
+   },
+   "play_services_ads": "25.5.0"
+  },
+  "ios": {
+   "applovin_sdk": "13.7.1",
+   "deployment_target": "15",
+   "google_mobile_ads": "13.13.0"
+  },
+  "kmp_version": "1.0.0",
+  "prebid_mobile_version": "3.5.0"
+ }
+}

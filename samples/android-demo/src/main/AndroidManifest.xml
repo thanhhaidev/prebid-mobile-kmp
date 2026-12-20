@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Cleartext only for the local mock server of DemoActivity. -->
+    <application
+        android:name=".DemoApplication"
+        android:label="Prebid KMP Demo"
+        android:theme="@style/DemoTheme"
+        android:usesCleartextTraffic="true">
+        <!-- The GMA app id of Prebid's own demo apps. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-1875909575462531~6255590079" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Exported so that adb can open one example by its index (int extra "example"); see the README. -->
+        <activity android:name=".ExampleActivity" android:exported="true" android:parentActivityName=".MainActivity" />
+        <activity android:name=".SettingsActivity" android:parentActivityName=".MainActivity" />
+        <!-- Offline rendering demo against scripts/mock_pbs.py (see the README). It handles rotation itself, so that
+             an expanded ad may turn the screen (MRAID orientation properties) without the activity being recreated. -->
+        <activity
+            android:name=".DemoActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+    </application>
+</manifest>

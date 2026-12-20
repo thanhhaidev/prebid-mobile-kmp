@@ -1,0 +1,107 @@
+---
+title: Architecture
+description: How Prebid Mobile KMP is organized. The shared Kotlin core, the thin platform layers behind PlatformServices, and the adapters.
+---
+
+# Architecture
+
+The SDK is one Gradle module, `prebid-mobile-kmp` (folder `core/`), with three source sets: `commonMain` holds the SDK, `androidMain` and `iosMain` hold what only the platform can do. The ad server adapters sit on top as small modules per ad SDK.
+
+<Layers
+  layers={[
+    {cells: [{title: 'Your Android app', items: ['Kotlin or Java']}, {title: 'Your iOS app', items: ['Swift or Objective-C']}], note: 'uses'},
+    {
+      cells: [
+        {title: 'Android adapters (Kotlin)', items: ['prebid-mobile-kmp-gam-event-handlers', 'prebid-mobile-kmp-next-gen-event-handlers', 'prebid-mobile-kmp-admob-adapters', 'prebid-mobile-kmp-max-adapters'], tone: 'android'},
+        {title: 'iOS adapters (Swift)', items: ['PrebidMobileGAMEventHandlers', 'PrebidMobileAdMobAdapters', 'PrebidMobileMAXAdapters'], tone: 'ios'},
+      ],
+      note: 'call into',
+    },
+    {
+      cells: [
+        {
+          title: 'prebid-mobile-kmp · commonMain (Kotlin, two thirds of the SDK, nearly every test)',
+          items: [
+            'Public API, OpenRTB builder, bid parsing, targeting, consent, user IDs',
+            'Rendering flow, MRAID 3.0, VAST, video and full-screen rules, exposure',
+            'Impression tracking, native, Open Measurement, SKAdNetwork',
+            'GAM arbitration, mediation bid store, plugin renderers',
+          ],
+          tone: 'core',
+        },
+      ],
+      note: 'PlatformServices (internal interfaces)',
+    },
+    {
+      cells: [
+        {title: 'androidMain → AAR', items: ['HttpURLConnection, SharedPreferences', 'WebView, MediaPlayer, Activity', 'Play Services ad id (by reflection)'], tone: 'android'},
+        {title: 'iosMain → XCFramework + Swift package', items: ['NSURLSession, NSUserDefaults', 'WKWebView, AVPlayer, UIViewController', 'IDFA with ATT, IDFV, StoreKit'], tone: 'ios'},
+      ],
+    },
+  ]}
+/>
+
+## What is shared
+
+| Shared (`commonMain`) | Per platform (`androidMain` / `iosMain`) |
+| --- | --- |
+| `PrebidMobile` config, `TargetingParams`, consent (TCF / USP / GPP / COPPA) | HTTP: `HttpURLConnection` / `NSURLSession` |
+| Ad units: banner, interstitial, rewarded, in-stream video, native, multiformat | Device and app info, screen metrics |
+| OpenRTB 2.6 request builder, ORTB config merge, EIDs placement | Advertising id (Play Services by reflection) / IDFA, ATT, IDFV |
+| Bid response parsing, winner selection, uncached-bid filtering | IAB keys from `SharedPreferences` / `NSUserDefaults` |
+| Errors to `ResultCode`, timeouts, auto refresh | Keyword injection into GAM requests, `Bundle`, `NSMutableDictionary` |
+| SharedID, `ExtendedIdProvider`, `PrebidEventDelegate` | Last known location, only with permission |
+| Impression tracker: wait for the creative, match `hb_cache_id`, fire `burl` once | Finding the web view, reading its HTML, the views drawn above an ad |
+| `PrebidNativeAd`: cached bid, price macros, 50 % / 1 s impression rule, click trackers, expiry | Tap handling, opening the click URL |
+| Rendering: request, win notices, creative HTML, banner refresh, interstitial flow | Web view with the JS bridge, close button, expand dialog / presented controller |
+| MRAID 3.0: `mraid.js`, `MRAID_ENV`, state machine, commands, resize rules, viewability, exposure and volume events | Screen metrics in dp / points, safe area, volume, orientation lock |
+| VAST 2–4: parser, wrappers, media and companion choice, error codes, macros | Video player: `MediaPlayer` + `TextureView` / `AVPlayer` + `AVPlayerLayer` |
+| Video session: play while on screen, quartiles, mute, skip, click, end card | Full-screen screen: drawing the close, countdown and sound buttons |
+| Where the SDK's buttons go (safe area, `closeButtonArea`, expanded close, countdown ring) and what they show: Prebid's button images, drawn by both platforms | |
+| Full-screen rules: skip delay, rewarded `rwdd` | |
+| The Rendering API's shared members (`expect class BannerView`...), usable from `commonMain` | Each class's constructors and platform-only members |
+| GAM app-event arbitration, mediation bid store | Calls into Google Mobile Ads and AppLovin (the adapters) |
+
+## The platform contract
+
+`commonMain` reaches the platform only through `PlatformServices`, an internal interface each platform implements once:
+
+| Member | Purpose |
+| --- | --- |
+| `http: HttpTransport` | `suspend fun execute(HttpRequest): HttpResponse` |
+| `storage: KeyValueStore` | IAB consent keys, SharedID |
+| `device()`, `app()` | OS, model, screen, language, user agent; bundle, name, version |
+| `warmUp()`, `prepareDevice()` | Android: load the web view's user agent in the background at initialization, and wait for it before the first request unless a value is saved |
+| `preloadAdvertising()` | Android: reads the advertising id in the background at initialization, when consent allows it |
+| `advertising()` | Advertising id, limit ad tracking, ATT status, IDFV |
+| `location()` | Last known location, when allowed |
+| `views: ViewInspector` | Find the web view, read its HTML, measure exposure, watch new screens |
+| `skAdNetwork()`, `storeKit` | iOS: SKAdNetwork items and StoreKit (null on Android) |
+| `measurement` | Open Measurement sessions |
+
+Everything above that line is plain Kotlin and runs in the shared tests with fake platform services. That's why a rule such as the impression timer or GAM's 600 ms app-event window has one implementation and one set of tests.
+
+## Concurrency
+
+The SDK uses `kotlinx-coroutines`: network calls are `suspend` functions, callbacks are delivered on the main thread on both platforms. Kotlin `suspend` APIs show up in Swift as `async` functions (`try await adUnit.fetchDemand()`), and callback versions exist for both languages.
+
+## Dependencies
+
+Runtime dependencies are `kotlinx-coroutines-core` and `kotlinx-serialization-json` only. No HTTP library is shipped, so apps don't inherit version conflicts. The IAB OM SDK is bundled in the Android AAR and shipped as a separate dynamic framework on iOS.
+
+## Repository layout
+
+```text
+core/src/commonMain   shared SDK (public API in org.prebid.mobile, internals in org.prebid.mobile.internal)
+core/src/androidMain  Android platform layer
+core/src/iosMain      iOS platform layer and Swift-friendly closure APIs
+core/src/commonTest   tests run on Android (JVM) and on the iOS simulator
+adapters/android/{gam,nextgen,admob,max}   Android adapter modules
+compose/                     Compose Multiplatform composables (prebid-mobile-kmp-compose)
+adapters/ios/*               the GAM, AdMob and MAX adapters as Swift modules
+ios/PrebidMobile             the PrebidMobile Swift module: the native iOS SDK's names over the Kotlin API
+Package.swift                Swift package of the XCFramework, the OM SDK and the iOS adapters
+samples/                     demo apps (one in Compose Multiplatform), offline demos, Swift API type-check
+scripts/                     mock Prebid Server, iOS build scripts
+website/                     this site
+```

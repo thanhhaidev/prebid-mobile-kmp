@@ -1,0 +1,88 @@
+---
+title: Demo apps
+description: The Android and iOS demo apps run Prebid's own demo examples (GAM, In-App, AdMob, MAX) on Prebid Mobile KMP against Prebid's public test server.
+---
+
+# Demo apps
+
+`samples/android-demo` and `samples/ios-demo` are modelled on Prebid's PrebidDemoKotlin and PrebidDemoSwift: the same 41 examples, with the same config ids and ad units, against Prebid's public test server (`prebid-server-test-j.prebid.org`). They are the quickest way to see every integration working on this SDK, and their code is a reference for each one.
+
+## What's in them
+
+| Screen | Content |
+| --- | --- |
+| **Examples** | Every example with its integration kind and ad format. Filter by kind (GAM Original API, GAM, In-App, AdMob, MAX) and by format (display or video banner, interstitial and rewarded, native, multiformat), or search by name. The app remembers the filters. |
+| **Example** | The ad, Reload, and Show for full-screen ads. A timestamped, coloured event log lists Prebid's result and bid, the ad server's or mediation SDK's events, impressions, clicks and rewards. |
+| **Settings** | Banner auto refresh, SDK debug logs, GDPR / COPPA / SharedID, and the versions of the SDK, Google Mobile Ads and AppLovin, the server and the account. |
+
+The event log also goes to logcat (tag `PrebidDemo`) on Android and to stdout (`[demo] …`) on iOS, which makes runs scriptable.
+
+## Examples
+
+| Kind | Examples |
+| --- | --- |
+| GAM (Original API) | Display banner 320x50 (also with uncached bids filtered), 300x250, multisize; video banner; multiformat banner and banner + video + native styles; display, video and multiformat interstitials; video rewarded; native in-app (custom native format) and native styles |
+| GAM (rendering) | Display and video banners, display and video interstitials, display and video rewarded, through the GAM event handlers |
+| In-App | Display banner; MRAID expand, resize and resize-with-errors; plugin renderer; extended ID provider; video banner; display and video interstitials (with end card, vertical, landscape); display and video rewarded; native drawn by the app |
+| AdMob | Display and video banners, display and video interstitials, display and video rewarded, through the AdMob adapters |
+| AppLovin MAX | Banner 320x50, MREC 300x250, interstitials, rewarded, through the MAX adapter |
+
+:::note[MAX returns No Fill]
+The MAX examples get Prebid's bid, but MAX answers "No Fill" (204): Prebid's MAX ad units are tied to Prebid's own demo app. A working MAX example needs a MAX account and ad units set up for this app's package and bundle id (`org.prebid.kmp.demo`).
+:::
+
+## Run on Android
+
+```bash
+./gradlew :samples:android-demo:installDebug
+adb shell am start -n org.prebid.kmp.demo/.ExampleActivity --ei example 0   # open example 0 directly
+```
+
+The Android demo uses only framework widgets (no AppCompat, Material or Compose), so it adds nothing to the dependency graph beyond the SDK and the ad SDKs.
+
+## Run on iOS
+
+No Xcode project is needed: the script compiles the app and the three Swift adapter modules with `swiftc`, embeds the OM SDK and AppLovin frameworks, and signs the app for the simulator.
+
+```bash
+./scripts/run_ios_demo_app.sh
+xcrun simctl install booted build/ios-demo/PrebidKMPDemo.app
+xcrun simctl launch booted org.prebid.kmp.demo -example 0   # open example 0 directly
+```
+
+## Compose Multiplatform demo
+
+`samples/compose-demo` is one screen written once in `commonMain` with [`prebid-mobile-kmp-compose`](./compose): a banner, a video banner, a native ad, an interstitial, a video interstitial and a rewarded ad, with each ad's state and the [ad events](./ad-events).
+
+```bash
+./gradlew :samples:compose-demo:installDebug
+./scripts/run_compose_demo_ios.sh
+xcrun simctl install booted build/compose-demo-ios/PrebidComposeDemo.app
+xcrun simctl launch booted org.prebid.kmp.composedemo
+```
+
+## Offline demos
+
+`DemoActivity` (Android) and `samples/ios-rendering-demo` (iOS) render banners, MRAID creatives, VAST video, interstitials and rewarded ads from a local mock Prebid Server, with no network. The mock server also records the tracking URLs it receives at `/events`.
+
+```bash
+python3 scripts/mock_pbs.py 18765 build/demo-media/video.mp4   # the mp4 command is at the top of mock_pbs.py
+adb reverse tcp:18765 tcp:18765 && adb shell am start -n org.prebid.kmp.demo/.DemoActivity
+./scripts/run_ios_demo.sh && xcrun simctl install booted build/ios-rendering-demo/PrebidKMPRenderingDemo.app
+```
+
+## Prebid's own apps
+
+Prebid's demo apps and internal test apps, at the native release this SDK matches, build on Prebid Mobile KMP through the
+patches in `tests/prebid-demos`, which change only what the [migration guide](./migration) lists. The internal test apps
+are the fullest check: PrebidInternalTestApp has 187 cases and InternalTestApp 218, over every API, ad server, creative
+kind and failure Prebid tests, with Prebid's UI tests.
+
+```bash
+scripts/prebid_demos.sh internal       # Android
+scripts/prebid_demos.sh ios-internal   # iOS, after the XCFramework and scripts/fetch_ios_sdks.sh
+```
+
+The script clones the release (or uses `PREBID_SOURCES`, a folder with `android` and `ios` checkouts), applies the patch,
+scans the result with the migration plugin and builds it into `build/prebid-demos/<platform>`; install it on an emulator
+or simulator and run its UI tests from there.

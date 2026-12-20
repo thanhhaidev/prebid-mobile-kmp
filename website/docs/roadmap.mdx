@@ -1,0 +1,97 @@
+---
+title: Roadmap
+description: Where Prebid Mobile KMP stands, what is left before its first release, and what comes after.
+---
+
+# Roadmap
+
+Prebid Mobile KMP **1.0.0** matches Prebid Mobile **3.5.0** on Android and iOS. The code is complete for that release.
+It hasn't been published yet: until the first release, [Installation](/docs/installation) builds it from source.
+
+| Milestone | Status |
+| --- | --- |
+| Feature parity with Prebid Mobile 3.5.0 | Done, with the [gaps below](#known-gaps-in-100) |
+| First release: Maven Central and the Swift package | Workflows written; [account setup left](#before-the-first-release) |
+| Follow each native Prebid Mobile release | Automated issue per release; starts after 1.0.0 |
+| New capabilities on the shared core | <Planned />, see [Vision](/docs/vision) |
+
+## What 1.0.0 covers
+
+| Area | In 1.0.0 | Docs |
+| --- | --- | --- |
+| Original API | Banner, interstitial, video, rewarded, native, in-stream (with GAM's ad tag URL), multiformat `PrebidAdUnit`, `fetchDemand` with GAM, AdMob or custom keywords, auto refresh | [Original API](/docs/original-api) |
+| Rendering API | `BannerView`, interstitial and rewarded ad units: HTML, MRAID 3.0 (two-part expand, `playVideo`, calendar, `storePicture`, orientation), VAST 2–4 with end cards, reward rules, in-app browser | [Banner](/docs/banner), [Full screen](/docs/fullscreen) |
+| Native | `NativeAdUnit`, `PrebidNativeAd` with trackers, GAM custom native templates | [Native](/docs/native) |
+| Ad servers | GAM event handlers, AdMob and AppLovin MAX mediation adapters, on both platforms | [Ad servers](/docs/integrations) |
+| Measurement | Open Measurement, exposure-based impressions, SKAdNetwork, SKOverlay, plugin renderers | [Measurement](/docs/measurement) |
+| Data and privacy | Targeting, first-party data, extended IDs, SharedID, ORTB config, TCF 2, GPP, US Privacy, COPPA | [Targeting](/docs/targeting), [Privacy](/docs/privacy) |
+| Checked against the native SDKs | 13 bid request scenarios and 24 bid responses replayed through both native SDKs and compared field by field; 94% (Android) and 93% (iOS) of the native public members under the same name | [Parity](/docs/parity), [Benchmark](/docs/benchmark) |
+| Beyond the native SDKs | Compose Multiplatform composables (banner, native, interstitial, rewarded), the Rendering API from shared Kotlin, the ad event stream, one button layout and image set on both platforms | [Compose](/docs/compose), [Ad events](/docs/ad-events) |
+| Moving an app over | Android and iOS demo apps with Prebid's examples; a Claude Code plugin that lists what an app changes | [Demo apps](/docs/demo-apps), [Migration](/docs/migration) |
+
+The [changelog](https://github.com/thanhhaidev/prebid-mobile-kmp/blob/main/CHANGELOG.md) has the full list.
+
+## Before the first release
+
+The CI (`ci.yml`) and release (`release.yml`) workflows are written. What is left is account setup, then one run:
+
+1. Verify the `io.github.thanhhaidev` namespace on the Maven Central Portal.
+2. Add the signing key and the Central user token to the `release` environment's secrets ([Contributing](/docs/contributing)).
+3. Run **Release** from the Actions tab. It publishes the SDK, the four Android adapters and the Compose module to Maven Central and
+   attaches the XCFramework and the OM SDK to a GitHub release, whose tag carries the Swift package's binary targets.
+
+After that, the Maven and Swift package steps of [Installation](/docs/installation) work without building anything.
+
+## Known gaps in 1.0.0
+
+| Gap | Status |
+| --- | --- |
+| AppLovin MAX examples in the demo apps | Get Prebid's bid, then "No Fill" from MAX: they need a MAX account and ad units for the demo apps' package and bundle id ([Demo apps](/docs/demo-apps)) |
+| Classes the native SDKs make public for their own use (`Util` beyond `generateInstreamUriForGam`, `PrebidRenderer`, `VisibilityMonitor`, the ORTB model) | Not ported ([Migration](/docs/migration#not-ported-on-both-platforms)) |
+| iOS `readsCachedLocationOnStart` | Not needed: the last known location is read at each request |
+
+Behavior that differs from one native SDK or both, on purpose, is on [Platform differences](/docs/platform-differences).
+
+## After 1.0.0
+
+### Following Prebid Mobile
+
+Each day, `native-releases.yml` opens an issue for every native Prebid Mobile release newer than the one matched,
+with its release notes and a checklist. Aligning with a new native version re-records the golden requests and
+responses from both native SDKs, and ships as a minor release of Prebid Mobile KMP ([Versioning](/docs/versioning)).
+
+### New capabilities <Planned /> {#new-capabilities}
+
+Built once in the shared core, in this order. [Vision](/docs/vision) has the design.
+
+| Order | Scope |
+| --- | --- |
+| 1 | Ad event stream: event model, emission points in the shared core, app listener, consent gating. **Built**, in 1.0.0 ([Ad events](/docs/ad-events)) |
+| 2 | Remote configuration: placements, fetch, cache and fallback, flags, experiments |
+| 3 | Bidding: floors, prefetch, render decision policy, adaptive timeouts driven by ad events |
+
+## How 1.0.0 was built
+
+<details>
+<summary>The build phases</summary>
+
+The port was planned and built in phases, each ported from both native SDKs into shared code, tested on both
+platforms and checked by hand on the Android emulator and the iOS simulator.
+
+| Phase | Scope |
+| --- | --- |
+| 1 | Original API: configuration, ad units, OpenRTB 2.6 request, consent, winner selection, result codes |
+| 2 | Multiformat `PrebidAdUnit`, `BidInfo`, SharedID, extended IDs, location, dynamic timeout, `PrebidEventDelegate` |
+| 2b | Prebid impression tracker, `PrebidNativeAd` with tracking, SKAdNetwork request |
+| 3a | Rendering API: HTML banners and interstitials, MRAID, exposure with covering views |
+| 3b | VAST video in banners and full screen, end cards, rewarded rules |
+| 3c | Open Measurement, SKAdNetwork impressions, SKOverlay, plugin renderers |
+| 4 | Android adapters: GAM event handlers, AdMob and MAX mediation |
+| 4b | iOS adapters and the Swift package |
+| Demo | Android and iOS demo apps with Prebid's examples |
+
+After phase 4b, running Prebid's demo apps and replaying the native SDKs' requests and responses (golden tests)
+brought the rest of 1.0.0: the remaining MRAID 3.0 features, the in-app browser, pausing ads while the app isn't
+active, and the fixes listed in the changelog.
+
+</details>
