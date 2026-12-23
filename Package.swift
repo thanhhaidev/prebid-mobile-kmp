@@ -14,7 +14,7 @@
 import PackageDescription
 
 /// The release this manifest belongs to, and the SHA-256 checksums (`swift package compute-checksum`) of its zips.
-let release: (version: String, kmpChecksum: String, omsdkChecksum: String)? = nil
+let release: (version: String, kmpChecksum: String, omsdkChecksum: String)? = (version: "1.0.0", kmpChecksum: "aa6e0bb0d835cfb16c74d21ab40c17a7ec184c7c6e18974dd7deadc07f7fa094", omsdkChecksum: "1c90467f2b59679eb5fb6cde29b638842b91b0e68f6bc3a56fa6ac72b6f14df5")
 
 let local = release == nil || Context.environment["PREBID_KMP_LOCAL"] != nil
 let repository = "https://github.com/thanhhaidev/prebid-mobile-kmp"
